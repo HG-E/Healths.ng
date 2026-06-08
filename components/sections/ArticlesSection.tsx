@@ -2,18 +2,10 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { SectionHeading } from '@/components/shared/SectionHeading'
 import { ArticleCard } from '@/components/articles/ArticleCard'
-import { getFeaturedArticles } from '@/lib/sanity/queries'
-import { readingTime } from '@/lib/utils/readingTime'
-import { urlFor } from '@/sanity/lib/image'
+import { getFeaturedArticles, CATEGORY_COLORS, CATEGORY_LABELS } from '@/lib/content/articles'
 
 export async function ArticlesSection() {
-  let articles: Awaited<ReturnType<typeof getFeaturedArticles>> = []
-
-  try {
-    articles = await getFeaturedArticles(3)
-  } catch {
-    // Articles section renders empty gracefully until Sanity is configured
-  }
+  const articles = await getFeaturedArticles(3)
 
   return (
     <section className="py-20 bg-brand-warm-gray" aria-labelledby="articles-heading">
@@ -38,25 +30,16 @@ export async function ArticlesSection() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {articles.map((article) => (
               <ArticleCard
-                key={article._id}
+                key={article.slug}
                 title={article.title}
                 excerpt={article.excerpt}
-                slug={article.slug.current}
-                coverImageUrl={
-                  article.coverImage
-                    ? urlFor(article.coverImage).width(600).height(340).url()
-                    : undefined
-                }
-                author={{
-                  name: article.author?.name ?? 'Healths.ng',
-                  avatarUrl: article.author?.image
-                    ? urlFor(article.author.image).width(56).height(56).url()
-                    : undefined,
-                }}
+                slug={article.slug}
+                coverImageUrl={article.coverImage}
+                author={{ name: article.author ?? 'Healths.ng Editorial Team' }}
                 publishedAt={article.publishedAt}
-                readingTime={article.body ? readingTime(article.body as Parameters<typeof readingTime>[0]) : undefined}
-                category={article.categories?.[0]?.title}
-                categoryColor={article.categories?.[0]?.color}
+                readingTime={article.readingTimeMinutes}
+                category={article.category ? CATEGORY_LABELS[article.category] : undefined}
+                categoryColor={article.category ? CATEGORY_COLORS[article.category] : undefined}
               />
             ))}
           </div>

@@ -1,11 +1,9 @@
 import { SectionHeading } from '@/components/shared/SectionHeading'
 import { TestimonialCard } from '@/components/shared/TestimonialCard'
-import { getTestimonials } from '@/lib/sanity/queries'
-import { urlFor } from '@/sanity/lib/image'
 
-const fallbackTestimonials = [
+const testimonials = [
   {
-    _id: '1',
+    id: '1',
     author: 'Dr. Chukwuemeka Obi',
     role: 'Consultant Physician',
     organization: 'University of Nigeria Teaching Hospital, Enugu',
@@ -14,16 +12,16 @@ const fallbackTestimonials = [
     rating: 5,
   },
   {
-    _id: '2',
+    id: '2',
     author: 'Pharm. Adaeze Nwosu',
     role: 'Clinical Pharmacist & Entrepreneur',
     organization: 'MedPlus Abuja',
     content:
-      'The LinkedIn branding training was practical, not generic. I went from zero online presence to receiving speaking invitations and consulting requests within Nigeria\'s health industry. Worth every naira.',
+      "The LinkedIn branding training was practical, not generic. I went from zero online presence to receiving speaking invitations and consulting requests within Nigeria's health industry. Worth every naira.",
     rating: 5,
   },
   {
-    _id: '3',
+    id: '3',
     author: 'Dr. Fatima Bello',
     role: 'Public Health Specialist',
     organization: 'Federal Ministry of Health, Abuja',
@@ -33,18 +31,7 @@ const fallbackTestimonials = [
   },
 ]
 
-export async function TestimonialsSection() {
-  let testimonials: Awaited<ReturnType<typeof getTestimonials>> = []
-
-  try {
-    testimonials = await getTestimonials(3)
-  } catch {
-    // Use fallback
-  }
-
-  const displayTestimonials =
-    testimonials.length > 0 ? testimonials : fallbackTestimonials
-
+export function TestimonialsSection() {
   return (
     <section className="py-20 bg-white" aria-labelledby="testimonials-heading">
       <div className="container mx-auto px-4 lg:px-8 max-w-7xl">
@@ -56,18 +43,13 @@ export async function TestimonialsSection() {
         />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
-          {displayTestimonials.map((t) => (
+          {testimonials.map((t) => (
             <TestimonialCard
-              key={t._id}
+              key={t.id}
               author={t.author}
               role={t.role}
               organization={t.organization}
               content={t.content}
-              imageUrl={
-                'image' in t && t.image
-                  ? urlFor(t.image).width(80).height(80).url()
-                  : undefined
-              }
               rating={t.rating}
             />
           ))}

@@ -3,10 +3,7 @@ import Link from 'next/link'
 import { CheckCircle, Target, Eye, Heart, Globe, Lightbulb, Shield } from 'lucide-react'
 import { SectionHeading } from '@/components/shared/SectionHeading'
 import { CTASection } from '@/components/sections/CTASection'
-import { getTeamMembers } from '@/lib/sanity/queries'
-import { urlFor } from '@/sanity/lib/image'
 import { buildMetadata } from '@/lib/utils/seo'
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 
 export const metadata: Metadata = buildMetadata({
   title: 'About Us',
@@ -61,12 +58,7 @@ const pillars = [
 
 export const revalidate = 3600
 
-export default async function AboutPage() {
-  let teamMembers: Awaited<ReturnType<typeof getTeamMembers>> = []
-  try {
-    teamMembers = await getTeamMembers()
-  } catch {}
-
+export default function AboutPage() {
   const orgJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -192,32 +184,6 @@ export default async function AboutPage() {
           </div>
         </div>
       </section>
-
-      {/* Team preview */}
-      {teamMembers.length > 0 && (
-        <section className="py-20 bg-brand-warm-gray" aria-labelledby="team-preview-heading">
-          <div className="container mx-auto px-4 lg:px-8 max-w-7xl">
-            <SectionHeading id="team-preview-heading" label="Our Team" title="The People Behind Healths.ng" />
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12">
-              {teamMembers.slice(0, 4).map((member) => (
-                <div key={member._id} className="text-center">
-                  <Avatar className="h-20 w-20 mx-auto mb-3">
-                    <AvatarImage src={member.image ? urlFor(member.image).width(160).height(160).url() : undefined} alt={member.name} />
-                    <AvatarFallback className="bg-brand-teal-50 text-brand-teal font-bold text-lg">
-                      {member.name.split(' ').map((n: string) => n[0]).join('').slice(0, 2)}
-                    </AvatarFallback>
-                  </Avatar>
-                  <div className="font-display font-bold text-brand-charcoal">{member.name}</div>
-                  <div className="text-brand-teal text-sm">{member.role}</div>
-                </div>
-              ))}
-            </div>
-            <div className="text-center mt-8">
-              <Link href="/team" className="text-brand-teal font-semibold hover:underline">Meet the full team →</Link>
-            </div>
-          </div>
-        </section>
-      )}
 
       <CTASection
         title="Ready to Work With Nigeria's Health Media Platform?"
