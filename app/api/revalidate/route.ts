@@ -5,7 +5,7 @@ export async function POST(request: NextRequest) {
   const secret = request.nextUrl.searchParams.get('secret')
   const tag = request.nextUrl.searchParams.get('tag')
 
-  if (secret !== process.env.SANITY_WEBHOOK_SECRET) {
+  if (!process.env.REVALIDATE_SECRET || secret !== process.env.REVALIDATE_SECRET) {
     return NextResponse.json({ error: 'Invalid secret' }, { status: 401 })
   }
 
@@ -13,7 +13,7 @@ export async function POST(request: NextRequest) {
     const body = await request.json()
     const documentType = body._type as string
 
-    // Revalidate relevant tags based on Sanity document type
+    // Revalidate relevant tags based on document type
     const tagMap: Record<string, string[]> = {
       article: ['articles'],
       author: ['articles'],

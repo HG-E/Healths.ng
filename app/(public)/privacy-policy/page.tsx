@@ -113,7 +113,7 @@ export default function PrivacyPolicyPage() {
           <ul>
             <li><strong>Resend</strong> — email delivery (contact form notifications, newsletters, booking confirmations)</li>
             <li><strong>Vercel</strong> — website hosting and analytics (anonymised traffic data)</li>
-            <li><strong>Sanity</strong> — content management system (article and event content only; no personal data stored)</li>
+            <li><strong>GitHub</strong> — content storage for our editorial system (article content only; no personal data stored)</li>
             <li><strong>Supabase</strong> — database infrastructure (for registered users only)</li>
           </ul>
           <p>
