@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { SectionHeading } from '@/components/shared/SectionHeading'
 import { CTASection } from '@/components/sections/CTASection'
 import { buildMetadata } from '@/lib/utils/seo'
+import { whatsappLink } from '@/lib/site'
 
 export const metadata: Metadata = buildMetadata({
   title: 'Healthcare Digital Transformation',
@@ -30,12 +31,6 @@ const forWho = [
   'Health NGOs and public health organizations',
 ]
 
-const results = [
-  { metric: '200%', label: 'Average increase in online inquiries' },
-  { metric: '3x', label: 'More patient reviews on Google' },
-  { metric: '60%', label: 'Reduction in missed appointments' },
-]
-
 export default function HealthcareDigitalPage() {
   return (
     <>
@@ -59,7 +54,7 @@ export default function HealthcareDigitalPage() {
               Healthcare Digital Transformation
             </h1>
             <p className="text-white/85 text-xl leading-relaxed mb-8">
-              Build a powerful digital presence that attracts patients, builds trust, and grows your practice — all managed by experts who understand healthcare.
+              Websites and online visibility for hospitals, clinics, laboratories and healthcare businesses, built by people who understand healthcare.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link href="/contact#booking">
@@ -73,21 +68,6 @@ export default function HealthcareDigitalPage() {
                 </Button>
               </Link>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Results */}
-      <section className="py-12 bg-brand-gold" aria-labelledby="results-heading">
-        <div className="container mx-auto px-4 lg:px-8 max-w-7xl">
-          <h2 id="results-heading" className="sr-only">Results</h2>
-          <div className="grid grid-cols-3 gap-8 text-white text-center">
-            {results.map(({ metric, label }) => (
-              <div key={label}>
-                <div className="font-display font-bold text-3xl md:text-4xl">{metric}</div>
-                <div className="text-white/80 text-sm mt-1">{label}</div>
-              </div>
-            ))}
           </div>
         </div>
       </section>
@@ -137,16 +117,16 @@ export default function HealthcareDigitalPage() {
             <div className="bg-white rounded-2xl p-8 border border-brand-teal/20">
               <p className="text-brand-teal font-semibold text-sm uppercase tracking-widest mb-2">Pricing</p>
               <h3 className="font-display font-bold text-2xl text-brand-charcoal mb-4">
-                Starting from ₦150,000
+                Scoped to your organisation
               </h3>
               <p className="text-gray-600 mb-6 leading-relaxed">
-                Every healthcare practice is unique. We build custom packages based on your specific needs and goals. Request a free consultation to get an accurate quote.
+                Every healthcare organisation is different. Tell us what you need and we will recommend the right package and send a clear proposal.
               </p>
-              <Link href="/contact#booking">
+              <a href={whatsappLink('Hello Healths.ng, I would like pricing for a healthcare website and digital presence project.')} target="_blank" rel="noopener noreferrer">
                 <Button className="w-full bg-brand-teal hover:bg-brand-teal-dark text-white font-bold">
-                  Book a Free Discovery Call
+                  Get Pricing on WhatsApp
                 </Button>
-              </Link>
+              </a>
             </div>
           </div>
         </div>

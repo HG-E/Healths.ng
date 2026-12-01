@@ -19,6 +19,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE}/services`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE}/services/healthcare-digital-transformation`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE}/services/professional-researcher-visibility`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE}/services/conference-institutional-platforms`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/services/health-media-content`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/services/training-capacity-building`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/services/brand-media-consulting`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },

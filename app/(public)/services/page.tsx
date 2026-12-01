@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Monitor, Newspaper, GraduationCap, Megaphone, CheckCircle, ArrowRight, Phone } from 'lucide-react'
+import { Monitor, Newspaper, GraduationCap, Megaphone, Landmark, CheckCircle, ArrowRight, Phone } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { SectionHeading } from '@/components/shared/SectionHeading'
 import { CTASection } from '@/components/sections/CTASection'
@@ -9,11 +9,45 @@ import { buildMetadata } from '@/lib/utils/seo'
 export const metadata: Metadata = buildMetadata({
   title: 'Our Services',
   description:
-    'Healthcare digital transformation, health media content, training & capacity building, and brand & media consulting — built specifically for Nigeria\'s health sector.',
+    'Healthcare websites and digital presence, researcher visibility, conference and institutional platforms, health media, training and brand consulting for healthcare and scientific organisations in Nigeria.',
   path: '/services',
 })
 
 const services = [
+  {
+    icon: GraduationCap,
+    title: 'Professional & Researcher Visibility',
+    href: '/services/professional-researcher-visibility',
+    color: 'text-brand-green',
+    bg: 'bg-emerald-50',
+    border: 'border-brand-green/20',
+    description:
+      'Your expertise should not be invisible online. We help researchers, academics and healthcare professionals build a connected, credible digital identity.',
+    includes: [
+      'LinkedIn optimisation',
+      'ORCID, Google Scholar and research profiles',
+      'Personal and professional websites',
+      'Visibility strategy and research communication',
+    ],
+    audience: 'Researchers, lecturers, clinicians, consultants',
+  },
+  {
+    icon: Landmark,
+    title: 'Conference & Institutional Platforms',
+    href: '/services/conference-institutional-platforms',
+    color: 'text-brand-gold-dark',
+    bg: 'bg-amber-50',
+    border: 'border-brand-gold/30',
+    description:
+      'A reliable digital home for conferences, associations and institutions: programme, speakers, registration, announcements and technical support.',
+    includes: [
+      'Conference and event websites',
+      'Association and institutional websites',
+      'Hosting, deployment and technical support',
+      'Digital communication for events',
+    ],
+    audience: 'Conference organisers, associations, universities, NGOs',
+  },
   {
     icon: Monitor,
     title: 'Healthcare Digital Transformation',
@@ -110,15 +144,15 @@ export default function ServicesPage() {
           </nav>
           <SectionHeading
             label="Our Services"
-            title="Everything Your Nigerian Healthcare Practice Needs to Thrive Online"
-            subtitle="Four integrated service lines built specifically for Nigerian health professionals — to help you grow your impact, reach more patients, and build the practice you deserve."
+            title="Digital Services for Healthcare, Science and Professional Communities"
+            subtitle="Websites, visibility, health media and training for healthcare organisations, researchers, associations and institutions. Start with a conversation, not a sales pitch."
             align="left"
             inverted
           />
           <div className="mt-8 flex flex-col sm:flex-row gap-4">
             <Link href="/contact#booking">
               <Button className="bg-white text-brand-teal hover:bg-brand-teal-50 font-bold px-8">
-                <Phone size={16} className="mr-2" /> Book a Free Consultation
+                <Phone size={16} className="mr-2" /> Request a Digital Presence Review
               </Button>
             </Link>
           </div>

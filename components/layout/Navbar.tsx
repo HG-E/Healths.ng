@@ -9,7 +9,9 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
 const serviceLinks = [
-  { href: '/services/healthcare-digital-transformation', label: 'Healthcare Digital Transformation' },
+  { href: '/services/healthcare-digital-transformation', label: 'Healthcare Digital Presence' },
+  { href: '/services/professional-researcher-visibility', label: 'Professional & Researcher Visibility' },
+  { href: '/services/conference-institutional-platforms', label: 'Conference & Institutional Platforms' },
   { href: '/services/health-media-content', label: 'Health Media & Content' },
   { href: '/services/training-capacity-building', label: 'Training & Capacity Building' },
   { href: '/services/brand-media-consulting', label: 'Brand & Media Consulting' },
@@ -19,6 +21,7 @@ const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About' },
   { href: '/services', label: 'Services', children: serviceLinks },
+  { href: '/success-stories', label: 'Our Work' },
   { href: '/pricing', label: 'Pricing' },
   { href: '/articles', label: 'Articles' },
   { href: '/contact', label: 'Contact' },

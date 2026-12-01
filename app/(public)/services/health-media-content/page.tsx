@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { SectionHeading } from '@/components/shared/SectionHeading'
 import { CTASection } from '@/components/sections/CTASection'
 import { buildMetadata } from '@/lib/utils/seo'
+import { whatsappLink } from '@/lib/site'
 
 export const metadata: Metadata = buildMetadata({
   title: 'Health Media & Content Creation',
@@ -87,11 +88,11 @@ export default function HealthMediaPage() {
             </div>
             <div className="bg-white rounded-2xl p-8 border border-brand-green/20">
               <p className="text-brand-green font-semibold text-sm uppercase tracking-widest mb-2">Pricing</p>
-              <h3 className="font-display font-bold text-2xl text-brand-charcoal mb-4">Starting from ₦80,000/month</h3>
-              <p className="text-gray-600 mb-6 leading-relaxed">We offer flexible content packages from one-time article creation to full monthly content management. Let's discuss what fits your needs.</p>
-              <Link href="/contact#booking">
-                <Button className="w-full bg-brand-green hover:bg-brand-green-dark text-white font-bold">Get a Custom Quote</Button>
-              </Link>
+              <h3 className="font-display font-bold text-2xl text-brand-charcoal mb-4">Flexible content packages</h3>
+              <p className="text-gray-600 mb-6 leading-relaxed">From one-time article creation to full monthly content management. Let&apos;s discuss what fits your needs.</p>
+              <a href={whatsappLink('Hello Healths.ng, I would like pricing for health media and content services.')} target="_blank" rel="noopener noreferrer">
+                <Button className="w-full bg-brand-green hover:bg-brand-green-dark text-white font-bold">Get Pricing on WhatsApp</Button>
+              </a>
             </div>
           </div>
         </div>

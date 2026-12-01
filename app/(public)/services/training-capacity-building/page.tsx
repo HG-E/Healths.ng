@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { SectionHeading } from '@/components/shared/SectionHeading'
 import { CTASection } from '@/components/sections/CTASection'
 import { buildMetadata } from '@/lib/utils/seo'
+import { whatsappLink } from '@/lib/site'
 
 export const metadata: Metadata = buildMetadata({
   title: 'Training & Capacity Building',
@@ -87,11 +88,11 @@ export default function TrainingPage() {
             </div>
             <div className="bg-white rounded-2xl p-8 border border-brand-gold/30">
               <p className="text-brand-gold-dark font-semibold text-sm uppercase tracking-widest mb-2">Pricing</p>
-              <h3 className="font-display font-bold text-2xl text-brand-charcoal mb-4">From ₦25,000 per participant</h3>
-              <p className="text-gray-600 mb-6 leading-relaxed">Group discounts available for organizations. Custom enterprise packages for hospitals and health institutions. Contact us for organizational pricing.</p>
-              <Link href="/contact#booking">
-                <Button className="w-full bg-brand-gold hover:bg-brand-gold-dark text-white font-bold">Inquire About Training</Button>
-              </Link>
+              <h3 className="font-display font-bold text-2xl text-brand-charcoal mb-4">Customised for your team</h3>
+              <p className="text-gray-600 mb-6 leading-relaxed">Individual, group and organisational training. Tell us your team size and goals and we will propose a programme and price.</p>
+              <a href={whatsappLink('Hello Healths.ng, I would like pricing for training for my team or institution.')} target="_blank" rel="noopener noreferrer">
+                <Button className="w-full bg-brand-gold hover:bg-brand-gold-dark text-white font-bold">Get Pricing on WhatsApp</Button>
+              </a>
             </div>
           </div>
         </div>

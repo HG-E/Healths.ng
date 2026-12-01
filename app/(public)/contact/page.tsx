@@ -88,10 +88,13 @@ function ContactForm() {
             <SelectValue placeholder="Select a service..." />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="healthcare-digital">Healthcare Digital Transformation</SelectItem>
-            <SelectItem value="health-media">Health Media & Content</SelectItem>
-            <SelectItem value="training">Training & Capacity Building</SelectItem>
-            <SelectItem value="consulting">Brand & Media Consulting</SelectItem>
+            <SelectItem value="healthcare-digital">Healthcare website / digital presence</SelectItem>
+            <SelectItem value="professional-visibility">Researcher / professional visibility</SelectItem>
+            <SelectItem value="conference-institutional">Conference or institutional website</SelectItem>
+            <SelectItem value="health-media">Health media & content</SelectItem>
+            <SelectItem value="training">Training & capacity building</SelectItem>
+            <SelectItem value="consulting">Brand & media consulting</SelectItem>
+            <SelectItem value="media-partnership">Media partnership</SelectItem>
             <SelectItem value="other">Other / General Inquiry</SelectItem>
           </SelectContent>
         </Select>
@@ -164,10 +167,12 @@ function BookingForm() {
             <SelectValue placeholder="What do you need help with?" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="healthcare-digital">Healthcare Digital Transformation</SelectItem>
-            <SelectItem value="health-media">Health Media & Content</SelectItem>
-            <SelectItem value="training">Training & Capacity Building</SelectItem>
-            <SelectItem value="consulting">Brand & Media Consulting</SelectItem>
+            <SelectItem value="healthcare-digital">Healthcare website / digital presence</SelectItem>
+            <SelectItem value="professional-visibility">Researcher / professional visibility</SelectItem>
+            <SelectItem value="conference-institutional">Conference or institutional website</SelectItem>
+            <SelectItem value="health-media">Health media & content</SelectItem>
+            <SelectItem value="training">Training & capacity building</SelectItem>
+            <SelectItem value="consulting">Brand & media consulting</SelectItem>
             <SelectItem value="general">General Discovery Call</SelectItem>
           </SelectContent>
         </Select>
@@ -240,7 +245,7 @@ export default function ContactPage() {
                   </a>
                   <div className="flex items-center gap-3 text-gray-700">
                     <div className="w-9 h-9 bg-brand-teal-50 rounded-lg flex items-center justify-center shrink-0"><MapPin size={16} className="text-brand-teal" /></div>
-                    <div><p className="text-xs text-gray-500">Location</p><p className="font-medium text-sm">Lagos, Nigeria</p></div>
+                    <div><p className="text-xs text-gray-500">Company</p><p className="font-medium text-sm">Healths.ng Media Limited · CAC RC 8736166</p></div>
                   </div>
                 </div>
               </div>

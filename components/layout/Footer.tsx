@@ -3,7 +3,9 @@ import { Mail, Phone, MapPin } from 'lucide-react'
 import { Logo } from '@/components/shared/Logo'
 
 const serviceLinks = [
-  { href: '/services/healthcare-digital-transformation', label: 'Healthcare Digital' },
+  { href: '/services/healthcare-digital-transformation', label: 'Healthcare Digital Presence' },
+  { href: '/services/professional-researcher-visibility', label: 'Professional & Researcher Visibility' },
+  { href: '/services/conference-institutional-platforms', label: 'Conference & Institutional Platforms' },
   { href: '/services/health-media-content', label: 'Health Media & Content' },
   { href: '/services/training-capacity-building', label: 'Training & Capacity Building' },
   { href: '/services/brand-media-consulting', label: 'Brand & Media Consulting' },
@@ -12,7 +14,7 @@ const serviceLinks = [
 const companyLinks = [
   { href: '/about', label: 'About Us' },
   { href: '/team', label: 'Our Team' },
-  { href: '/success-stories', label: 'Success Stories' },
+  { href: '/success-stories', label: 'Our Work' },
   { href: '/contact', label: 'Contact' },
 ]
 
@@ -70,9 +72,8 @@ export function Footer() {
           <div className="lg:col-span-2">
             <Logo variant="full" size="lg" />
             <p className="mt-4 text-white/70 text-sm leading-relaxed max-w-sm">
-              Nigeria&apos;s health media and digital empowerment platform — helping healthcare
-              professionals grow their practice and making trusted health knowledge accessible
-              to every Nigerian.
+              Health media, digital visibility and healthcare transformation for healthcare
+              organisations, professionals, researchers and institutions.
             </p>
 
             {/* Contact */}
@@ -92,7 +93,7 @@ export function Footer() {
                 <Phone size={14} /> +234 703 051 5183
               </a>
               <div className="flex items-center gap-2 text-white/70 text-sm">
-                <MapPin size={14} /> Lagos, Nigeria
+                <MapPin size={14} /> CAC RC 8736166
               </div>
             </div>
 

@@ -1,28 +1,28 @@
-import { ShieldCheck, Users, TrendingUp } from 'lucide-react'
+import { HeartPulse, Handshake, Wrench } from 'lucide-react'
 import { SectionHeading } from '@/components/shared/SectionHeading'
 
 const reasons = [
   {
-    icon: ShieldCheck,
-    title: 'Nigeria-Verified Health Content',
+    icon: HeartPulse,
+    title: 'We Understand Healthcare',
     description:
-      'Every article and resource is reviewed by Nigerian-trained healthcare professionals. Accurate, evidence-based, and relevant to Nigeria\'s unique health challenges.',
+      'We work at the intersection of healthcare, science communication and digital technology, so we speak your language and understand your audience.',
     color: 'text-brand-teal',
     bg: 'bg-brand-teal-50',
   },
   {
-    icon: Users,
-    title: 'Built for Nigerian Professionals',
+    icon: Wrench,
+    title: 'Real Work, Delivered',
     description:
-      'We understand Nigeria\'s healthcare environment — from NHIS to NMA, MDCN regulations to state-level challenges. Our services are designed for your specific context.',
+      'We build and run real digital platforms, from design and development to hosting, deployment and technical support.',
     color: 'text-brand-green',
     bg: 'bg-emerald-50',
   },
   {
-    icon: TrendingUp,
-    title: 'Real, Measurable Growth',
+    icon: Handshake,
+    title: 'Clear, Honest Scoping',
     description:
-      'We don\'t just create content or build websites — we deliver outcomes. More patient inquiries, more professional visibility, more practice growth for Nigerian health professionals.',
+      'We start by understanding your problem, then recommend only what you need, with a written scope, timeline and cost before work begins.',
     color: 'text-brand-gold-dark',
     bg: 'bg-amber-50',
   },
@@ -35,8 +35,8 @@ export function WhyUsSection() {
         <SectionHeading
           id="why-us-heading"
           label="Why Healths.ng"
-          title="The Platform Built for Nigerian Healthcare"
-          subtitle="We understand the unique realities of building a healthcare presence in Nigeria. Everything we do is designed around your environment, your patients, and your growth."
+          title="A Digital Partner That Understands Your Field"
+          subtitle="Healthcare and science have their own audiences, standards and constraints. Our approach is built around them."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">

@@ -43,8 +43,8 @@ export function NewsletterSection() {
         <SectionHeading
           id="newsletter-heading"
           label="Newsletter"
-          title="Nigeria's Health Insights, Delivered Weekly"
-          subtitle="Join 10,000+ Nigerian healthcare professionals and health-conscious Nigerians getting expert health updates, digital growth tips, and industry news — free, every week."
+          title="Health Insights and Digital Tips from Healths.ng"
+          subtitle="Get health updates, digital visibility tips and news from Healths.ng, free."
           inverted
         />
 

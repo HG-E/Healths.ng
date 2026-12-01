@@ -1,39 +1,47 @@
-import { Monitor, Newspaper, GraduationCap, Megaphone } from 'lucide-react'
+import { Monitor, GraduationCap, Landmark, Newspaper, Presentation } from 'lucide-react'
 import { SectionHeading } from '@/components/shared/SectionHeading'
 import { ServiceCard } from '@/components/shared/ServiceCard'
 
 const services = [
   {
     icon: <Monitor size={22} />,
-    title: 'Healthcare Digital Transformation',
+    title: 'Healthcare Digital Presence',
     description:
-      'Websites, Google Business, social media, and digital marketing tailored for clinics, hospitals, and health professionals.',
+      'Websites, Google Business and online visibility for hospitals, clinics, laboratories and healthcare businesses.',
     href: '/services/healthcare-digital-transformation',
     color: 'teal' as const,
   },
   {
-    icon: <Newspaper size={22} />,
-    title: 'Health Media & Content',
+    icon: <GraduationCap size={22} />,
+    title: 'Professional & Researcher Visibility',
     description:
-      'Professional health articles, awareness campaigns, infographics, and email newsletters that inform and engage.',
-    href: '/services/health-media-content',
+      'LinkedIn, ORCID, research profiles and personal websites that make your expertise easy to discover.',
+    href: '/services/professional-researcher-visibility',
     color: 'green' as const,
   },
   {
-    icon: <GraduationCap size={22} />,
-    title: 'Training & Capacity Building',
+    icon: <Landmark size={22} />,
+    title: 'Conference & Institutional Platforms',
     description:
-      'Digital literacy, research visibility, LinkedIn branding, and healthcare marketing training for professionals.',
-    href: '/services/training-capacity-building',
+      'Conference and association websites, event information platforms and technical support.',
+    href: '/services/conference-institutional-platforms',
     color: 'gold' as const,
   },
   {
-    icon: <Megaphone size={22} />,
-    title: 'Brand & Media Consulting',
+    icon: <Newspaper size={22} />,
+    title: 'Health Media & Communication',
     description:
-      'Strategic positioning, content strategy, campaign planning, and personal branding for health professionals.',
-    href: '/services/brand-media-consulting',
+      'Health articles, awareness campaigns, educational graphics and digital storytelling.',
+    href: '/services/health-media-content',
     color: 'teal' as const,
+  },
+  {
+    icon: <Presentation size={22} />,
+    title: 'Training & Capacity Building',
+    description:
+      'Digital skills, AI productivity, visibility and research communication for professionals and teams.',
+    href: '/services/training-capacity-building',
+    color: 'green' as const,
   },
 ]
 
@@ -44,11 +52,11 @@ export function ServicesSection() {
         <SectionHeading
           id="services-heading"
           label="What We Do"
-          title="Four Ways We Grow Nigerian Healthcare Professionals"
-          subtitle="From building your digital presence to creating trusted health content, we provide end-to-end support for Nigerian clinics, hospitals, and health professionals."
+          title="Five Ways We Strengthen Healthcare and Scientific Communities Online"
+          subtitle="From websites and visibility to health media and training, practical digital support for healthcare organisations, researchers and institutions."
         />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
           {services.map((service) => (
             <ServiceCard key={service.href} {...service} />
           ))}

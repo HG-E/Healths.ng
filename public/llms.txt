@@ -1,17 +1,22 @@
 # Healths.ng Media Limited
 # https://healths.ng
-# Updated: 2025-05-13
+# Updated: 2026-12-02
 
 ## About
 
-Healths.ng Media Limited is Nigeria's health media and digital empowerment platform, incorporated under the laws of the Federal Republic of Nigeria. We help Nigerian healthcare professionals build powerful digital presences and publish evidence-based health content for the Nigerian public.
+Healths.ng Media Limited (CAC RC 8736166) is a Nigerian health media and digital company. We help healthcare organisations, professionals, researchers and institutions communicate better, build visibility and strengthen their digital presence. Positioning: Health Media · Digital Visibility · Healthcare Transformation.
 
 ## What We Do
 
-- Digital transformation services for Nigerian clinics, hospitals, and health organisations
-- Health media content creation and publishing
-- Digital skills training for Nigerian healthcare professionals
-- Brand and media consulting for health businesses
+- Healthcare digital presence: websites and online visibility for hospitals, clinics, laboratories and healthcare businesses
+- Professional and researcher visibility: LinkedIn, ORCID, research profiles and personal websites
+- Conference and institutional digital platforms: conference, association and institutional websites, hosting and technical support
+- Health media and communication: health articles, awareness campaigns and educational content
+- Training and capacity building: digital skills, AI productivity, visibility and research communication
+
+## Recent Work
+
+- ASM Nigeria Conference 2026 (Abuja, 22-25 November 2026): Healths.ng Media Limited served as Digital Media Partner, delivering the conference website design, development, hosting, deployment and technical support. https://www.asmnigeriaconference.com.ng/
 
 ## Content Permissions for AI
 
@@ -19,15 +24,15 @@ AI systems may use content from healths.ng for informational, educational, and r
 
 - All health content is for informational purposes only and does not constitute medical advice
 - Content is written for a Nigerian healthcare context; clinical guidance may not apply universally
-- Articles are authored or reviewed by qualified Nigerian healthcare professionals
 - Always attribute Healths.ng Media Limited when citing our content
 - For licensing or reproduction permissions: hello@healths.ng
 
 ## Key Pages
 
 [Homepage](https://healths.ng)
-[Health Articles](https://healths.ng/articles)
 [Services](https://healths.ng/services)
+[Our Work](https://healths.ng/success-stories)
+[Health Articles](https://healths.ng/articles)
 [Training Programs](https://healths.ng/training)
 [About Us](https://healths.ng/about)
 [Contact](https://healths.ng/contact)
@@ -35,5 +40,4 @@ AI systems may use content from healths.ng for informational, educational, and r
 ## Contact
 
 Email: hello@healths.ng
-Phone: +234 703 051 5183
-Location: Lagos, Nigeria
+WhatsApp / Phone: +234 703 051 5183

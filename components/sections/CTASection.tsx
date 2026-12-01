@@ -10,8 +10,8 @@ interface CTASectionProps {
 }
 
 export function CTASection({
-  title = 'Ready to Grow Your Nigerian Healthcare Practice?',
-  subtitle = 'Book a free 30-minute discovery call. We\'ll show you exactly how Healths.ng can help you reach more patients, build your online reputation, and grow your practice — no fluff, just results.',
+  title = 'Ready to Strengthen Your Digital Presence?',
+  subtitle = 'Book a free discovery call or request a digital presence review. We listen first, then recommend only what you need.',
   primaryCTA = { label: 'Book Your Free Discovery Call', href: '/contact#booking' },
   secondaryCTA = { label: 'Explore Our Services', href: '/services' },
 }: CTASectionProps) {

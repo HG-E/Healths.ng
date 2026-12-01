@@ -4,10 +4,11 @@ import { CheckCircle, Target, Eye, Heart, Globe, Lightbulb, Shield } from 'lucid
 import { SectionHeading } from '@/components/shared/SectionHeading'
 import { CTASection } from '@/components/sections/CTASection'
 import { buildMetadata } from '@/lib/utils/seo'
+import { SITE } from '@/lib/site'
 
 export const metadata: Metadata = buildMetadata({
   title: 'About Us',
-  description: "Learn about Healths.ng Media Limited — Nigeria's leading health media and digital empowerment platform helping healthcare professionals grow their practice and reach.",
+  description: 'Healths.ng Media Limited is a Nigerian health media and digital company helping healthcare organisations, professionals, researchers and institutions build visibility and digital capacity.',
   path: '/about',
 })
 
@@ -29,7 +30,7 @@ const pillars = [
   {
     icon: Target,
     title: 'Practical Impact',
-    description: "We don't just create content — we drive measurable results: more patient inquiries, more visibility, and more practice growth.",
+    description: "We focus on outcomes you can see and track: a clearer online presence, easier discovery and better communication.",
     bg: 'bg-amber-50',
     color: 'text-brand-gold-dark',
   },
@@ -65,9 +66,10 @@ export default function AboutPage() {
     name: 'Healths.ng Media Limited',
     url: 'https://healths.ng',
     logo: 'https://healths.ng/og/default-og.jpg',
-    description: "Nigeria's leading health media and digital empowerment platform for healthcare professionals.",
-    address: { '@type': 'PostalAddress', addressLocality: 'Lagos', addressCountry: 'NG' },
-    contactPoint: { '@type': 'ContactPoint', email: 'hello@healths.ng', contactType: 'customer service' },
+    description: 'Health media, digital visibility and healthcare transformation for healthcare organisations, professionals, researchers and institutions in Nigeria.',
+    identifier: `CAC RC ${SITE.cac}`,
+    address: { '@type': 'PostalAddress', addressCountry: 'NG' },
+    contactPoint: { '@type': 'ContactPoint', email: SITE.email, telephone: '+2347030515183', contactType: 'customer service' },
   }
 
   return (
@@ -87,8 +89,8 @@ export default function AboutPage() {
           <div className="max-w-3xl">
             <SectionHeading
               label="About Us"
-              title="Built to Solve Nigeria's Healthcare Visibility Crisis"
-              subtitle="Nigerian healthcare professionals are among the world's most capable — yet most are invisible online, underequipped digitally, and unable to scale their impact. We're here to change that."
+              title="Health Media. Digital Visibility. Healthcare Transformation."
+              subtitle="We build the digital systems, visibility, communication tools and media infrastructure that help healthcare organisations and professionals reach the people they serve."
               inverted
               align="left"
             />
@@ -139,22 +141,20 @@ export default function AboutPage() {
                   We built Healths.ng to solve both problems simultaneously — equipping professionals with the digital presence they need to thrive, while producing the trusted health content that every Nigerian deserves access to.
                 </p>
                 <p>
-                  Since 2019, we have worked with doctors, nurses, pharmacists, hospital administrators, and health NGOs across Nigeria — helping them grow, connect, and make a measurable difference.
+                  Today, Healths.ng Media Limited is a registered company (CAC RC {SITE.cac}) working across health media, digital visibility and healthcare transformation. Our recent work includes serving as Digital Media Partner for the ASM Nigeria Conference 2026.
                 </p>
               </div>
             </div>
 
-            {/* Key milestones — not repeated stats, but a timeline feel */}
             <div className="space-y-4">
               {[
-                { year: '2019', milestone: 'Founded in Lagos with a single mission: make Nigerian healthcare visible.' },
-                { year: '2021', milestone: 'Launched training programmes reaching healthcare professionals across 12 states.' },
-                { year: '2023', milestone: 'Crossed 500+ expert-reviewed health articles and 50+ organisations served.' },
-                { year: '2024', milestone: 'Expanded digital transformation services to clinics, hospitals, and NGOs nationwide.' },
-              ].map(({ year, milestone }) => (
-                <div key={year} className="flex gap-4 bg-white rounded-xl p-5 border border-gray-100">
-                  <div className="font-display font-bold text-brand-teal text-lg w-12 shrink-0">{year}</div>
-                  <p className="text-gray-700 text-sm leading-relaxed">{milestone}</p>
+                { k: 'Health media', v: 'Health information publishing and communication, the foundation Healths.ng was built on.' },
+                { k: 'Digital visibility', v: 'Websites, professional profiles and online presence for organisations, researchers and professionals.' },
+                { k: 'Healthcare transformation', v: 'Digital tools, platforms and training that help healthcare and scientific organisations work and communicate better.' },
+              ].map(({ k, v }) => (
+                <div key={k} className="bg-white rounded-xl p-5 border border-gray-100">
+                  <div className="font-display font-bold text-brand-teal text-base mb-1">{k}</div>
+                  <p className="text-gray-700 text-sm leading-relaxed">{v}</p>
                 </div>
               ))}
             </div>
@@ -186,8 +186,8 @@ export default function AboutPage() {
       </section>
 
       <CTASection
-        title="Ready to Work With Nigeria's Health Media Platform?"
-        subtitle="Whether you're a solo practitioner in Port Harcourt, a clinic in Abuja, or an NGO running health campaigns — let's talk about how Healths.ng can help you grow."
+        title="Start a Project with Healths.ng"
+        subtitle="Whether you are a clinic, a researcher, an association or a health organisation, let's talk about how we can strengthen your digital presence."
       />
     </>
   )
