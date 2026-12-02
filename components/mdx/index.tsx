@@ -98,6 +98,14 @@ export const mdxComponents: MDXComponents = {
     )
   },
 
+  table: ({ children }) => (
+    <div className="my-6 overflow-x-auto rounded-xl border border-gray-200">
+      <table className="w-full text-sm text-left border-collapse [&_th]:bg-brand-teal-50 [&_th]:font-semibold [&_th]:px-4 [&_th]:py-3 [&_td]:px-4 [&_td]:py-3 [&_tr]:border-b [&_tr]:border-gray-100">
+        <tbody>{children}</tbody>
+      </table>
+    </div>
+  ),
+
   img: ({ src, alt }) =>
     src ? <ArticleImage src={src} alt={alt ?? ''} /> : null,
 }

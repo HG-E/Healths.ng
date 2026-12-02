@@ -57,8 +57,8 @@ export default async function ArticlesPage({ searchParams }: ArticlesPageProps) 
           </nav>
           <SectionHeading
             label="Health Articles"
-            title="Evidence-Based Health Content for Nigerian Professionals"
-            subtitle={`${totalCount > 0 ? `${totalCount} articles` : 'Articles'} written by healthcare professionals, for everyone. Stay informed, stay healthy.`}
+            title="Health Insights from Healths.ng"
+            subtitle={`${totalCount > 0 ? `${totalCount} articles` : 'Articles'} on health, nursing, pharmacy, public health and more, for everyone. Stay informed, stay healthy.`}
             inverted
             align="left"
           />
