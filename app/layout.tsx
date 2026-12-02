@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from 'next'
 import { Plus_Jakarta_Sans, DM_Sans, Source_Serif_4 } from 'next/font/google'
-import { Analytics } from '@vercel/analytics/react'
 import Script from 'next/script'
+import { SafeAnalytics } from '@/components/site/SafeAnalytics'
+import { PRIVATE_PATHS } from '@/lib/privateUrl'
 import './globals.css'
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -109,7 +110,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         {children}
-        <Analytics />
+        <SafeAnalytics />
         {gaMeasurementId && (
           <>
             <Script
@@ -121,7 +122,8 @@ export default function RootLayout({
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
                 gtag('js', new Date());
-                gtag('config', '${gaMeasurementId}');
+                var hide = ${JSON.stringify(PRIVATE_PATHS)}.indexOf(location.pathname) > -1;
+                gtag('config', '${gaMeasurementId}', hide ? { page_location: location.origin + location.pathname } : {});
               `}
             </Script>
           </>
