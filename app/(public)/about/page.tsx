@@ -19,7 +19,7 @@ export const metadata: Metadata = buildMetadata({
 
 export const revalidate = 3600
 
-const SECTION = 'flex flex-col gap-7 py-14 md:py-20'
+const SECTION = 'flex flex-col gap-7 py-9 md:py-20'
 
 export default async function AboutPage() {
   const reviewers = getReviewers()
@@ -59,7 +59,7 @@ export default async function AboutPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
 
       <section className="bg-brand-teal-50">
-        <Wrap className="grid items-center gap-8 py-12 md:py-20 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
+        <Wrap className="grid items-center gap-8 py-8 md:py-20 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
           <div className="flex flex-col items-start gap-5">
           <Eyebrow className="text-brand-teal-dark">About Healths.ng</Eyebrow>
           <h1 className={cn(H1, 'max-w-[860px]')}>Reliable health knowledge, and the professionals behind it.</h1>

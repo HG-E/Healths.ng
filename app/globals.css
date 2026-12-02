@@ -221,6 +221,10 @@ html:has(dialog.sheet[open]) { overflow: hidden; }
 
 @keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
 
+/* Groups of buttons: each hugs its words and wraps only when it must. */
+.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.cta-row > p { flex-basis: 100%; }
+
 /* Skip navigation */
 .skip-nav {
   position: absolute;

@@ -3,7 +3,7 @@ import { CalendarCheck, GraduationCap, Lightbulb, Repeat, UserRound } from 'luci
 import { Scene } from '@/components/art/Scene'
 import { Steps } from '@/components/art/Steps'
 import Image from 'next/image'
-import { ButtonLink, CtaBand, Eyebrow, H1, H2, LEAD, TEXT_LINK, Wrap } from '@/components/site/ui'
+import { ButtonLink, CtaBand, Eyebrow, H1, H2, LEAD, ACTION, Wrap } from '@/components/site/ui'
 import { getSiteSettings } from '@/lib/content/site'
 import { whatsappLink } from '@/lib/site'
 import { buildMetadata } from '@/lib/utils/seo'
@@ -30,7 +30,7 @@ const formats = [
   { name: 'In-house day', body: 'A full day at your facility, built around your team.', highlight: true },
 ]
 
-const SECTION = 'flex flex-col gap-7 py-14 md:py-[72px]'
+const SECTION = 'flex flex-col gap-7 py-9 md:py-[72px]'
 
 export default function TrainingPage() {
   const settings = getSiteSettings()
@@ -38,7 +38,7 @@ export default function TrainingPage() {
   return (
     <>
       <section className="bg-brand-charcoal text-white">
-        <Wrap className="grid items-center gap-8 py-12 md:py-[72px] lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
+        <Wrap className="grid items-center gap-8 py-8 md:py-[72px] lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
           <div className="flex flex-col items-start gap-5">
           <Eyebrow className="text-brand-gold">Training</Eyebrow>
           <h1 className={cn(H1, 'max-w-[820px]')}>Learn to be seen for the work you do.</h1>
@@ -74,7 +74,7 @@ export default function TrainingPage() {
                 <h3 className="text-[22px] font-extrabold">{title}</h3>
                 <p className="leading-relaxed text-brand-slate">{body}</p>
                 {settings[detail] && <p className="text-sm text-brand-slate">{settings[detail]}</p>}
-                <a href={whatsappLink(`Hello Healths.ng, I would like to reserve a place on "${title}". Please share dates and pricing.`)} target="_blank" rel="noopener noreferrer" className={cn(TEXT_LINK, 'mt-auto')}>
+                <a href={whatsappLink(`Hello Healths.ng, I would like to reserve a place on "${title}". Please share dates and pricing.`)} target="_blank" rel="noopener noreferrer" className={cn(ACTION, 'mt-auto')}>
                   Reserve a place
                 </a>
               </div>
@@ -101,7 +101,7 @@ export default function TrainingPage() {
       </section>
 
       <section aria-label="Your facilitator">
-        <Wrap className="py-14 md:py-[72px]">
+        <Wrap className="py-9 md:py-[72px]">
           <div className="grid max-w-[900px] items-center gap-10 sm:grid-cols-[200px_1fr]">
             <div className="relative flex h-60 w-[200px] items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-brand-teal to-brand-green font-display text-5xl font-extrabold text-white">
               {settings.facilitatorPhoto ? <Image src={settings.facilitatorPhoto} alt="Ekene Hillary" fill className="object-cover" sizes="200px" /> : 'EH'}

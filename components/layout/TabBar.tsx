@@ -114,14 +114,16 @@ export function TabBar() {
               </li>
             ))}
           </ul>
-          <Link href="/get-featured" onClick={close} className={cn(BUTTON.gold, 'gap-2')}>
+          <div className="grid grid-cols-2 gap-2">
+          <Link href="/get-featured" onClick={close} className={cn(BUTTON.gold, 'gap-1.5 px-2')}>
             <UserPlus size={20} aria-hidden="true" />
             Get Featured
           </Link>
-          <a href={whatsappLink('Hello Healths.ng, I have a question.')} target="_blank" rel="noopener noreferrer" className={cn(BUTTON.primary, 'gap-2')}>
+          <a href={whatsappLink('Hello Healths.ng, I have a question.')} target="_blank" rel="noopener noreferrer" className={cn(BUTTON.primary, 'gap-1.5 px-2')}>
             <MessageCircle size={20} aria-hidden="true" />
-            Chat on WhatsApp
+            WhatsApp
           </a>
+          </div>
           <p className="flex justify-center gap-6 text-sm text-brand-slate">
             <Link href="/privacy-policy" onClick={close} className="py-2 underline underline-offset-2">Privacy</Link>
             <Link href="/terms" onClick={close} className="py-2 underline underline-offset-2">Terms</Link>

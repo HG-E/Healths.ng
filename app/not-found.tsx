@@ -8,7 +8,7 @@ export default function NotFound() {
         <span className="text-xs font-bold tracking-[0.12em] text-brand-teal">404</span>
         <h1 className={H2}>We could not find that page.</h1>
         <p className="text-brand-slate">It may have moved. Try the articles, or tell us what you were looking for.</p>
-        <div className="flex flex-wrap justify-center gap-3">
+        <div className="cta-row justify-center">
           <ButtonLink href="/">Go to the homepage</ButtonLink>
           <ButtonLink href="/articles" variant="outline">Read articles</ButtonLink>
           <ButtonLink href="/contact" variant="outline">Contact us</ButtonLink>

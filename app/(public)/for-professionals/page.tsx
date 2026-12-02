@@ -5,7 +5,7 @@ import { spotlightSteps } from '@/components/art/steps-data'
 import Link from 'next/link'
 import { BadgeCheck, GraduationCap, PenLine, Star } from 'lucide-react'
 import { SpotlightPortrait } from '@/components/site/SpotlightPortrait'
-import { ButtonLink, CtaBand, Eyebrow, H1, H2, LEAD, TEXT_LINK, VerifiedBadge, Wrap } from '@/components/site/ui'
+import { ButtonLink, CtaBand, Eyebrow, H1, H2, LEAD, ACTION, VerifiedBadge, Wrap } from '@/components/site/ui'
 import { getSiteSettings, getSpotlights } from '@/lib/content/site'
 import { buildMetadata } from '@/lib/utils/seo'
 import { cn } from '@/lib/utils'
@@ -24,7 +24,7 @@ const ways = [
   { icon: PenLine, title: 'Write for us', body: 'Contribute a bylined article or serve as a reviewer. Your credentials appear on every piece you touch.', href: '/get-featured?interest=contributor', action: 'Become a contributor' },
 ]
 
-const SECTION = 'flex flex-col gap-8 py-14 md:py-[88px]'
+const SECTION = 'flex flex-col gap-8 py-9 md:py-[88px]'
 
 export default function ForProfessionalsPage() {
   const spotlight = getSpotlights()[0]
@@ -33,14 +33,14 @@ export default function ForProfessionalsPage() {
   return (
     <>
       <section className="bg-gradient-to-br from-brand-teal-dark to-brand-charcoal text-white">
-        <Wrap className={'grid items-center gap-10 py-12 md:py-[88px] lg:grid-cols-2 lg:gap-14'}>
+        <Wrap className={'grid items-center gap-4 lg:gap-10 py-8 md:py-[88px] lg:grid-cols-2 lg:gap-14'}>
           <div className="flex max-w-[760px] flex-col gap-5">
             <Eyebrow className="text-brand-gold">For licensed health professionals</Eyebrow>
             <h1 className={H1}>Your expertise deserves to be found.</h1>
             <p className={cn(LEAD, 'text-white/90')}>
               Doctors, nurses, pharmacists, lab scientists and researchers: get featured, build a credible online presence, and be found by the patients and partners looking for you.
             </p>
-            <div className="flex flex-wrap gap-3.5">
+            <div className="cta-row">
               <ButtonLink href="/get-featured" variant="gold">Apply to be featured</ButtonLink>
               <ButtonLink href="/spotlights" variant="outlineWhite">See Spotlights</ButtonLink>
             </div>
@@ -61,7 +61,7 @@ export default function ForProfessionalsPage() {
               )}
             </Link>
           ) : (
-            <Scene person="doctor" icons={[Star, BadgeCheck]} says="Let them find you." />
+            <Scene person="doctor" icons={[Star, BadgeCheck]} says="Let them find you." className="order-first max-w-[220px] sm:max-w-[320px] lg:order-none" />
           )}
         </Wrap>
       </section>
@@ -77,7 +77,7 @@ export default function ForProfessionalsPage() {
                 </span>
                 <h3 className="text-[22px] font-bold">{title}</h3>
                 <p className="leading-relaxed text-brand-slate">{body}</p>
-                <Link href={href} className={cn(TEXT_LINK, 'mt-auto')}>{action}</Link>
+                <Link href={href} className={cn(ACTION, 'mt-auto')}>{action}</Link>
               </div>
             ))}
           </div>

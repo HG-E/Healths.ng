@@ -4,7 +4,7 @@ import { Scene } from '@/components/art/Scene'
 import { Steps } from '@/components/art/Steps'
 import { workingSteps } from '@/components/art/steps-data'
 import Link from 'next/link'
-import { ButtonLink, CtaBand, Eyebrow, H1, H2, LEAD, Wrap } from '@/components/site/ui'
+import { ButtonLink, CtaBand, ACTION, Eyebrow, H1, H2, LEAD, Wrap } from '@/components/site/ui'
 import { whatsappLink } from '@/lib/site'
 import { buildMetadata } from '@/lib/utils/seo'
 import { cn } from '@/lib/utils'
@@ -63,7 +63,7 @@ const faqs = [
   { q: 'How fast do you reply?', a: 'Within 24 business hours.' },
 ]
 
-const SECTION = 'flex flex-col gap-8 py-14 md:py-20'
+const SECTION = 'flex flex-col gap-8 py-9 md:py-20'
 
 function QuoteRow({ name, body }: { name: string; body?: string }) {
   return (
@@ -72,7 +72,7 @@ function QuoteRow({ name, body }: { name: string; body?: string }) {
         <b>{name}</b>
         {body && <span className="block text-sm text-brand-slate">{body}</span>}
       </span>
-      <span className="text-sm font-bold text-brand-teal">Get pricing</span>
+      <span className="inline-flex min-h-10 items-center rounded-full bg-brand-teal-50 px-4 text-sm font-bold text-brand-teal-dark">Get pricing</span>
     </a>
   )
 }
@@ -81,14 +81,14 @@ export default function ServicesPage() {
   return (
     <>
       <section className="bg-gradient-to-br from-brand-teal-dark to-brand-charcoal text-white">
-        <Wrap className="grid items-center gap-8 py-12 md:py-20 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
+        <Wrap className="grid items-center gap-8 py-8 md:py-20 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
           <div className="flex flex-col items-start gap-5">
           <Eyebrow className="text-brand-gold">Healths.ng Services</Eyebrow>
           <h1 className={cn(H1, 'max-w-[820px]')}>Be easy to find. Be easy to trust.</h1>
           <p className={cn(LEAD, 'max-w-[680px] text-white/90')}>
             Digital presence, content and training for hospitals, laboratories, researchers, associations and health-tech founders, from the team behind Healths.ng.
           </p>
-          <div className="flex flex-wrap gap-3.5">
+          <div className="cta-row">
             <ButtonLink href="/free-review" variant="gold">Get my free Digital Presence Review</ButtonLink>
             <ButtonLink href={whatsappLink('Hello Healths.ng, I would like to talk about your services.')} variant="outlineWhite">Chat on WhatsApp</ButtonLink>
           </div>
@@ -153,11 +153,11 @@ export default function ServicesPage() {
       </section>
 
       <section className="bg-brand-off-white">
-        <Wrap className="grid gap-8 py-14 md:py-20 lg:grid-cols-2">
+        <Wrap className="grid gap-8 py-9 md:py-20 lg:grid-cols-2">
           <div className="flex flex-col gap-4">
             <h2 className={H2}>Training</h2>
             {training.map((t) => <QuoteRow key={t.name} {...t} />)}
-            <Link href="/training" className="self-start font-bold text-brand-teal underline underline-offset-2">See the cohorts</Link>
+            <Link href="/training" className={ACTION}>See the cohorts →</Link>
           </div>
           <div className="flex flex-col gap-4">
             <h2 className={H2}>One-time services</h2>

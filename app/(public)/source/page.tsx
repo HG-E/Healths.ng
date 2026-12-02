@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ClipboardList, FlaskConical, MessageSquareText, Package, Search, Share2, ShieldCheck, Store, TestTube, Wrench } from 'lucide-react'
 import { SourceHeader, SupplierCard } from '@/components/source/Parts'
-import { ButtonLink, CARD, CtaBand, H2, TEXT_LINK, Wrap } from '@/components/site/ui'
+import { ButtonLink, CARD, CtaBand, H2, Wrap, ACTION, TEXT_LINK } from '@/components/site/ui'
 import { CATEGORIES } from '@/lib/source/options'
 import { getSuppliers } from '@/lib/source/data'
 import { buildMetadata } from '@/lib/utils/seo'
@@ -39,7 +39,7 @@ export default function SourcePage() {
       </SourceHeader>
 
       <section aria-labelledby="need-heading">
-        <Wrap className="flex flex-col gap-6 py-12 md:py-16">
+        <Wrap className="flex flex-col gap-6 py-8 md:py-16">
           <h2 id="need-heading" className={H2}>What do you need?</h2>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
             {CATEGORIES.map(({ value, label }) => {
@@ -59,7 +59,7 @@ export default function SourcePage() {
       </section>
 
       <section className="bg-brand-off-white" aria-labelledby="how-heading">
-        <Wrap className="flex flex-col gap-6 py-12 md:py-16">
+        <Wrap className="flex flex-col gap-6 py-8 md:py-16">
           <h2 id="how-heading" className={H2}>How it works</h2>
           <ol className="grid gap-4 md:grid-cols-3">
             {steps.map(({ icon: Icon, title, body }, i) => (
@@ -70,16 +70,16 @@ export default function SourcePage() {
               </li>
             ))}
           </ol>
-          <Link href="/source/trust" className={`${TEXT_LINK} self-start py-1`}>What we check, how reviews work and how we earn</Link>
+          <Link href="/source/trust" className={`${ACTION} py-2`}>What we check, how reviews work and how we earn</Link>
         </Wrap>
       </section>
 
       {suppliers.length > 0 && (
         <section aria-labelledby="suppliers-heading">
-          <Wrap className="flex flex-col gap-6 py-12 md:py-16">
+          <Wrap className="flex flex-col gap-6 py-8 md:py-16">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <h2 id="suppliers-heading" className={H2}>Suppliers</h2>
-              <Link href="/source/suppliers" className={TEXT_LINK}>See all</Link>
+              <Link href="/source/suppliers" className={ACTION}>See all</Link>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {suppliers.slice(0, 3).map((s) => <SupplierCard key={s.slug} supplier={s} />)}

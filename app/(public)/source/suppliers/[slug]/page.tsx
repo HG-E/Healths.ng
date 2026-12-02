@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { Check as CheckIcon } from 'lucide-react'
 import { RatingSummary, SourceHeader, Stars } from '@/components/source/Parts'
-import { ButtonLink, CARD, TEXT_LINK } from '@/components/site/ui'
+import { ButtonLink, CARD, ACTION, TEXT_LINK } from '@/components/site/ui'
 import { categoryLabel, checkLabel } from '@/lib/source/options'
 import { getSupplier, getSuppliers } from '@/lib/source/data'
 import { SITE } from '@/lib/site'
@@ -37,7 +37,7 @@ export default async function SupplierPage({ params }: Props) {
           <p className="text-sm font-bold">{[s.sponsored && 'Sponsored: this supplier pays for placement or promotion.', s.founding && 'Founding supplier.'].filter(Boolean).join(' ')}</p>
         )}
         {s.summary && <p className="whitespace-pre-line break-words text-[17px] leading-relaxed">{s.summary}</p>}
-        {s.website && <a href={s.website} target="_blank" rel="noopener noreferrer nofollow" className={`${TEXT_LINK} self-start break-all py-1`}>Visit website</a>}
+        {s.website && <a href={s.website} target="_blank" rel="noopener noreferrer nofollow" className={ACTION}>Visit website</a>}
 
         <section className={`${CARD} flex flex-col gap-4`} aria-labelledby="checks-heading">
           <h2 id="checks-heading" className="text-xl font-extrabold">What we checked</h2>

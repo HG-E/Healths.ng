@@ -25,7 +25,7 @@ export default function SuppliersPage() {
           <div className="mx-auto flex max-w-[640px] flex-col items-center gap-4 py-10 text-center">
             <h2 className={H2}>We are checking our first suppliers.</h2>
             <p className="leading-relaxed text-brand-slate">We would rather show an empty list than an unchecked one. You can still ask us for help today.</p>
-            <div className="flex flex-wrap justify-center gap-3">
+            <div className="cta-row justify-center">
               <ButtonLink href="/source/request">Request help</ButtonLink>
               <ButtonLink href="/source/list-your-business" variant="outline">List your business</ButtonLink>
             </div>

@@ -5,7 +5,7 @@ import { Check, MessageCircle } from 'lucide-react'
 import { Scene } from '@/components/art/Scene'
 import { Steps } from '@/components/art/Steps'
 import { enquirySteps } from '@/components/art/steps-data'
-import { ButtonLink, CtaBand, Eyebrow, H1, H2, LEAD, TEXT_LINK, Wrap } from '@/components/site/ui'
+import { ButtonLink, CtaBand, Eyebrow, H1, H2, LEAD, Wrap, ACTION } from '@/components/site/ui'
 import { whatsappLink } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
@@ -49,13 +49,13 @@ export function ServicePage({
   return (
     <>
       <section className="bg-gradient-to-br from-brand-teal-dark to-brand-charcoal text-white">
-        <Wrap className="grid items-center gap-8 py-12 md:py-20 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
+        <Wrap className="grid items-center gap-8 py-8 md:py-20 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
           <div className="flex flex-col items-start gap-5">
           <Breadcrumbs tone="dark" className="-ml-1" items={[{ label: 'Services', href: '/services' }, { label: title }]} />
           <HeroIcon size={32} className="text-brand-gold" aria-hidden="true" />
           <h1 className={cn(H1, 'max-w-[820px]')}>{title}</h1>
           <p className={cn(LEAD, 'max-w-[680px] text-white/90')}>{intro}</p>
-          <div className="flex flex-wrap gap-3.5">
+          <div className="cta-row">
             <ButtonLink href={whatsapp} variant="gold">{primaryCta.label}</ButtonLink>
             <ButtonLink href={secondaryCta.href} variant="outlineWhite">{secondaryCta.label}</ButtonLink>
           </div>
@@ -65,7 +65,7 @@ export function ServicePage({
       </section>
 
       <section aria-labelledby="features-heading">
-        <Wrap className="flex flex-col gap-8 py-14 md:py-20">
+        <Wrap className="flex flex-col gap-8 py-9 md:py-20">
           <h2 id="features-heading" className={H2}>{featuresTitle}</h2>
           <div className="reveal-group grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {features.map(({ icon: Icon, title: name, description }) => (
@@ -82,14 +82,14 @@ export function ServicePage({
       </section>
 
       <section className="bg-brand-teal-50" aria-labelledby="start-heading">
-        <Wrap className="flex flex-col gap-8 py-14 md:py-20">
+        <Wrap className="flex flex-col gap-8 py-9 md:py-20">
           <h2 id="start-heading" className={H2}>How to get started</h2>
           <Steps steps={enquirySteps} />
         </Wrap>
       </section>
 
       <section className="bg-brand-off-white" aria-labelledby="audience-heading">
-        <Wrap className="grid items-center gap-10 py-14 md:py-20 lg:grid-cols-2 lg:gap-14">
+        <Wrap className="grid items-center gap-10 py-9 md:py-20 lg:grid-cols-2 lg:gap-14">
           <div className="flex flex-col gap-6">
             <h2 id="audience-heading" className={H2}>{audienceTitle}</h2>
             <ul className="flex flex-col gap-3">
@@ -107,7 +107,7 @@ export function ServicePage({
             <p className="leading-relaxed text-brand-slate">
               {proof?.body ?? 'Every project is different. Tell us what you need and we will send a clear proposal.'}
             </p>
-            {proof && <Link href={proof.href} className={TEXT_LINK}>{proof.linkLabel}</Link>}
+            {proof && <Link href={proof.href} className={ACTION}>{proof.linkLabel}</Link>}
             <ButtonLink href={whatsapp} className="w-full">Get pricing on WhatsApp</ButtonLink>
           </div>
         </Wrap>

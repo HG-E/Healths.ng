@@ -10,7 +10,7 @@ import { HeroSection } from '@/components/sections/HeroSection'
 import { InstallApp } from '@/components/site/InstallApp'
 import { buildMetadata } from '@/lib/utils/seo'
 import { NewsletterSection } from '@/components/sections/NewsletterSection'
-import { ButtonLink, Eyebrow, H2, TEXT_LINK, Wrap } from '@/components/site/ui'
+import { ButtonLink, Eyebrow, H2, Wrap, ACTION, TEXT_LINK } from '@/components/site/ui'
 import { getActiveCategories, getAllArticles } from '@/lib/content/articles'
 import { getReviewers, getSiteSettings, getSpotlights } from '@/lib/content/site'
 import { ASM, SITE } from '@/lib/site'
@@ -65,7 +65,7 @@ const faqs = [
   { q: 'How fast do you reply?', a: 'Within 24 business hours.' },
 ]
 
-const SECTION = 'py-12 md:py-24'
+const SECTION = 'py-9 md:py-24'
 
 export default async function HomePage() {
   const [all, categories] = await Promise.all([getAllArticles(), getActiveCategories()])
@@ -97,7 +97,7 @@ export default async function HomePage() {
       <HeroSection reviewer={reviewers[0]} />
 
       <section aria-labelledby="paths-heading">
-        <Wrap className="flex flex-col gap-4 pb-10 pt-8 md:gap-5 md:pt-14">
+        <Wrap className="flex flex-col gap-3.5 pb-6 pt-6 md:gap-5 md:pb-10 md:pt-14">
           <h2 id="paths-heading" className="font-display text-2xl font-extrabold md:text-[30px]">Start where you are</h2>
           <div className="reveal-group grid gap-3 md:grid-cols-3 md:gap-5">
             {paths.map(({ icon: Icon, href, label, title, body, action, highlight }) => (
@@ -115,7 +115,7 @@ export default async function HomePage() {
                 <span className="text-[11px] font-bold tracking-[0.08em] text-brand-teal md:text-xs md:tracking-[0.1em]">{label}</span>
                 <span className="font-display text-lg font-bold leading-tight md:text-[22px]">{title}</span>
                 <span className="text-sm leading-normal text-brand-slate md:text-[15px] md:leading-relaxed">{body}</span>
-                <span className="col-start-2 mt-auto pt-1.5 text-sm font-bold text-brand-teal md:text-base">{action} →</span>
+                <span className={cn(ACTION, 'col-start-2 mt-2 justify-self-start md:mt-auto', highlight && 'bg-brand-teal text-white')}>{action} →</span>
               </Link>
             ))}
           </div>
@@ -123,14 +123,14 @@ export default async function HomePage() {
       </section>
 
       <section aria-labelledby="source-heading">
-        <Wrap className="pb-10">
+        <Wrap className="pb-6 md:pb-10">
           <div className="reveal flex flex-col items-start justify-between gap-5 rounded-2xl bg-brand-teal-dark p-6 text-white md:flex-row md:items-center md:p-8">
             <div className="flex max-w-[680px] flex-col gap-2">
               <Eyebrow className="text-brand-gold">New: Healths.ng Source</Eyebrow>
               <h2 id="source-heading" className="font-display text-[22px] font-extrabold leading-tight md:text-[28px]">Stuck on lab equipment, repairs or supplies?</h2>
               <p className="leading-relaxed text-white/90">Tell us what you need. Asking for help is free, and we show plainly what we have checked.</p>
             </div>
-            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+            <div className="cta-row">
               <ButtonLink href="/source/request" variant="gold">Request help</ButtonLink>
               <ButtonLink href="/source" variant="outlineWhite">How it works</ButtonLink>
             </div>
@@ -151,7 +151,7 @@ export default async function HomePage() {
                   {r.name}{r.credential && `, ${r.credential}`}
                 </span>
               ))}
-              <Link href="/about#reviewers" className={TEXT_LINK}>Meet the reviewers and read our editorial policy</Link>
+              <Link href="/about#reviewers" className={`${ACTION} py-2`}>Meet the reviewers and our editorial policy</Link>
             </div>
           </Wrap>
         </section>
@@ -159,50 +159,49 @@ export default async function HomePage() {
 
       {articles.length > 0 && (
         <section aria-labelledby="latest-heading">
-          <Wrap className={cn(SECTION, 'flex flex-col gap-8')}>
-            <div className="flex flex-wrap items-end justify-between gap-4">
+          <Wrap className={cn(SECTION, 'flex flex-col gap-4 md:gap-8')}>
+            <div className="flex items-center justify-between gap-3">
               <h2 id="latest-heading" className={H2}>Latest health articles</h2>
-              <Link href="/articles" className={TEXT_LINK}>View all articles</Link>
+              <Link href="/articles" className={cn(ACTION, 'shrink-0 self-center')}>View all<span className="sr-only"> articles</span> →</Link>
             </div>
-            <div className="swipe reveal gap-4 md:grid md:grid-cols-3 md:gap-6">
-              {articles.map((a, i) => <ArticleCard key={a.slug} article={a} index={i} />)}
-            </div>
-            <div className="flex flex-col gap-4">
-              <h3 className="text-lg font-extrabold">Browse by topic</h3>
-              <ul className="reveal-group grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
+            <nav aria-label="Article topics">
+              <ul className="flex flex-wrap gap-2 md:grid md:grid-cols-3 md:gap-2.5 lg:grid-cols-5">
                 {categories.map(({ value, label }) => {
                   const Icon = topicIcons[value] ?? BookOpen
                   const count = all.filter((a) => a.category === value).length
                   return (
-                    <li key={value} className="last:odd:col-span-2 md:last:odd:col-span-1">
-                      <Link href={`/articles?category=${value}`} className="flex h-full items-center gap-3 rounded-2xl bg-brand-teal-50 p-3.5 transition-[translate] duration-200 active:bg-[#d4ecec] motion-safe:hover:-translate-y-1">
-                        <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white text-brand-teal">
-                          <Icon size={22} aria-hidden="true" />
+                    <li key={value}>
+                      <Link href={`/articles?category=${value}`} className="flex h-full min-h-10 items-center gap-2 rounded-full bg-brand-teal-50 py-1 pl-1 pr-3 md:gap-2.5 transition-[background-color,scale] duration-150 hover:bg-[#d4ecec] active:scale-[0.97] md:rounded-2xl md:p-3">
+                        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-white text-brand-teal md:size-10 md:rounded-xl">
+                          <Icon size={20} aria-hidden="true" />
                         </span>
-                        <span className="min-w-0 leading-tight">
-                          <b className="block text-sm">{label}</b>
-                          <span className="text-xs text-brand-slate">{count} {count === 1 ? 'article' : 'articles'}</span>
+                        <span className="flex items-baseline gap-1.5 leading-tight md:block">
+                          <b className="text-[13px] md:block md:text-sm">{label}</b>
+                          <span className="text-xs text-brand-slate">{count}<span className="max-md:sr-only"> {count === 1 ? 'article' : 'articles'}</span></span>
                         </span>
                       </Link>
                     </li>
                   )
                 })}
               </ul>
+            </nav>
+            <div className="swipe reveal gap-4 md:grid md:grid-cols-3 md:gap-6">
+              {articles.map((a, i) => <ArticleCard key={a.slug} article={a} index={i} />)}
             </div>
           </Wrap>
         </section>
       )}
 
       <section className="bg-brand-off-white" aria-labelledby="pros-heading">
-        <Wrap className={cn(SECTION, 'grid items-center gap-10 md:grid-cols-2 md:gap-14')}>
+        <Wrap className={cn(SECTION, 'grid items-center gap-4 md:grid-cols-2 md:gap-14')}>
           {spotlight?.portrait ? (
             <div className="relative h-64 overflow-hidden rounded-2xl md:h-[380px]">
               <Image src={spotlight.portrait} alt={spotlight.name} fill className="object-cover" sizes="(max-width: 768px) 100vw, 560px" />
             </div>
           ) : (
-            <Scene person="scientist" icons={[Star, BadgeCheck]} says="Can people find my work?" className="order-last sm:max-w-[400px] md:order-first" />
+            <Scene person="scientist" icons={[Star, BadgeCheck]} says="Can people find my work?" className="max-w-[240px] sm:max-w-[340px] md:max-w-[400px]" />
           )}
-          <div className="flex max-w-[720px] flex-col gap-5">
+          <div className="flex max-w-[720px] flex-col gap-3.5 md:gap-5">
             <Eyebrow>For health professionals</Eyebrow>
             <h2 id="pros-heading" className={H2}>Your expertise deserves to be found.</h2>
             <p className="text-[17px] leading-relaxed text-brand-slate md:text-lg">
@@ -215,7 +214,7 @@ export default async function HomePage() {
                 {spotlight.oneLine && <span className="text-[15px] text-brand-slate">{spotlight.oneLine}</span>}
               </Link>
             )}
-            <div className="flex flex-wrap gap-3.5">
+            <div className="cta-row">
               <ButtonLink href="/get-featured" variant="gold">Get featured</ButtonLink>
               <ButtonLink href="/spotlights" variant="outline">{spotlight ? 'Read Spotlights' : 'About Spotlights'}</ButtonLink>
             </div>
@@ -224,7 +223,7 @@ export default async function HomePage() {
       </section>
 
       <section aria-labelledby="services-heading">
-        <Wrap className={cn(SECTION, 'flex flex-col gap-8')}>
+        <Wrap className={cn(SECTION, 'flex flex-col gap-5 md:gap-8')}>
           <div className="flex max-w-[720px] flex-col gap-2.5">
             <Eyebrow>Healths.ng Services</Eyebrow>
             <h2 id="services-heading" className={H2}>Get found by the patients and partners looking for you.</h2>
@@ -254,7 +253,7 @@ export default async function HomePage() {
                 We check how you appear on Google, your website, your social pages and your trust signals, then send a one-page plan in 2 business days.
               </p>
             </div>
-            <div className="flex flex-wrap gap-3">
+            <div className="cta-row">
               <ButtonLink href="/free-review" variant="gold">Get my free review</ButtonLink>
               <ButtonLink href="/services" variant="outlineWhite">See services and pricing</ButtonLink>
             </div>
@@ -263,10 +262,10 @@ export default async function HomePage() {
       </section>
 
       <section className="bg-brand-charcoal text-white" aria-labelledby="work-heading">
-        <Wrap className={cn(SECTION, 'flex flex-col gap-8')}>
+        <Wrap className={cn(SECTION, 'flex flex-col gap-5 md:gap-8')}>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 id="work-heading" className={H2}>Our work</h2>
-            <Link href="/success-stories" className="font-bold text-brand-gold underline underline-offset-2">See the case study</Link>
+            <Link href="/success-stories" className="inline-flex min-h-11 items-center self-start rounded-full border border-brand-gold/60 px-4 text-sm font-bold text-brand-gold">See the case study</Link>
           </div>
           <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,640px)_1fr]">
           <Link href="/success-stories" className="reveal flex flex-col gap-3 rounded-2xl bg-brand-charcoal-light p-7 md:p-8">
@@ -300,7 +299,7 @@ export default async function HomePage() {
       )}
 
       <section className="bg-brand-off-white" aria-labelledby="standards-heading">
-        <Wrap className={cn(SECTION, 'flex flex-col gap-8')}>
+        <Wrap className={cn(SECTION, 'flex flex-col gap-5 md:gap-8')}>
           <div className="flex max-w-[720px] flex-col gap-2.5">
             <Eyebrow>Our standards</Eyebrow>
             <h2 id="standards-heading" className={H2}>What you can hold us to.</h2>
@@ -318,7 +317,7 @@ export default async function HomePage() {
               </li>
             ))}
           </ul>
-          <Link href="/about#editorial-policy" className={cn(TEXT_LINK, 'self-start py-2')}>Read our editorial policy</Link>
+          <Link href="/about#editorial-policy" className={ACTION}>Read our editorial policy →</Link>
         </Wrap>
       </section>
 

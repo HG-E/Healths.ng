@@ -4,7 +4,7 @@ import { Scene } from '@/components/art/Scene'
 import Link from 'next/link'
 import { BookingForm } from '@/components/site/BookingForm'
 import { LeadForm } from '@/components/site/LeadForm'
-import { Eyebrow, H2, TEXT_LINK, Wrap } from '@/components/site/ui'
+import { Eyebrow, H2, Wrap, ACTION, TEXT_LINK } from '@/components/site/ui'
 import { SITE, whatsappLink } from '@/lib/site'
 import { buildMetadata } from '@/lib/utils/seo'
 
@@ -42,7 +42,7 @@ export default function ContactPage() {
                   {title}
                 </b>
                 <span className="break-words text-[15px] leading-normal text-brand-slate">{body}</span>
-                <a href={href} {...(href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })} className={`${TEXT_LINK} self-start pt-1`}>
+                <a href={href} {...(href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })} className={`${ACTION} mt-1`}>
                   {action}
                 </a>
               </div>
@@ -72,7 +72,7 @@ export default function ContactPage() {
       </section>
 
       <section id="booking" className="scroll-mt-6" aria-labelledby="booking-heading">
-        <div className="mx-auto flex max-w-[760px] flex-col gap-4 px-5 py-14 md:py-20">
+        <div className="mx-auto flex max-w-[760px] flex-col gap-4 px-5 py-9 md:py-20">
           <h2 id="booking-heading" className={H2}>Book a free discovery call</h2>
           <p className="text-brand-slate">30 minutes. No commitment. A conversation about your goals.</p>
           <div className="rounded-2xl border p-6 md:p-8">

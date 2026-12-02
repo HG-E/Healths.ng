@@ -25,7 +25,7 @@ export default function SpotlightsPage() {
   return (
     <>
       <section className="bg-brand-teal-dark text-white">
-        <Wrap className="grid items-center gap-8 py-12 md:py-[72px] lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
+        <Wrap className="grid items-center gap-8 py-8 md:py-[72px] lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
           <div className="flex flex-col items-start gap-5">
           <Eyebrow className="text-brand-gold">Spotlights</Eyebrow>
           <h1 className={cn(H1, 'max-w-[820px]')}>The Nigerian health professionals worth knowing.</h1>
@@ -63,7 +63,7 @@ export default function SpotlightsPage() {
 
       {more.length > 0 && (
         <section className="bg-brand-off-white" aria-labelledby="more-heading">
-          <Wrap className="flex flex-col gap-7 py-14 md:py-[72px]">
+          <Wrap className="flex flex-col gap-7 py-9 md:py-[72px]">
             <h2 id="more-heading" className={H2}>More Spotlights</h2>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {more.map((s) => (
@@ -85,7 +85,7 @@ export default function SpotlightsPage() {
       )}
 
       <section aria-labelledby="how-heading">
-        <Wrap className="flex flex-col gap-7 py-14 md:py-[72px]">
+        <Wrap className="flex flex-col gap-7 py-9 md:py-[72px]">
           <h2 id="how-heading" className={H2}>How a Spotlight works</h2>
           <Steps steps={spotlightSteps} />
         </Wrap>

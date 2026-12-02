@@ -50,10 +50,10 @@ export function NewsletterForm({ stacked = false, source = 'website' }: { stacke
         required
         autoComplete="email"
         placeholder="you@example.com"
-        className={cn(FIELD, !stacked && 'min-w-0 flex-[1_1_240px]')}
+        className={cn(FIELD, 'rounded-full px-5', !stacked && 'min-w-0 flex-[1_1_240px]')}
       />
       <input type="text" name="company_fax" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
-      <button type="submit" disabled={state === 'sending'} className={cn(BUTTON.primary, 'disabled:opacity-60')}>
+      <button type="submit" disabled={state === 'sending'} className={cn(BUTTON.primary, 'min-h-[52px] disabled:opacity-60', !stacked && 'max-sm:w-full')}>
         {state === 'sending' ? 'Subscribing...' : 'Subscribe free'}
       </button>
       {state === 'error' && (

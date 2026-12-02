@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { cn } from '@/lib/utils'
 import { whatsappLink } from '@/lib/site'
 import { track, visitorSource } from '@/lib/track'
-import { BUTTON, TEXT_LINK } from '@/components/site/ui'
+import { BUTTON, ACTION, TEXT_LINK } from '@/components/site/ui'
 import { FIELD } from '@/components/site/fields'
 
 // The forms of Healths.ng Source. Large touch targets, and answers are kept in
@@ -149,7 +149,7 @@ export function SourceForm({ kind, title, fields, submitLabel, successTitle, suc
             Say hello on WhatsApp
           </a>
         )}
-        <Link href="/source" className={cn(TEXT_LINK, 'self-center py-2')}>Back to Source</Link>
+        <Link href="/source" className={cn(ACTION, 'self-center')}>Back to Source</Link>
       </div>
     )
   }

@@ -66,7 +66,7 @@ export default async function ArticlesPage({ searchParams }: ArticlesPageProps) 
   return (
     <>
       <section className="bg-brand-teal-50">
-        <Wrap className="grid grid-cols-[minmax(0,1fr)] items-center gap-8 py-12 md:py-[72px] lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
+        <Wrap className="grid grid-cols-[minmax(0,1fr)] items-center gap-8 py-8 md:py-[72px] lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
           <div className="flex min-w-0 flex-col items-start gap-5">
           <Eyebrow>Health articles</Eyebrow>
           <h1 className={cn(H1, 'max-w-[820px]')}>Health answers you can trust, in plain language.</h1>
@@ -74,7 +74,7 @@ export default async function ArticlesPage({ searchParams }: ArticlesPageProps) 
             Each article names its author. Where a professional has reviewed it, their name appears too.
           </p>
           <SearchForm key={q} defaultValue={q} />
-          <nav aria-label="Article categories" className="no-scrollbar -mx-5 flex max-w-[calc(100%+2.5rem)] gap-2.5 overflow-x-auto whitespace-nowrap px-5 py-1 md:mx-0 md:max-w-full md:flex-wrap md:px-0">
+          <nav aria-label="Article categories" className="flex flex-wrap gap-2">
             {[{ value: '', label: 'All' }, ...categories].map(({ value, label }) => {
               const active = !q && (category ?? '') === value
               return (
