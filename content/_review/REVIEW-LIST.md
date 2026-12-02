@@ -309,15 +309,8 @@ Claims to check:
 
 ## P2: Professional/career or general commentary (lower clinical risk)
 
-### [ ] 10 Ways to Stay Current with the Latest Nursing Research
-`10-ways-to-stay-current-with-the-latest-nursing-research` · Nurse Joy Ogoke · 822 words · 0 statistic-style and 5 claim-style sentences
-
-Claims to check:
-- In this article, we will discuss 10 effective ways to stay current with the latest nursing research, specifically targeted towards nursing professionals in Nigeria.
-- Join nursing research groups Joining nursing research groups is another effective way to stay up-to-date with the latest research.
-- Use social media for nursing research updates Social media can be an effective tool for staying up-to-date with the latest nursing research.
-- Network with nursing professionals Networking with other nursing professionals is an effective way to stay current with the latest nursing research.
-- The 10 ways discussed in this article provide effective strategies for nursing professionals in Nigeria to stay up-to-date with the latest research findings.
+### [ ] How Nurses Can Keep Up with New Research: 10 Practical Ways
+`10-ways-to-stay-current-with-the-latest-nursing-research` · Nurse Joy Ogoke · 300 words · 0 statistic-style and 0 claim-style sentences
 
 ### [ ] What Does a Paediatric Nurse Do? Work, Training and Registration in Nigeria
 `a-day-in-the-life-of-a-pediatric-nurse-living-in-nigeria` · Nurse Joy Ogoke · 284 words · 0 statistic-style and 4 claim-style sentences
@@ -328,38 +321,22 @@ Claims to check:
 - - Dealing with seriously ill children and anxious families is emotionally demanding.
 - Many paediatric nurses value helping children recover, supporting families, and seeing small improvements day by day.
 
-### [ ] Balancing Work and Family Life as a Nurse
-`balancing-work-and-family-life-as-a-nurse` · Nurse Joy Ogoke · 743 words · 0 statistic-style and 3 claim-style sentences
+### [ ] Balancing Nursing and Family Life: Nine Practical Tips
+`balancing-work-and-family-life-as-a-nurse` · Nurse Joy Ogoke · 262 words · 0 statistic-style and 0 claim-style sentences
+
+### [ ] Patient Education and Communication: Ten Habits That Work
+`best-practices-for-patient-education-and-communication-as-a-nurse` · Nurse Joy Ogoke · 316 words · 0 statistic-style and 3 claim-style sentences
 
 Claims to check:
-- This will help you stay organized and focused, and prevent you from feeling overwhelmed.
-- Even just a few minutes of relaxation or meditation can help reduce stress and improve your overall well-being.
-- Practicing mindfulness can help you stay focused and present in the moment, which can help reduce stress and improve your overall well-being.
+- Ask "What worries you most?" or "What questions do you have?" so patients feel safe to ask.
+- Ask the patient to explain the plan in their own words, for example "To make sure I explained well, can you tell me how you will take this medicine?" If they get it wrong, treat it as a sign you need to explain better.
+- Always make sure patients know the warning signs that mean they should come back.
 
-### [ ] Best Practices for Patient Education and Communication as a nurse
-`best-practices-for-patient-education-and-communication-as-a-nurse` · Nurse Joy Ogoke · 810 words · 0 statistic-style and 3 claim-style sentences
-
-Claims to check:
-- Effective communication can mean the difference between a patient following their treatment plan and having a successful outcome or struggling with their health issues.
-- In this blog post, we will discuss the key strategies for effective patient education and communication, and how implementing these practices can improve patient outcomes and overall satisfaction.
-- Effective patient education and communication are essential aspects of nursing practice that can significantly impact patient outcomes.
-
-### [ ] Developing Leadership Skills as a Nurse in 2023
-`developing-leadership-skills-as-a-nurse-in-2023` · Nurse Joy Ogoke · 654 words · 0 statistic-style and 6 claim-style sentences
+### [ ] Developing Leadership Skills as a Nurse: Seven Steps
+`developing-leadership-skills-as-a-nurse-in-2023` · Nurse Joy Ogoke · 207 words · 0 statistic-style and 1 claim-style sentences
 
 Claims to check:
-- Developing leadership skills can help you become a more effective and influential member of your team, leading to better patient outcomes and a more fulfilling career.
-- Developing strong leadership skills is essential to providing effective care and advancing your career in the nursing profession.
-- Effective leadership is essential to providing quality care and ensuring positive patient outcomes.
-- To be an effective leader, you must be able to communicate clearly and effectively with your team.
-- Build a Strong Team: Building a strong team is essential to effective leadership.
-- Effective leadership is critical to providing quality care, improving job satisfaction and retention, and ensuring positive patient outcomes.
-
-### [ ] Happy National Nurses Week: Celebrating the Heart of Healthcare
-`happy-national-nurses-week-celebrating-the-heart-of-healthcare` · Nurse Joy Ogoke · 616 words · 0 statistic-style and 1 claim-style sentences
-
-Claims to check:
-- Provide a small token of appreciation: Consider bringing in some treats or small gifts for the nurses in your life, such as a bouquet of flowers, a box of chocolates, or a gift card to a local coffee shop.
+- Be on time, follow protocols, treat patients and colleagues respectfully and own your mistakes.
 
 ### [ ] How Nigerian Doctors Can Build a Powerful LinkedIn Profile That Attracts Patients and Opportunities
 `how-nigerian-doctors-can-build-a-powerful-linkedin-profile` · Healths.ng Editorial Team · 1116 words · 1 statistic-style and 8 claim-style sentences
@@ -375,77 +352,57 @@ Claims to check:
 - | Obstetrician & Gynaecologist | Safe pregnancy care for Nigerian women \| OB-GYN \| Port Harcourt |
 - "What every Nigerian should know about hypertension" will always perform.
 
-### [ ] How Technology is Changing the Nursing Profession in 2023
-`how-technology-is-changing-the-nursing-profession` · Nurse Joy Ogoke · 735 words · 0 statistic-style and 5 claim-style sentences
+### [ ] Technology in Nursing: What Is Changing and What Nigerian Nurses Need
+`how-technology-is-changing-the-nursing-profession` · Nurse Joy Ogoke · 250 words · 0 statistic-style and 3 claim-style sentences
 
 Claims to check:
-- Nursing has always been a dynamic profession, with constant changes and advancements in medical technology and techniques.
-- The nursing profession has always been a vital part of healthcare, and with the advancement of technology, it is rapidly changing.
-- VR technology could be used to provide nurses with simulated training scenarios, allowing them to practice skills and procedures in a safe and controlled environment.
-- This could help to reduce the risk of errors and improve patient outcomes.
-- By embracing technology and leveraging its power, nurses can help to make sure healthcare remains accessible, efficient, and effective for all.
+- - Electronic health records reduce lost paperwork and make information available across a facility.
+- - Mobile phones help nurses check dose calculators, receive guidelines and send appointment or medicine reminders to patients.
+- Keep a plan for when systems go down, and never share patient details on personal social media or messaging groups.
 
-### [ ] How to Choose the Right Pharmacy School in Nigeria
-`how-to-choose-the-right-pharmacy-school-in-nigeria-2023` · Ekene Hillary · 671 words · 0 statistic-style and 1 claim-style sentences
+### [ ] Choosing a Pharmacy School in Nigeria: What to Check
+`how-to-choose-the-right-pharmacy-school-in-nigeria-2023` · Ekene Hillary · 235 words · 0 statistic-style and 0 claim-style sentences
 
-Claims to check:
-- Pharmacy is a profession that requires extensive knowledge and skills to ensure the safe and effective use of medication.
-
-### [ ] How to Manage Stress and Burnout as a Nurse in Nigeria
-`how-to-manage-stress-and-burnout-as-a-nurse-in-nigeria` · Nurse Joy Ogoke · 594 words · 0 statistic-style and 5 claim-style sentences
+### [ ] Managing Stress and Burnout as a Nurse in Nigeria
+`how-to-manage-stress-and-burnout-as-a-nurse-in-nigeria` · Nurse Joy Ogoke · 290 words · 0 statistic-style and 1 claim-style sentences
 
 Claims to check:
-- Practicing self-care can help you manage stress and prevent burnout.
-- However, managing your time can help you reduce stress and prevent burnout.
-- Having a strong support network can help nurses in Nigeria manage stress and prevent burnout.
-- Practicing mindfulness can help nurses in Nigeria manage stress and prevent burnout by reducing anxiety and improving overall well-being.
-- Practicing self-care, managing time effectively, setting realistic expectations, developing support networks, practicing mindfulness, and seeking professional help are all strategies that can help nurses manage stress and prevent burnout.
+- Safe staffing, fair rosters, supervision and support, access to counselling and recognition all reduce burnout.
 
-### [ ] How to Start a Successful Pharmacy Business in Nigeria 2023
-`how-to-start-a-successful-pharmacy-business-in-nigeria-2023` · Ekene Hillary · 565 words · 0 statistic-style and 2 claim-style sentences
+### [ ] How to Start a Pharmacy in Nigeria: A Practical Checklist
+`how-to-start-a-successful-pharmacy-business-in-nigeria-2023` · Ekene Hillary · 325 words · 0 statistic-style and 1 claim-style sentences
 
 Claims to check:
-- But starting a business is never easy, and the pharmacy industry in Nigeria has its unique challenges.
-- You should source your products from reputable suppliers and make sure they are safe, effective, and of good quality.
+- Look for a safe, accessible site with enough space, ventilation and storage.
 
-### [ ] Nursing with Heart: The Importance of Compassion in Patient Care
-`nursing-with-heart-the-importance-of-compassion-in-patient-care` · Nurse Joy Ogoke · 997 words · 0 statistic-style and 3 claim-style sentences
-
-Claims to check:
-- Patients also report feeling more comfortable discussing their concerns and worries with compassionate nurses, which can lead to better communication and more effective treatment plans.
-- Nurses who show empathy and kindness towards their patients can improve patient outcomes, increase patient satisfaction, and experience greater job satisfaction themselves.
-- As we continue to advance in the field of healthcare, it is important to remember that the human connection and empathy will always be at the heart of nursing.
-
-### [ ] Strategies for Effective Time Management in Nursing for Nigerians
-`strategies-for-effective-time-management-in-nursing-for-nigerians` · Nurse Joy Ogoke · 582 words · 0 statistic-style and 13 claim-style sentences
+### [ ] International Nurses Day: Honouring the Nurses Who Hold Healthcare Together
+`international-nurses-day-honouring-nigerias-nurses` · Nurse Joy Ogoke · 234 words · 0 statistic-style and 2 claim-style sentences
 
 Claims to check:
-- As a nurse, it can feel like there are never enough hours in the day to complete all the necessary tasks and responsibilities.
-- But the truth is, effective time management is critical for success in nursing.
-- By learning how to manage your time more efficiently, you can increase productivity, reduce stress, and provide better care for your patients.
-- In this article, we'll explore some strategies for effective time management in nursing, so you can optimize your workflow and achieve a better work-life balance.
-- In this article, we will discuss some effective strategies for time management in nursing that can help Nigerian nurses meet the demands of their work while also maintaining their personal lives.
-- One of the most important strategies for effective time management in nursing is to prioritize tasks.
+- Recognition matters, and so do fair pay, safe staffing and support.
+- Speak up for proper staffing, safe workplaces and decent pay.
 
-### [ ] The Evolution of Nursing: From Florence Nightingale to Modern-Day Nurses
-`the-evolution-of-nursing-from-florence-nightingale-to-modern-day-nurses` · Nurse Joy Ogoke · 629 words · 1 statistic-style and 0 claim-style sentences
-
-Statistics / sources to verify:
-- During the Crimean War, Nightingale and her team of nurses provided care for wounded soldiers, reducing the death rate from 42% to 2%.
-
-### [ ] The Future of Pharmacy in Nigeria: Innovations and Trends
-`the-future-of-pharmacy-in-nigeria-innovations-and-trends` · Ekene Hillary · 668 words · 1 statistic-style and 6 claim-style sentences
-
-Statistics / sources to verify:
-- With an estimated population of over 200 million people, The Future of Pharmacy in Nigeria: Innovations and Trends in the country has a significant demand for healthcare services, including pharmaceuticals.
+### [ ] Compassion in Nursing: What It Looks Like and Why It Matters
+`nursing-with-heart-the-importance-of-compassion-in-patient-care` · Nurse Joy Ogoke · 282 words · 0 statistic-style and 2 claim-style sentences
 
 Claims to check:
-- These medications are typically used to treat chronic conditions like cancer, HIV/AIDS, and multiple sclerosis.
-- In Nigeria, personalized medicine has the potential to improve patient outcomes and reduce healthcare costs.
-- By using genomic and other personalized data, pharmacists can identify which medications are most likely to be effective for a particular patient, reducing the need for trial-and-error prescribing.
-- These technologies provide reminders to take medication, track adherence, and alert pharmacists or healthcare providers when a patient misses a dose.
-- This approach can improve medication management, reduce medication errors, and improve patient outcomes.
-- The future of pharmacy in Nigeria is full of innovation and new technologies that will improve patient outcomes and increase access to healthcare services.
+- Research suggests that patients who feel cared for are more satisfied and more likely to follow treatment advice, and that supportive communication can reduce distress.
+- Phones, records and telehealth can help nurses keep in touch with patients, but they should add to human contact and never replace it.
+
+### [ ] Time Management for Nurses: Five Strategies for a Busy Shift
+`strategies-for-effective-time-management-in-nursing-for-nigerians` · Nurse Joy Ogoke · 223 words · 0 statistic-style and 0 claim-style sentences
+
+### [ ] A Short History of Nursing: From Florence Nightingale to Today
+`the-evolution-of-nursing-from-florence-nightingale-to-modern-day-nurses` · Nurse Joy Ogoke · 252 words · 0 statistic-style and 1 claim-style sentences
+
+Claims to check:
+- People have always cared for the sick, usually family members, religious communities or healers.
+
+### [ ] The Future of Pharmacy in Nigeria: Trends Worth Watching
+`the-future-of-pharmacy-in-nigeria-innovations-and-trends` · Ekene Hillary · 235 words · 0 statistic-style and 1 claim-style sentences
+
+Claims to check:
+- Simple software for stock control, prescriptions and patient histories reduces errors and waste.
 
 ### [ ] Social Media and Health in Nigeria: Helpful, Harmful, and How to Tell the Difference
 `the-impact-of-social-media-on-public-health-in-nigeria` · Ekene Hillary · 373 words · 0 statistic-style and 3 claim-style sentences
@@ -466,59 +423,45 @@ Claims to check:
 - - Be wary of anyone who promises to cure serious diseases, such as cancer, diabetes or HIV, with herbs alone.
 - Spiritual support can help, and a health worker can assess and treat it.
 
-### [ ] The State of Pharmacy in Nigeria: Challenges and Opportunities in 2023
-`the-state-of-pharmacy-in-nigeria-challenges-and-opportunities-in-2023` · Ekene Hillary · 938 words · 0 statistic-style and 5 claim-style sentences
+### [ ] The State of Pharmacy in Nigeria: Challenges and Opportunities
+`the-state-of-pharmacy-in-nigeria-challenges-and-opportunities-in-2023` · Ekene Hillary · 236 words · 0 statistic-style and 2 claim-style sentences
 
 Claims to check:
-- Pharmacy is a important aspect of healthcare, playing a critical role in ensuring that people have access to safe and effective medicines.
-- This can help to reduce the proliferation of unregistered pharmacies and the sale of counterfeit drugs and make sure only qualified pharmacists are allowed to practice.
-- Public-private partnerships can be an effective way to address the challenges facing pharmacy in Nigeria.
-- By addressing these challenges and leveraging these opportunities, Nigeria can make sure its citizens have access to safe and effective medicines and quality healthcare services.
-- Pharmacists play a critical role in healthcare, providing advice and information on drugs and medication and ensuring that patients have access to safe and effective medicines.
+- Pharmacists help people get safe, effective medicines.
+- Low pay, heavy workloads and emigration of trained pharmacists reduce the number available at home.
 
-### [ ] The Urgent Role of Pharmacists in Nigeria Healthcare System
-`the-urgent-role-of-pharmacists-in-nigeria-healthcare-system-2023` · Ekene Hillary · 629 words · 0 statistic-style and 4 claim-style sentences
+### [ ] What Pharmacists Do and Why They Matter in Nigeria
+`the-urgent-role-of-pharmacists-in-nigeria-healthcare-system-2023` · Ekene Hillary · 275 words · 0 statistic-style and 3 claim-style sentences
 
 Claims to check:
-- Pharmacists are responsible for dispensing medications to patients, ensuring that the right drug is given at the right dose and frequency.
-- They also monitor drug interactions, allergies, and other medication-related problems to prevent adverse events.
-- They provide information on drug interactions, side effects, dosage, and other medication-related issues.
-- This will increase their value to the healthcare system and enhance the quality of care that patients receive.
+- - Dispense medicines accurately and check that doses and combinations are safe.
+- - Support safe use of antibiotics and other medicines, which helps slow drug resistance.
+- These pressures reduce the services pharmacists can offer.
 
-### [ ] Tips for Improving Patient Outcomes in the ICU
-`tips-for-improving-patient-outcomes-in-the-icu` · Nurse Joy Ogoke · 763 words · 0 statistic-style and 11 claim-style sentences
-
-Claims to check:
-- Whether you're a seasoned ICU nurse or just starting out in your career, there are always opportunities to improve patient outcomes.
-- In this article, we will explore some tips and strategies for improving patient outcomes in the ICU, from the use of advanced technology to the importance of effective communication.
-- Adequate staffing allows for better monitoring of patients, timely response to emergencies, and reduced workload for healthcare providers, which can reduce the risk of burnout and improve job satisfaction.
-- This approach makes sure healthcare providers are using the most effective treatments and interventions, which can improve patient outcomes and reduce the risk of adverse events.
-- Protocols such as hand hygiene, proper use of personal protective equipment, and the prevention of hospital-acquired infections can reduce the risk of adverse events and improve patient outcomes.
-- Effective communication is essential for improving patient outcomes in the ICU.
-
-### [ ] Understanding and Managing Compassion Fatigue
-`understanding-and-managing-compassion-fatigue` · Nurse Joy Ogoke · 680 words · 0 statistic-style and 4 claim-style sentences
+### [ ] Improving Outcomes in the ICU: Eight Evidence-Based Habits
+`tips-for-improving-patient-outcomes-in-the-icu` · Nurse Joy Ogoke · 271 words · 0 statistic-style and 6 claim-style sentences
 
 Claims to check:
-- In this article, we will explore the concept of compassion fatigue and its impact on nurses, as well as discuss effective strategies for understanding and managing it.
-- It is essential for nurses to recognize the signs of compassion fatigue in themselves so that they can take steps to prevent it from developing into a chronic condition.
-- There are several effective strategies for managing compassion fatigue, including:
-- It allows nurses to rest and recharge, which can help prevent burnout.
+- These habits, drawn from commonly accepted practice, help keep them safe.
+- Local protocols and the clinical team's instructions always take priority.
+- Enough trained staff for the number and severity of patients is the foundation of safe care.
+- Clean hands, aseptic technique and care of lines and tubes reduce hospital-acquired infection.
+- Simple checklists for tasks such as central line care, ventilator care and medicine safety reduce errors.
+- Manage pain and sedation carefully, prevent pressure ulcers, and when it is safe, help patients move early.
+
+### [ ] Compassion Fatigue in Nurses: Signs and What Helps
+`understanding-and-managing-compassion-fatigue` · Nurse Joy Ogoke · 296 words · 0 statistic-style and 0 claim-style sentences
 
 ---
 
-## Rewrite log (AI-assisted, 2026-12-02): clinician sign-off still needed
+## Final tightening pass (2026-12-02)
 
-All of the following were checked line by line and rewritten or corrected. Sources used: WHO, CDC, AAP, AAO and the AAP/AAO/AAPOS joint statement on learning disabilities and vision.
+The last 17 articles (12 nursing, 5 pharmacy) were rewritten to about a third of their length (about 12,000 words down to about 4,500). Padding and repetition were removed, and the following were corrected:
 
-- **P0 (8):** baby repellents, natural repellents, signs of malaria, common diseases and medications, depression, family repellents, baby cot nets, counterfeit drugs.
-- **Malaria and environment (3):** causes of malaria, mosquito net use, blocked drains and malaria (the "dirty gutters" premise was corrected; an invented "38% rise" study and an invented family story were removed).
-- **Eye health (6):** common conditions, eye care tips, eye exams, nutrition and vitamin A, optometrists, vision therapy (now follows the AAP/AAO statement: no evidence it treats dyslexia, ADHD or autism).
-- **Radiography (7):** safety, cancer, trauma, future of imaging, telemedicine, education, practice (invented first-person voice and unverifiable specifics removed).
-- **Mental health (5):** nutrition and mood, mental health services, empathy, mindfulness, boundaries (safety note added).
-- **Public health (6):** maternal and child health (slug corrected; "512 per 1,000" corrected to about 500 per 100,000), WASH, climate and health, community health workers, social media, traditional beliefs.
-- **Other:** paediatric nurse article (US-based details replaced with Nigerian registration), pharmacy state article (broken contents list removed), pharmacy school (accreditation wording).
+- "National Nurses Week" (a US observance) replaced with International Nurses Day, 12 May; slug changed to `international-nurses-day-honouring-nigerias-nurses` with redirects.
+- Pharmacy articles now describe PCN, NAFDAC and NUC roles, the superintendent pharmacist requirement, and the PharmD route, without invented statistics.
+- Clinical claims were kept general (ICU, patient education, burnout, compassion fatigue). WHO's description of burnout as an occupational phenomenon is cited.
 
-Not rewritten (generic professional advice, no statistics or clinical instructions found on scan): the remaining nursing and pharmacy articles and the ICU article. A clinician or nurse educator should still skim them.
+Reviewer to confirm: superintendent pharmacist and premises registration wording; PharmD six-year structure; NMCN and NANNM roles; continuing professional development requirements.
 
-Claims a reviewer should confirm: 112 emergency number; NAFDAC verification wording; National Mental Health Act signed 2023; NMCN, RRBN, PCN and NUC roles; free ITN distribution channels; WHO antenatal contact guidance.
+**Every article has now been through a line-by-line pass. None is labelled "medically reviewed" until a clinician signs off.**
