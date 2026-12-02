@@ -70,7 +70,7 @@ export function HeroSection({ reviewer }: { reviewer?: Reviewer }) {
           </div>
         </div>
 
-        <div className={cn('relative order-first mx-auto w-full max-w-[290px] sm:max-w-[480px] lg:order-none lg:max-w-[520px]', !reviewer && '-mb-9 sm:-mb-16 lg:mb-0')}>
+        <div className={cn('relative mx-auto w-full max-w-[290px] sm:max-w-[480px] lg:order-none lg:max-w-[520px]', !reviewer && '-mb-6 sm:-mb-12 lg:mb-0')}>
           <div className="relative aspect-[1/0.92] w-full">
             <div role="img" aria-label="Illustration of three smiling Nigerian health professionals, one of them waving" className="absolute inset-0">
               <div aria-hidden="true" className={cn('absolute bottom-[14%] left-[8%] right-[8%] top-[6%] rounded-full bg-[#cfeceb]', styles.fade)} />

@@ -1,4 +1,8 @@
 import type { Metadata } from 'next'
+import { Mic, Star } from 'lucide-react'
+import { Scene } from '@/components/art/Scene'
+import { Steps } from '@/components/art/Steps'
+import { spotlightSteps } from '@/components/art/steps-data'
 import Link from 'next/link'
 import { NewsletterSection } from '@/components/sections/NewsletterSection'
 import { SpotlightPortrait } from '@/components/site/SpotlightPortrait'
@@ -21,11 +25,14 @@ export default function SpotlightsPage() {
   return (
     <>
       <section className="bg-brand-teal-dark text-white">
-        <Wrap className="flex flex-col items-start gap-6 py-14 md:py-[72px]">
+        <Wrap className="grid items-center gap-8 py-12 md:py-[72px] lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
+          <div className="flex flex-col items-start gap-5">
           <Eyebrow className="text-brand-gold">Spotlights</Eyebrow>
           <h1 className={cn(H1, 'max-w-[820px]')}>The Nigerian health professionals worth knowing.</h1>
           <p className={cn(LEAD, 'max-w-[720px] text-white/90')}>Real stories, in their own words, from licensed professionals across the country.</p>
           <ButtonLink href="/get-featured?interest=spotlight" variant="gold">Apply to be featured</ButtonLink>
+          </div>
+          <Scene person="scientist" icons={[Mic, Star]} says="Here is my story." />
         </Wrap>
       </section>
 
@@ -76,6 +83,13 @@ export default function SpotlightsPage() {
           </Wrap>
         </section>
       )}
+
+      <section aria-labelledby="how-heading">
+        <Wrap className="flex flex-col gap-7 py-14 md:py-[72px]">
+          <h2 id="how-heading" className={H2}>How a Spotlight works</h2>
+          <Steps steps={spotlightSteps} />
+        </Wrap>
+      </section>
 
       <CtaBand title="Your work deserves to be seen. Tell us your story.">
         <ButtonLink href="/get-featured?interest=spotlight" variant="gold">Apply to be featured</ButtonLink>

@@ -1,4 +1,7 @@
 import type { Metadata } from 'next'
+import { BookOpen, CalendarCheck, PenLine, ShieldCheck, UserRound } from 'lucide-react'
+import { Scene } from '@/components/art/Scene'
+import { Steps } from '@/components/art/Steps'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ButtonLink, CtaBand, Eyebrow, H1, H2, LEAD, Wrap, initials } from '@/components/site/ui'
@@ -34,10 +37,6 @@ export default async function AboutPage() {
   ]
 
   const policies = [
-    {
-      title: 'How an article is made',
-      body: 'Every article names its author. When a named professional has also reviewed it, their name and the review date appear on the article. An article without that badge has not been through named review.',
-    },
     { title: 'Sources', body: settings.editorialSources },
     { title: 'Updates and corrections', body: settings.editorialCorrections ?? `To report an error, write to ${SITE.email}.` },
     { title: 'Independence', body: settings.editorialIndependence },
@@ -60,17 +59,20 @@ export default async function AboutPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
 
       <section className="bg-brand-teal-50">
-        <Wrap className="flex flex-col gap-5 py-14 md:py-20">
+        <Wrap className="grid items-center gap-8 py-12 md:py-20 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
+          <div className="flex flex-col items-start gap-5">
           <Eyebrow className="text-brand-teal-dark">About Healths.ng</Eyebrow>
           <h1 className={cn(H1, 'max-w-[860px]')}>Reliable health knowledge, and the professionals behind it.</h1>
           <p className={cn(LEAD, 'max-w-[760px] text-brand-slate')}>
             Many Nigerians get health information from forwarded messages, and many qualified professionals are invisible online. Healths.ng exists to fix both: publish information people can trust, and give the professionals who write and review it the visibility they have earned.
           </p>
+          </div>
+          <Scene person="nurse" icons={[BookOpen, ShieldCheck]} says="Who wrote this?" />
         </Wrap>
       </section>
 
       <section>
-        <Wrap className="grid gap-6 py-14 md:grid-flow-col md:auto-cols-fr md:py-20">
+        <Wrap className="reveal-group grid gap-6 py-14 md:grid-flow-col md:auto-cols-fr md:py-20">
           {[
             { title: 'Mission', body: 'Make health knowledge accessible and actionable for Nigerians, and equip professionals with the digital tools to be found.' },
             { title: 'Our story', body: settings.ourStory },
@@ -153,6 +155,15 @@ export default async function AboutPage() {
       <section id="editorial-policy" className="scroll-mt-4" aria-labelledby="policy-heading">
         <div className="mx-auto flex max-w-[880px] flex-col gap-5 px-5 py-14 md:px-8 md:py-20">
           <h2 id="policy-heading" className={H2}>Editorial policy</h2>
+          <Steps
+            stacked
+            className="py-2"
+            steps={[
+              { icon: PenLine, title: 'A named author', body: 'Every article says who wrote it.' },
+              { icon: UserRound, title: 'Named review', body: 'When a named professional has also reviewed it, their name appears.' },
+              { icon: CalendarCheck, title: 'Look for the badge', body: 'It carries the review date. No badge means no named review.' },
+            ]}
+          />
           {policies.filter((p) => p.body).map(({ title, body }) => (
             <div key={title} className="border-t pt-4">
               <h3 className="font-body font-bold">{title}</h3>

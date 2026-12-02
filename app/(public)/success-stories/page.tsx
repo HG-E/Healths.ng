@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import { Landmark, Monitor } from 'lucide-react'
+import { Scene } from '@/components/art/Scene'
 import Image from 'next/image'
 import { NewsletterSection } from '@/components/sections/NewsletterSection'
 import { ButtonLink, Eyebrow, H1, H2, LEAD, TEXT_LINK, Wrap } from '@/components/site/ui'
@@ -27,10 +29,13 @@ export default function OurWorkPage() {
   return (
     <>
       <section className="bg-brand-teal-50">
-        <Wrap className="flex flex-col gap-6 py-14 md:py-[72px]">
+        <Wrap className="grid items-center gap-8 py-12 md:py-[72px] lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
+          <div className="flex flex-col items-start gap-5">
           <Eyebrow>Our work</Eyebrow>
           <h1 className={cn(H1, 'max-w-[820px]')}>Work we are proud of, and the people it served.</h1>
           <p className={cn(LEAD, 'max-w-[720px] text-brand-slate')}>Real projects, described plainly. We only publish results we can show.</p>
+          </div>
+          <Scene person="doctor" icons={[Monitor, Landmark]} says="The programme is online!" />
         </Wrap>
       </section>
 
@@ -48,7 +53,7 @@ export default function OurWorkPage() {
               Healths.ng was Digital Media Partner, and designed, built, hosted and launched the conference website for the meeting&apos;s first edition, held {ASM.dates} in a hybrid format.
             </p>
           </div>
-          <div className="grid gap-6 md:grid-flow-col md:auto-cols-fr">
+          <div className="reveal-group grid gap-6 md:grid-flow-col md:auto-cols-fr">
             {parts.map(({ title, body }) => (
               <div key={title} className="flex flex-col gap-2 rounded-xl border p-6">
                 <h3 className="text-lg font-extrabold">{title}</h3>

@@ -1,5 +1,8 @@
 import type { Metadata } from 'next'
-import { Check } from 'lucide-react'
+import { Scene } from '@/components/art/Scene'
+import { Steps } from '@/components/art/Steps'
+import { reviewSteps } from '@/components/art/steps-data'
+import { Check, MapPin, Search } from 'lucide-react'
 import { LeadForm } from '@/components/site/LeadForm'
 import { Eyebrow, Wrap } from '@/components/site/ui'
 import { getSiteSettings } from '@/lib/content/site'
@@ -19,12 +22,6 @@ const checks = [
   { title: 'Social pages.', body: 'Are they active, consistent and professional?' },
   { title: 'Trust signals.', body: 'Credentials, reviews, named people and clear contact details.' },
   { title: 'Your first three fixes.', body: 'Ranked by effort and likely effect, in plain language.' },
-]
-
-const steps = [
-  'You send the form. We confirm on WhatsApp within 24 business hours.',
-  'We review and send your one-page plan.',
-  'A 15-minute call to walk through it. You decide what happens next.',
 ]
 
 export default function FreeReviewPage() {
@@ -58,15 +55,10 @@ export default function FreeReviewPage() {
 
           <div className="flex flex-col gap-3.5">
             <h2 className="text-xl font-bold">What happens next</h2>
-            <ol className="grid gap-3.5 md:grid-cols-3">
-              {steps.map((step, i) => (
-                <li key={step} className="flex flex-col gap-1.5 rounded-xl bg-brand-teal-50 p-[18px]">
-                  <b className="font-display text-[22px] text-brand-teal-dark">{i + 1}</b>
-                  <span className="text-[15px] leading-normal">{step}</span>
-                </li>
-              ))}
-            </ol>
+            <Steps steps={reviewSteps} stacked />
           </div>
+
+          <Scene person="scientist" icons={[Search, MapPin]} says="Let us take a look." className="hidden lg:block" />
 
           {reviewPreparer && <p className="border-t pt-6 text-[15px] leading-normal text-brand-slate">{reviewPreparer}</p>}
         </div>

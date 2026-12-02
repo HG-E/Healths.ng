@@ -1,4 +1,7 @@
 import type { Metadata } from 'next'
+import { CalendarCheck, GraduationCap, Lightbulb, Repeat, UserRound } from 'lucide-react'
+import { Scene } from '@/components/art/Scene'
+import { Steps } from '@/components/art/Steps'
 import Image from 'next/image'
 import { ButtonLink, CtaBand, Eyebrow, H1, H2, LEAD, TEXT_LINK, Wrap } from '@/components/site/ui'
 import { getSiteSettings } from '@/lib/content/site'
@@ -35,20 +38,36 @@ export default function TrainingPage() {
   return (
     <>
       <section className="bg-brand-charcoal text-white">
-        <Wrap className="flex flex-col items-start gap-6 py-14 md:py-[72px]">
+        <Wrap className="grid items-center gap-8 py-12 md:py-[72px] lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
+          <div className="flex flex-col items-start gap-5">
           <Eyebrow className="text-brand-gold">Training</Eyebrow>
           <h1 className={cn(H1, 'max-w-[820px]')}>Learn to be seen for the work you do.</h1>
           <p className={cn(LEAD, 'max-w-[720px] text-[#d4d4e0]')}>
             Practical cohorts for health professionals and teams, taught by practitioners. You leave with a profile, a plan and a habit.
           </p>
           <ButtonLink href={whatsappLink('Hello Healths.ng, when are your next training cohorts?')} variant="gold">Ask about upcoming dates</ButtonLink>
+          </div>
+          <Scene person="doctor" icons={[GraduationCap, Lightbulb]} says="I can do this." />
+        </Wrap>
+      </section>
+
+      <section aria-labelledby="leave-heading">
+        <Wrap className="flex flex-col gap-7 pt-14 md:pt-[72px]">
+          <h2 id="leave-heading" className={H2}>What you leave with</h2>
+          <Steps
+            steps={[
+              { icon: UserRound, title: 'A profile', body: 'One that shows who you are and what you do.' },
+              { icon: CalendarCheck, title: 'A plan', body: 'Clear next actions for your role and goal.' },
+              { icon: Repeat, title: 'A habit', body: 'A routine you can keep after the cohort ends.' },
+            ]}
+          />
         </Wrap>
       </section>
 
       <section aria-labelledby="cohorts-heading">
         <Wrap className={SECTION}>
           <h2 id="cohorts-heading" className={H2}>Cohorts for individuals</h2>
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="reveal-group grid gap-6 md:grid-cols-2">
             {cohorts.map(({ audience, title, body, detail }) => (
               <div key={title} className="flex flex-col items-start gap-3 rounded-2xl border p-7">
                 <span className="text-xs font-bold tracking-[0.1em] text-brand-teal">{audience}</span>
@@ -67,7 +86,7 @@ export default function TrainingPage() {
       <section className="bg-brand-off-white" aria-labelledby="teams-heading">
         <Wrap className={SECTION}>
           <h2 id="teams-heading" className={H2}>Training for your team</h2>
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="reveal-group grid gap-6 md:grid-cols-3">
             {formats.map(({ name, body, highlight }) => (
               <div key={name} className={cn('flex flex-col gap-3 rounded-2xl border bg-white p-7', highlight && 'border-2 border-brand-teal')}>
                 <h3 className="text-xl font-extrabold">{name}</h3>

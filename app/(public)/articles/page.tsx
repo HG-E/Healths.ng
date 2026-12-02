@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import { BookOpen, Search } from 'lucide-react'
+import { Scene } from '@/components/art/Scene'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArticleCard } from '@/components/articles/ArticleCard'
@@ -46,7 +48,8 @@ export default async function ArticlesPage({ searchParams }: ArticlesPageProps) 
   return (
     <>
       <section className="bg-brand-teal-50">
-        <Wrap className="flex flex-col gap-6 py-12 md:py-[72px]">
+        <Wrap className="grid items-center gap-8 py-12 md:py-[72px] lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
+          <div className="flex flex-col items-start gap-5">
           <Eyebrow>Health articles</Eyebrow>
           <h1 className={cn(H1, 'max-w-[820px]')}>Health answers you can trust, in plain language.</h1>
           <p className={cn(LEAD, 'max-w-[720px] text-brand-slate')}>
@@ -67,6 +70,8 @@ export default async function ArticlesPage({ searchParams }: ArticlesPageProps) 
               )
             })}
           </nav>
+          </div>
+          <Scene person="nurse" icons={[BookOpen, Search]} says="What is on your mind?" className="hidden lg:block" />
         </Wrap>
       </section>
 
@@ -100,7 +105,7 @@ export default async function ArticlesPage({ searchParams }: ArticlesPageProps) 
         <Wrap className="flex flex-col gap-7 pb-16 pt-12">
           <h2 id="latest-heading" className={H2}>{category ? (CATEGORY_LABELS[category] ?? 'Articles') : 'Latest'}</h2>
           {shown.length > 0 ? (
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="reveal-group grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {shown.map((a, i) => <ArticleCard key={a.slug} article={a} index={i} />)}
             </div>
           ) : (

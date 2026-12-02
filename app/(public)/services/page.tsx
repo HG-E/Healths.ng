@@ -1,4 +1,8 @@
 import type { Metadata } from 'next'
+import { Globe, GraduationCap, Landmark, MapPin, Megaphone, Newspaper, UserRound } from 'lucide-react'
+import { Scene } from '@/components/art/Scene'
+import { Steps } from '@/components/art/Steps'
+import { workingSteps } from '@/components/art/steps-data'
 import Link from 'next/link'
 import { ButtonLink, CtaBand, Eyebrow, H1, H2, LEAD, Wrap } from '@/components/site/ui'
 import { whatsappLink } from '@/lib/site'
@@ -12,6 +16,8 @@ export const metadata: Metadata = buildMetadata({
 })
 
 const ask = (what: string) => whatsappLink(`Hello Healths.ng, I would like pricing for ${what}.`)
+
+const lineIcons = [Globe, UserRound, Landmark, Newspaper, GraduationCap, Megaphone]
 
 const lines = [
   { href: '/services/healthcare-digital-transformation', title: 'Healthcare digital presence', body: 'Websites, Google listings and social pages' },
@@ -39,13 +45,6 @@ const plans = [
     tagline: 'For institutions that want us to run their whole online presence.',
     features: ['Everything in Growth', 'Dedicated senior account manager', 'PR and media placements', 'Multi-channel campaigns and brand strategy', 'Staff digital skills training'],
   },
-]
-
-const steps = [
-  { when: 'FREE · DAY 0', title: 'Presence review', body: 'One-page plan in 2 business days. Yours to keep, with or without us.' },
-  { when: 'WEEK 1', title: 'Plan and sign-off', body: 'We agree goals, a written scope and your starting numbers.' },
-  { when: 'MONTH 1', title: 'First wins live', body: 'Website or listings go live. You see the first progress report.' },
-  { when: 'EVERY MONTH', title: 'Report and review', body: 'Enquiries, searches and content results against your starting numbers, then a call on what to do next.' },
 ]
 
 const training = [
@@ -82,7 +81,8 @@ export default function ServicesPage() {
   return (
     <>
       <section className="bg-gradient-to-br from-brand-teal-dark to-brand-charcoal text-white">
-        <Wrap className="flex flex-col gap-5 py-14 md:py-20">
+        <Wrap className="grid items-center gap-8 py-12 md:py-20 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
+          <div className="flex flex-col items-start gap-5">
           <Eyebrow className="text-brand-gold">Healths.ng Services</Eyebrow>
           <h1 className={cn(H1, 'max-w-[820px]')}>Be easy to find. Be easy to trust.</h1>
           <p className={cn(LEAD, 'max-w-[680px] text-white/90')}>
@@ -92,19 +92,29 @@ export default function ServicesPage() {
             <ButtonLink href="/free-review" variant="gold">Get my free Digital Presence Review</ButtonLink>
             <ButtonLink href={whatsappLink('Hello Healths.ng, I would like to talk about your services.')} variant="outlineWhite">Chat on WhatsApp</ButtonLink>
           </div>
+          </div>
+          <Scene person="scientist" icons={[Globe, MapPin]} says="Can patients find us?" />
         </Wrap>
       </section>
 
       <section aria-labelledby="lines-heading">
         <Wrap className={SECTION}>
           <h2 id="lines-heading" className={H2}>What we do</h2>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {lines.map(({ href, title, body }) => (
-              <Link key={href} href={href} className="flex flex-col gap-1.5 rounded-xl border p-5 hover:border-brand-teal">
-                <b>{title}</b>
-                <span className="text-sm text-brand-slate">{body}</span>
+          <div className="reveal-group grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {lines.map(({ href, title, body }, i) => {
+              const Icon = lineIcons[i]
+              return (
+              <Link key={href} href={href} className="flex items-start gap-4 rounded-xl border p-5 transition-[translate,border-color] duration-200 hover:border-brand-teal motion-safe:hover:-translate-y-1">
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-teal-50">
+                  <Icon size={22} className="text-brand-teal" aria-hidden="true" />
+                </span>
+                <span className="flex flex-col gap-1.5">
+                  <b>{title}</b>
+                  <span className="text-sm text-brand-slate">{body}</span>
+                </span>
               </Link>
-            ))}
+              )
+            })}
           </div>
         </Wrap>
       </section>
@@ -115,7 +125,7 @@ export default function ServicesPage() {
             <h2 id="plans-heading" className={H2}>Monthly plans</h2>
             <p className="text-[17px] leading-relaxed text-brand-slate">Month-to-month after a 3-month minimum. Cancel with 30 days&apos; notice.</p>
           </div>
-          <div className="grid gap-6 lg:grid-cols-3">
+          <div className="reveal-group grid gap-6 lg:grid-cols-3">
             {plans.map(({ name, tagline, features, highlight }) => (
               <div key={name} className={cn('flex flex-col gap-4 rounded-2xl border bg-white p-8', highlight && 'border-[3px] border-brand-teal bg-brand-teal-50')}>
                 <h3 className="text-2xl font-bold">{name}</h3>
@@ -138,15 +148,7 @@ export default function ServicesPage() {
             <h2 id="process-heading" className={H2}>What working with us looks like</h2>
             <p className="max-w-[720px] text-[17px] leading-relaxed text-brand-slate">You always know what is happening, what it costs, and what changed because of it.</p>
           </div>
-          <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {steps.map(({ when, title, body }) => (
-              <li key={title} className="flex flex-col gap-2 rounded-xl bg-white p-6">
-                <span className="text-xs font-bold tracking-[0.1em] text-brand-teal">{when}</span>
-                <b className="font-display text-xl">{title}</b>
-                <span className="text-[15px] leading-normal text-brand-slate">{body}</span>
-              </li>
-            ))}
-          </ol>
+          <Steps steps={workingSteps} />
         </Wrap>
       </section>
 

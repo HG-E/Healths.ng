@@ -1,4 +1,8 @@
 import type { Metadata } from 'next'
+import { BadgeCheck, Star } from 'lucide-react'
+import { Scene } from '@/components/art/Scene'
+import { Steps } from '@/components/art/Steps'
+import { spotlightSteps } from '@/components/art/steps-data'
 import { LeadForm } from '@/components/site/LeadForm'
 import { Eyebrow, Wrap } from '@/components/site/ui'
 import { buildMetadata } from '@/lib/utils/seo'
@@ -36,6 +40,11 @@ export default async function GetFeaturedPage({ searchParams }: PageProps) {
           <p className="rounded-xl bg-brand-teal-50 p-5 text-[15px] leading-relaxed text-brand-slate">
             <b className="text-brand-teal-dark">Before anything is published</b> we check your licence with your professional body, and you approve any profile we draft.
           </p>
+          <div className="hidden flex-col gap-5 pt-2 lg:flex">
+            <h2 className="text-xl font-bold">How a Spotlight works</h2>
+            <Steps steps={spotlightSteps} stacked />
+            <Scene person="doctor" icons={[Star, BadgeCheck]} says="Tell us about you." />
+          </div>
         </div>
 
         <LeadForm

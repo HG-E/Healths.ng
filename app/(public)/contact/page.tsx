@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import { Mail, MessageCircle, Phone } from 'lucide-react'
+import { Scene } from '@/components/art/Scene'
 import Link from 'next/link'
 import { BookingForm } from '@/components/site/BookingForm'
 import { LeadForm } from '@/components/site/LeadForm'
@@ -15,9 +17,9 @@ export const metadata: Metadata = buildMetadata({
 const tel = `+${SITE.whatsappNumber}`
 
 const channels = [
-  { title: 'WhatsApp', body: `Fastest for quick questions. ${SITE.phoneDisplay}`, action: 'Open WhatsApp', href: whatsappLink('Hello Healths.ng, I have a question.') },
-  { title: 'Email', body: SITE.email, action: 'Send an email', href: `mailto:${SITE.email}` },
-  { title: 'Phone', body: SITE.phoneDisplay, action: 'Call us', href: `tel:${tel}` },
+  { icon: MessageCircle, title: 'WhatsApp', body: `Fastest for quick questions. ${SITE.phoneDisplay}`, action: 'Open WhatsApp', href: whatsappLink('Hello Healths.ng, I have a question.') },
+  { icon: Mail, title: 'Email', body: SITE.email, action: 'Send an email', href: `mailto:${SITE.email}` },
+  { icon: Phone, title: 'Phone', body: SITE.phoneDisplay, action: 'Call us', href: `tel:${tel}` },
 ]
 
 export default function ContactPage() {
@@ -31,9 +33,14 @@ export default function ContactPage() {
             <p className="text-[17px] leading-relaxed text-brand-slate md:text-[19px]">
               Questions about an article, a Spotlight, training or a project? Write to us. We reply within 24 business hours.
             </p>
-            {channels.map(({ title, body, action, href }) => (
+            {channels.map(({ icon: Icon, title, body, action, href }) => (
               <div key={title} className="flex flex-col gap-1 rounded-xl border bg-white p-5">
-                <b className="font-display text-lg">{title}</b>
+                <b className="flex items-center gap-2.5 font-display text-lg">
+                  <span className="flex size-9 items-center justify-center rounded-xl bg-brand-teal-50">
+                    <Icon size={18} className="text-brand-teal" aria-hidden="true" />
+                  </span>
+                  {title}
+                </b>
                 <span className="break-words text-[15px] leading-normal text-brand-slate">{body}</span>
                 <a href={href} {...(href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })} className={`${TEXT_LINK} self-start pt-1`}>
                   {action}
@@ -44,6 +51,7 @@ export default function ContactPage() {
               <b className="text-brand-teal-dark">Running a healthcare organisation?</b> The fastest start is our{' '}
               <Link href="/free-review" className={TEXT_LINK}>free Digital Presence Review</Link>.
             </p>
+            <Scene person="nurse" icons={[MessageCircle, Mail]} says="Hello! How can we help?" className="hidden lg:block" />
             <p className="text-sm text-brand-slate">{SITE.name} · CAC RC {SITE.cac}</p>
           </div>
 

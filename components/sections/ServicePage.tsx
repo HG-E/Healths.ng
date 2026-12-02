@@ -1,6 +1,9 @@
 import Link from 'next/link'
 import type { LucideIcon } from 'lucide-react'
-import { Check } from 'lucide-react'
+import { Check, MessageCircle } from 'lucide-react'
+import { Scene } from '@/components/art/Scene'
+import { Steps } from '@/components/art/Steps'
+import { enquirySteps } from '@/components/art/steps-data'
 import { ButtonLink, CtaBand, Eyebrow, H1, H2, LEAD, TEXT_LINK, Wrap } from '@/components/site/ui'
 import { whatsappLink } from '@/lib/site'
 import { cn } from '@/lib/utils'
@@ -45,7 +48,8 @@ export function ServicePage({
   return (
     <>
       <section className="bg-gradient-to-br from-brand-teal-dark to-brand-charcoal text-white">
-        <Wrap className="flex flex-col items-start gap-5 py-12 md:py-20">
+        <Wrap className="grid items-center gap-8 py-12 md:py-20 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
+          <div className="flex flex-col items-start gap-5">
           <nav aria-label="Breadcrumb" className="text-sm text-white/80">
             <Link href="/services" className="underline underline-offset-2">Services</Link> › {title}
           </nav>
@@ -56,13 +60,15 @@ export function ServicePage({
             <ButtonLink href={whatsapp} variant="gold">{primaryCta.label}</ButtonLink>
             <ButtonLink href={secondaryCta.href} variant="outlineWhite">{secondaryCta.label}</ButtonLink>
           </div>
+          </div>
+          <Scene person="nurse" icons={[HeroIcon, MessageCircle]} says="How can we help?" />
         </Wrap>
       </section>
 
       <section aria-labelledby="features-heading">
         <Wrap className="flex flex-col gap-8 py-14 md:py-20">
           <h2 id="features-heading" className={H2}>{featuresTitle}</h2>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="reveal-group grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {features.map(({ icon: Icon, title: name, description }) => (
               <div key={name} className="flex flex-col gap-3 rounded-2xl border p-7">
                 <span className="flex size-11 items-center justify-center rounded-xl bg-brand-teal-50">
@@ -73,6 +79,13 @@ export function ServicePage({
               </div>
             ))}
           </div>
+        </Wrap>
+      </section>
+
+      <section className="bg-brand-teal-50" aria-labelledby="start-heading">
+        <Wrap className="flex flex-col gap-8 py-14 md:py-20">
+          <h2 id="start-heading" className={H2}>How to get started</h2>
+          <Steps steps={enquirySteps} />
         </Wrap>
       </section>
 
