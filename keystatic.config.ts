@@ -1,4 +1,5 @@
 import { config, collection, singleton, fields } from '@keystatic/core'
+import { CATEGORIES, CHECKS, PLACES } from './lib/source/options'
 
 const image = (label: string) =>
   fields.image({ label, directory: 'public/images/people', publicPath: '/images/people/' })
@@ -111,6 +112,47 @@ export default config({
         sponsored: fields.checkbox({ label: 'Paid feature (labelled Sponsored)' }),
         publishedAt: fields.date({ label: 'Published date', defaultValue: { kind: 'today' } }),
         content: fields.mdx({ label: 'Full story' }),
+      },
+    }),
+    suppliers: collection({
+      label: 'Source: suppliers',
+      slugField: 'name',
+      path: 'content/suppliers/*',
+      format: { data: 'yaml' },
+      schema: {
+        name: fields.slug({ name: { label: 'Business name' } }),
+        published: fields.checkbox({ label: 'Show on the website (supplier has approved the listing)' }),
+        summary: fields.text({ label: 'What they offer', multiline: true }),
+        categories: fields.multiselect({ label: 'Categories', options: CATEGORIES, defaultValue: [] }),
+        places: fields.multiselect({ label: 'States served', options: PLACES.map((p) => ({ label: p, value: p })), defaultValue: [] }),
+        website: fields.text({ label: 'Website (starting https://)' }),
+        checks: fields.array(
+          fields.object({
+            what: fields.select({ label: 'What was checked', options: CHECKS, defaultValue: 'registration' }),
+            how: fields.text({ label: 'How (e.g. searched the CAC register, visited)' }),
+            date: fields.date({ label: 'Date checked (a check without a date is not shown)' }),
+          }),
+          { label: 'Checks actually done', itemLabel: (p) => p.fields.what.value }
+        ),
+        founding: fields.checkbox({ label: 'Founding supplier' }),
+        sponsored: fields.checkbox({ label: 'Paying for promotion (labelled Sponsored)' }),
+      },
+    }),
+    sourceReviews: collection({
+      label: 'Source: buyer reviews',
+      slugField: 'title',
+      path: 'content/source-reviews/*',
+      format: { data: 'yaml' },
+      schema: {
+        title: fields.slug({ name: { label: 'Request reference' } }),
+        supplier: fields.relationship({ label: 'Supplier', collection: 'suppliers' }),
+        rating: fields.select({ label: 'Rating', options: ['1', '2', '3', '4', '5'].map((n) => ({ label: n, value: n })), defaultValue: '3' }),
+        onTime: fields.checkbox({ label: 'On time' }),
+        asDescribed: fields.checkbox({ label: 'As described' }),
+        comment: fields.text({ label: 'Comment', multiline: true }),
+        reviewer: fields.text({ label: 'Shown as' }),
+        date: fields.date({ label: 'Date' }),
+        published: fields.checkbox({ label: 'Show on the website (checked against the request)' }),
       },
     }),
   },

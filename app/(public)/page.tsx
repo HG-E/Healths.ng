@@ -122,6 +122,22 @@ export default async function HomePage() {
         </Wrap>
       </section>
 
+      <section aria-labelledby="source-heading">
+        <Wrap className="pb-10">
+          <div className="reveal flex flex-col items-start justify-between gap-5 rounded-2xl bg-brand-teal-dark p-6 text-white md:flex-row md:items-center md:p-8">
+            <div className="flex max-w-[680px] flex-col gap-2">
+              <Eyebrow className="text-brand-gold">New: Healths.ng Source</Eyebrow>
+              <h2 id="source-heading" className="font-display text-[22px] font-extrabold leading-tight md:text-[28px]">Stuck on lab equipment, repairs or supplies?</h2>
+              <p className="leading-relaxed text-white/90">Tell us what you need. Asking for help is free, and we show plainly what we have checked.</p>
+            </div>
+            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+              <ButtonLink href="/source/request" variant="gold">Request help</ButtonLink>
+              <ButtonLink href="/source" variant="outlineWhite">How it works</ButtonLink>
+            </div>
+          </div>
+        </Wrap>
+      </section>
+
       {reviewers.length > 0 && (
         <section className="bg-brand-teal-50" aria-label="Our reviewers">
           <Wrap className="flex flex-wrap items-center justify-between gap-5 py-7">

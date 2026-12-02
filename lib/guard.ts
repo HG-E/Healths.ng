@@ -14,9 +14,9 @@ async function hits(key: string): Promise<number> {
   if (process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN) {
     try {
       const redis = Redis.fromEnv()
-      const count = await redis.incr(key)
-      if (count === 1) await redis.expire(key, WINDOW_SECONDS)
-      return count
+      // Create the key with its expiry first, so a counter can never last forever.
+      await redis.set(key, 0, { nx: true, ex: WINDOW_SECONDS })
+      return await redis.incr(key)
     } catch (error) {
       console.error('Rate limit store unavailable:', error)
     }

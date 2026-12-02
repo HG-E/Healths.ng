@@ -10,6 +10,7 @@ import { appBarFor, isActive } from './nav-data'
 
 const navLinks = [
   { href: '/articles', label: 'Articles' },
+  { href: '/source', label: 'Source' },
   { href: '/spotlights', label: 'Spotlights' },
   { href: '/for-professionals', label: 'For Professionals' },
   { href: '/services', label: 'Services' },

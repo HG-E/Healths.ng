@@ -2,6 +2,7 @@
 
 const TITLES: Record<string, string> = {
   articles: 'Articles',
+  source: 'Source',
   spotlights: 'Spotlights',
   services: 'Services',
   about: 'About',

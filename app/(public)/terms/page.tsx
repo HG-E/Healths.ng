@@ -9,7 +9,7 @@ export const metadata: Metadata = buildMetadata({
   path: '/terms',
 })
 
-const lastUpdated = '13 May 2025'
+const lastUpdated = '2 December 2026'
 
 export default function TermsPage() {
   return (
@@ -75,6 +75,17 @@ export default function TermsPage() {
             by the participant with more than 7 days notice, we offer a credit toward a future
             programme. Cancellations within 7 days are non-refundable but may be transferred to
             another participant from the same organisation.
+          </p>
+
+          <h3>3.4 Healths.ng Source</h3>
+          <p>
+            Source helps buyers find laboratory suppliers and service providers. We are not the seller,
+            do not hold buyers&apos; money and are not a party to any purchase or repair. Checks shown on a
+            profile are limited to what is listed, on the date shown, and are not a warranty. Buyers must
+            confirm terms, invoices and permits before paying. Suppliers must give true information and
+            hold any permit the law requires. The <Link href="/source/trust">Source rules</Link> apply to
+            every user. We may refuse a request, or remove a listing or review that breaks them. Any fee
+            is agreed before it applies.
           </p>
 
           <h2>4. Payment Terms</h2>

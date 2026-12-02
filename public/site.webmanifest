@@ -9,6 +9,8 @@
   "background_color": "#ffffff",
   "theme_color": "#0B6E6E",
   "shortcuts": [
+    { "name": "Request lab help", "url": "/source/request" },
+    { "name": "Lab suppliers", "url": "/source/suppliers" },
     { "name": "Health articles", "url": "/articles" },
     { "name": "Free review", "url": "/free-review" },
     { "name": "Services", "url": "/services" }

@@ -14,6 +14,10 @@ Healths.ng Media Limited (CAC RC 8736166) is a Nigerian health media and digital
 - Health media and communication: health articles, awareness campaigns and educational content
 - Training and capacity building: digital skills, AI productivity, visibility and research communication
 
+## Healths.ng Source
+
+Help for laboratories in Nigeria looking for equipment, repair and calibration, supplies and services. It does not handle microbes, clinical samples or controlled chemicals. https://healths.ng/source
+
 ## Recent Work
 
 - ASM Nigeria Conference 2026 (Abuja, 22-25 November 2026): Healths.ng Media Limited served as Digital Media Partner, delivering the conference website design, development, hosting, deployment and technical support. https://www.asmnigeriaconference.com.ng/

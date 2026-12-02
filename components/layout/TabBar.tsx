@@ -3,19 +3,22 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef } from 'react'
-import { BookOpen, Briefcase, ClipboardCheck, GraduationCap, Home, Info, Landmark, LayoutGrid, Mail, MessageCircle, Star, Stethoscope, UserPlus, X } from 'lucide-react'
+import { BookOpen, Briefcase, ClipboardCheck, GraduationCap, Home, Info, Landmark, LayoutGrid, Mail, MessageCircle, Search, Star, Store, Stethoscope, UserPlus, X } from 'lucide-react'
 import { BUTTON } from '@/components/site/ui'
 import { whatsappLink } from '@/lib/site'
 import { cn } from '@/lib/utils'
 import { isActive } from './nav-data'
 
 const more = [
+  { href: '/articles', label: 'Articles', icon: BookOpen },
   { href: '/spotlights', label: 'Spotlights', icon: Star },
   { href: '/for-professionals', label: 'For Professionals', icon: Stethoscope },
   { href: '/training', label: 'Training', icon: GraduationCap },
   { href: '/success-stories', label: 'Our Work', icon: Landmark },
   { href: '/about', label: 'About', icon: Info },
   { href: '/contact', label: 'Contact', icon: Mail },
+  { href: '/source/survey', label: 'Lab survey', icon: ClipboardCheck },
+  { href: '/source/list-your-business', label: 'List business', icon: Store },
 ]
 
 const tab = 'flex min-h-16 flex-col items-center justify-center gap-1 text-[11px] font-bold'
@@ -48,7 +51,7 @@ export function TabBar() {
   // The free review page is a focused conversion page: no navigation.
   if (pathname === '/free-review') return null
 
-  const moreActive = more.some(({ href }) => isActive(pathname, href)) || isActive(pathname, '/get-featured')
+  const moreActive = more.some(({ href }) => !href.startsWith('/source') && isActive(pathname, href)) || isActive(pathname, '/get-featured')
 
   return (
     <>
@@ -59,7 +62,7 @@ export function TabBar() {
       >
         <div className="mx-auto grid max-w-[560px] grid-cols-5">
           <Tab href="/" label="Home" icon={Home} active={isActive(pathname, '/')} />
-          <Tab href="/articles" label="Articles" icon={BookOpen} active={isActive(pathname, '/articles')} />
+          <Tab href="/source" label="Source" icon={Search} active={isActive(pathname, '/source')} />
           <Link href="/free-review" className={cn(tab, 'justify-end pb-[9px] text-brand-charcoal')}>
             <span className="-mt-5 flex size-12 items-center justify-center rounded-full bg-brand-gold shadow-[0_6px_16px_rgba(232,160,32,0.45)] ring-4 ring-white">
               <ClipboardCheck size={23} aria-hidden="true" />

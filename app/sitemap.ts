@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { getAllArticles } from '@/lib/content/articles'
 import { getSpotlights } from '@/lib/content/site'
+import { getSuppliers } from '@/lib/source/data'
 
 const BASE = 'https://healths.ng'
 const now = new Date()
@@ -17,6 +18,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     { url: BASE, lastModified: now, changeFrequency: 'daily', priority: 1.0 },
+    ...['/source', '/source/request', '/source/survey', '/source/suppliers', '/source/list-your-business', '/source/trust'].map((p) => ({ url: `${BASE}${p}`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.8 })),
+    ...getSuppliers().map(({ slug }) => ({ url: `${BASE}/source/suppliers/${slug}`, lastModified: now })),
     { url: `${BASE}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE}/services`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE}/services/healthcare-digital-transformation`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },

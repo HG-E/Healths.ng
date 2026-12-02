@@ -16,6 +16,8 @@ const columns = [
   {
     title: 'Work with us',
     links: [
+      { href: '/source', label: 'Source: lab help' },
+      { href: '/source/list-your-business', label: 'List your business' },
       { href: '/services', label: 'Services' },
       { href: '/services#plans', label: 'Pricing' },
       { href: '/training', label: 'Training' },

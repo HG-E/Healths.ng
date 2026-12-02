@@ -62,10 +62,13 @@ export default function PrivacyPolicyPage() {
           <h3>a. Information you provide directly</h3>
           <ul>
             <li><strong>Contact, free review and application forms:</strong> full name, email address, phone or WhatsApp number, organisation, city, profession, registration details, website links and your message, as each form asks</li>
+            <li><strong>Healths.ng Source:</strong> your request (item, state, timing, budget and organisation), supplier applications (business details and a contact person), survey answers and buyer reviews. Survey contact details are kept only if you ask us to contact you or send updates.</li>
             <li><strong>Booking forms:</strong> name, email, phone, preferred date and time for discovery calls</li>
             <li><strong>Newsletter sign-up:</strong> email address and, optionally, your name</li>
             <li><strong>Training registration:</strong> name, email, profession, and payment information (processed by our payment partner)</li>
           </ul>
+
+          <p>While you fill in a Source form, your answers are held in your browser tab so they survive a reload. They are cleared when you send the form or close the tab.</p>
 
           <h3>b. Information collected automatically</h3>
           <ul>
@@ -83,6 +86,7 @@ export default function PrivacyPolicyPage() {
           <p>We use your personal data only for the following purposes:</p>
           <ul>
             <li>To respond to your enquiries and contact form submissions</li>
+            <li>To handle Source requests, check supplier applications, publish reviews you agreed to, and report survey findings in summary without names. We ask before sharing a buyer&apos;s contact details with a supplier</li>
             <li>To confirm and manage your discovery call or training booking</li>
             <li>To send you our newsletter (only if you subscribed, you can unsubscribe at any time)</li>
             <li>To deliver services you have engaged us for</li>
@@ -125,6 +129,7 @@ export default function PrivacyPolicyPage() {
           <h2>6. Data Retention</h2>
           <ul>
             <li><strong>Contact/enquiry data:</strong> retained for 24 months from the date of last contact</li>
+            <li><strong>Source requests, applications and survey answers:</strong> retained for 24 months from the last contact. Published listings and reviews stay until removed</li>
             <li><strong>Newsletter subscribers:</strong> retained until you unsubscribe</li>
             <li><strong>Client service records:</strong> retained for 7 years (as required by Nigerian tax law)</li>
             <li><strong>Analytics data:</strong> anonymised; no personal retention period applies</li>
