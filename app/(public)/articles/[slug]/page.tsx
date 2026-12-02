@@ -177,7 +177,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             )}
           </article>
 
-          <aside className="flex flex-col gap-5 lg:sticky lg:top-6">
+          <aside className="flex flex-col gap-5 lg:sticky lg:top-24">
             {reviewer && (
               <div className="flex flex-col gap-2.5 rounded-xl bg-brand-teal-50 p-5">
                 <b className="text-xs tracking-[0.1em] text-brand-teal-dark">PROFESSIONALLY REVIEWED</b>
