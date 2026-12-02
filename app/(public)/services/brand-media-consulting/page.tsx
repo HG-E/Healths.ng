@@ -14,11 +14,11 @@ export const metadata: Metadata = buildMetadata({
 
 const services = [
   { icon: Compass, title: 'Health Brand Positioning Strategy', description: 'Define what makes your health brand unique and how to communicate your value proposition clearly and consistently across all channels.' },
-  { icon: Layers, title: 'Visibility & Content Strategy', description: 'A comprehensive roadmap for building your digital presence — which platforms to prioritize, what content to create, and how to measure success.' },
-  { icon: Target, title: 'Campaign Planning & Execution', description: 'End-to-end management of health campaigns — from concept and creative to distribution and results analysis.' },
+  { icon: Layers, title: 'Visibility & Content Strategy', description: 'A comprehensive roadmap for building your digital presence, which platforms to prioritize, what content to create, and how to measure success.' },
+  { icon: Target, title: 'Campaign Planning & Execution', description: 'End-to-end management of health campaigns, from concept and creative to distribution and results analysis.' },
   { icon: UserCircle, title: 'Personal Branding for Health Professionals', description: 'Build the professional reputation you deserve. We help doctors, nurses, and pharmacists become recognized authorities in their field.' },
   { icon: Mic, title: 'Media Relations & PR', description: 'Get your health expertise, research, and organization featured in Nigerian media, health publications, and on radio and TV.' },
-  { icon: Megaphone, title: 'Thought Leadership Development', description: 'Develop your voice as a health expert — speaking opportunities, podcast appearances, guest articles, and conference positioning.' },
+  { icon: Megaphone, title: 'Thought Leadership Development', description: 'Develop your voice as a health expert, speaking opportunities, podcast appearances, guest articles, and conference positioning.' },
 ]
 
 export default function BrandConsultingPage() {

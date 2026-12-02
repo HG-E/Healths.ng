@@ -222,7 +222,7 @@ export default function ContactPage() {
               <li className="text-white">Contact</li>
             </ol>
           </nav>
-          <SectionHeading label="Contact Us" title="Let's Start a Conversation" subtitle="Whether you have a question, a project in mind, or just want to say hello — we'd love to hear from you." inverted align="left" />
+          <SectionHeading label="Contact Us" title="Let's Start a Conversation" subtitle="Whether you have a question, a project in mind, or just want to say hello, we'd love to hear from you." inverted align="left" />
         </div>
       </section>
 

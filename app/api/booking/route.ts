@@ -42,7 +42,7 @@ export async function POST(request: NextRequest) {
     await resend.emails.send({
       from: FROM_EMAIL,
       to: TEAM_EMAIL,
-      subject: `New Booking Request: ${data.fullName} — ${data.serviceType}`,
+      subject: `New Booking Request: ${data.fullName}: ${data.serviceType}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px;">
           <div style="background: #E8A020; padding: 20px; border-radius: 8px 8px 0 0;">

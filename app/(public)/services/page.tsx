@@ -56,7 +56,7 @@ const services = [
     bg: 'bg-brand-teal-50',
     border: 'border-brand-teal/20',
     description:
-      'We help Nigerian clinics, hospitals, and health professionals establish and grow their digital presence — from professional websites to full digital marketing management built for the Nigerian market.',
+      'We help Nigerian clinics, hospitals, and health professionals establish and grow their digital presence, from professional websites to full digital marketing management built for the Nigerian market.',
     includes: [
       'Professional website design & development',
       'Google My Business setup & optimization',
@@ -110,7 +110,7 @@ const services = [
     bg: 'bg-brand-teal-50',
     border: 'border-brand-teal/20',
     description:
-      'Strategic consulting to define, position, and amplify your health brand across Nigerian media — for practitioners who want to become the trusted voice in their specialty and location.',
+      'Strategic consulting to define, position, and amplify your health brand across Nigerian media, for practitioners who want to become the trusted voice in their specialty and location.',
     includes: [
       'Health brand positioning strategy for Nigeria',
       'Visibility & content strategy',
@@ -126,7 +126,7 @@ const process = [
   { step: '01', title: 'Free Discovery Call', description: 'We start with a free 30-minute call to understand your goals, your current challenges, and what growth looks like for your specific Nigerian healthcare context.' },
   { step: '02', title: 'Strategy & Proposal', description: 'We design a tailored strategy for your practice or organization and present a clear proposal with deliverables, timelines, and transparent pricing.' },
   { step: '03', title: 'Execution', description: 'Our Nigerian health media team gets to work, keeping you informed at every step with regular updates, drafts, and progress reports.' },
-  { step: '04', title: 'Results & Growth', description: 'We measure what matters — patient inquiries, visibility, engagement, and revenue — and optimize continuously to ensure lasting impact for your practice.' },
+  { step: '04', title: 'Results & Growth', description: 'We measure what matters, patient inquiries, visibility, engagement, and revenue, and optimize continuously to ensure lasting impact for your practice.' },
 ]
 
 export default function ServicesPage() {
@@ -201,7 +201,7 @@ export default function ServicesPage() {
             id="process-heading"
             label="Our Process"
             title="How We Work With You"
-            subtitle="Simple, transparent, and designed around your schedule — even if you're a busy clinician or hospital administrator."
+            subtitle="Simple, transparent, and designed around your schedule, even if you're a busy clinician or hospital administrator."
           />
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mt-12 relative">
             <div className="hidden md:block absolute top-8 left-16 right-16 h-0.5 bg-brand-teal/20" aria-hidden="true" />

@@ -17,7 +17,7 @@ const features = [
   { icon: Globe, title: 'Website Design & Development', description: 'Professional, mobile-first websites built for clinics, hospitals, and health practices. SEO-optimized and patient-friendly.' },
   { icon: MapPin, title: 'Google My Business Optimization', description: 'Get found by patients searching for healthcare services near them. We set up and optimize your Google Business profile.' },
   { icon: Share2, title: 'Healthcare Social Media Management', description: 'Consistent, professional social media content that builds trust and grows your patient community on Facebook, Instagram, and LinkedIn.' },
-  { icon: BarChart2, title: 'Digital Marketing Campaigns', description: 'Targeted digital ads that bring patients to your practice. Google Ads, Facebook Ads, and more — managed by health marketing experts.' },
+  { icon: BarChart2, title: 'Digital Marketing Campaigns', description: 'Targeted digital ads that bring patients to your practice. Google Ads, Facebook Ads, and more, managed by health marketing experts.' },
   { icon: Calendar, title: 'Online Appointment Booking', description: 'Integrate seamless online booking systems into your website. Reduce no-shows and streamline patient scheduling.' },
   { icon: Monitor, title: 'Healthcare SEO', description: 'Rank higher on Google for health-related searches in your area. We optimize your entire digital presence for search engines.' },
 ]

@@ -31,7 +31,7 @@ export function buildContactNotificationEmail(data: {
   return {
     from: FROM_EMAIL,
     to: TEAM_EMAIL,
-    subject: `New Contact: ${data.fullName} — ${data.serviceInterest ?? 'General Inquiry'}`,
+    subject: `New Contact: ${data.fullName}: ${data.serviceInterest ?? 'General Inquiry'}`,
     html: `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
         <div style="background: #0B6E6E; padding: 24px; border-radius: 8px 8px 0 0;">
@@ -61,7 +61,7 @@ export function buildContactAutoReply(to: string, name: string) {
   return {
     from: FROM_EMAIL,
     to,
-    subject: 'We received your message — Healths.ng',
+    subject: 'We received your message | Healths.ng',
     html: `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
         <div style="background: #0B6E6E; padding: 24px; border-radius: 8px 8px 0 0;">
@@ -119,7 +119,7 @@ export function buildBookingConfirmationEmail(
   return {
     from: FROM_EMAIL,
     to,
-    subject: 'Your discovery call request — Healths.ng',
+    subject: 'Your discovery call request | Healths.ng',
     html: `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
         <div style="background: #0B6E6E; padding: 24px; border-radius: 8px 8px 0 0;">

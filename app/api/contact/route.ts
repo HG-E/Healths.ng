@@ -33,7 +33,7 @@ export async function POST(request: NextRequest) {
 
     if (error) {
       console.error('Supabase insert error:', error)
-      // Continue even if DB save fails — don't block email
+      // Continue even if DB save fails, don't block email
     }
 
     // 2. Send notification to team

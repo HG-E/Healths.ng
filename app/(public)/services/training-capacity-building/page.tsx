@@ -14,7 +14,7 @@ export const metadata: Metadata = buildMetadata({
 })
 
 const programs = [
-  { icon: Laptop, title: 'Digital Literacy for Healthcare Workers', description: 'Practical workshops on using digital tools effectively — from telemedicine to social media to productivity apps. Online and in-person options available.' },
+  { icon: Laptop, title: 'Digital Literacy for Healthcare Workers', description: 'Practical workshops on using digital tools effectively, from telemedicine to social media to productivity apps. Online and in-person options available.' },
   { icon: TrendingUp, title: 'Research Visibility & Publication', description: 'Learn how to amplify your research, build a scholarly profile, use ResearchGate and Google Scholar effectively, and write for health media.' },
   { icon: Network, title: 'LinkedIn & Personal Branding', description: 'Build a powerful LinkedIn profile, create thought leadership content, and grow your professional network as a health professional.' },
   { icon: Video, title: 'Healthcare Marketing Training', description: 'Learn how to market your health practice, grow your patient base, and build a healthcare brand that stands out in Nigeria.' },

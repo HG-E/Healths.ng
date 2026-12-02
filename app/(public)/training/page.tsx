@@ -17,10 +17,10 @@ export const metadata: Metadata = buildMetadata({
 export const revalidate = 3600
 
 const trainingCategories = [
-  { title: 'Digital Literacy for Nigerian Healthcare Workers', description: 'Master the digital tools transforming Nigerian healthcare — telemedicine platforms, electronic health records, social media for patient education, and digital communication tools used in Nigerian hospitals and clinics.' },
+  { title: 'Digital Literacy for Nigerian Healthcare Workers', description: 'Master the digital tools transforming Nigerian healthcare, telemedicine platforms, electronic health records, social media for patient education, and digital communication tools used in Nigerian hospitals and clinics.' },
   { title: 'Research Visibility & Publication', description: 'Nigerian researchers produce world-class work that often goes unseen. Learn to publish in indexed journals, use platforms like ResearchGate and PubMed, and get your work into health media.' },
-  { title: 'LinkedIn & Personal Branding for Health Professionals', description: 'Build a powerful online presence that positions you as the go-to expert in your specialty — attracting patients, speaking opportunities, consulting requests, and career advancement in Nigeria and beyond.' },
-  { title: 'Healthcare Marketing for Nigerian Practices', description: 'Learn the digital marketing strategies that actually work in Nigeria — from Google My Business to WhatsApp marketing, Instagram reels for clinics, and community health campaigns that convert.' },
+  { title: 'LinkedIn & Personal Branding for Health Professionals', description: 'Build a powerful online presence that positions you as the go-to expert in your specialty, attracting patients, speaking opportunities, consulting requests, and career advancement in Nigeria and beyond.' },
+  { title: 'Healthcare Marketing for Nigerian Practices', description: 'Learn the digital marketing strategies that actually work in Nigeria, from Google My Business to WhatsApp marketing, Instagram reels for clinics, and community health campaigns that convert.' },
 ]
 
 export default async function TrainingPage() {
@@ -37,7 +37,7 @@ export default async function TrainingPage() {
               <li className="text-white">Training</li>
             </ol>
           </nav>
-          <SectionHeading label="Training Programs" title="Grow Your Skills. Grow Your Impact. Grow Nigeria's Healthcare." subtitle="Practical, hands-on training programs designed specifically for Nigerian healthcare professionals — from Kano to Lagos, Enugu to Abuja. Online and in-person options available." inverted align="left" />
+          <SectionHeading label="Training Programs" title="Grow Your Skills. Grow Your Impact. Grow Nigeria's Healthcare." subtitle="Practical, hands-on training programs designed specifically for Nigerian healthcare professionals, from Kano to Lagos, Enugu to Abuja. Online and in-person options available." inverted align="left" />
           <div className="mt-8 flex flex-col sm:flex-row gap-4">
             <Link href="/contact#booking">
               <Button className="bg-white text-brand-gold-dark hover:bg-amber-50 font-bold px-8">Request Custom Training</Button>

@@ -23,7 +23,7 @@ const pillars = [
   {
     icon: Globe,
     title: 'Nigeria-Centred',
-    description: 'We build for the Nigerian context — understanding NHIS, MDCN regulations, NMA dynamics, and the real challenges professionals face daily.',
+    description: 'We build for the Nigerian context, understanding NHIS, MDCN regulations, NMA dynamics, and the real challenges professionals face daily.',
     bg: 'bg-emerald-50',
     color: 'text-brand-green',
   },
@@ -44,14 +44,14 @@ const pillars = [
   {
     icon: Lightbulb,
     title: 'Accessible Knowledge',
-    description: 'We believe every Nigerian deserves access to reliable health information — not just those who can afford private care or hold a degree.',
+    description: 'We believe every Nigerian deserves access to reliable health information, not just those who can afford private care or hold a degree.',
     bg: 'bg-amber-50',
     color: 'text-brand-gold-dark',
   },
   {
     icon: CheckCircle,
     title: 'Transparency',
-    description: 'We are honest with clients, partners, and our audience — about what we do, how we do it, and what results you can realistically expect.',
+    description: 'We are honest with clients, partners, and our audience, about what we do, how we do it, and what results you can realistically expect.',
     bg: 'bg-emerald-50',
     color: 'text-brand-green',
   },
@@ -108,7 +108,7 @@ export default function AboutPage() {
               </div>
               <h2 id="mission-heading" className="font-display font-bold text-2xl text-brand-charcoal mb-4">Our Mission</h2>
               <p className="text-gray-700 leading-relaxed">
-                To make health knowledge accessible, visible, and actionable for every Nigerian — by equipping healthcare professionals with the digital tools they need to thrive, and by publishing the trusted health content every Nigerian deserves.
+                To make health knowledge accessible, visible, and actionable for every Nigerian, by equipping healthcare professionals with the digital tools they need to thrive, and by publishing the trusted health content every Nigerian deserves.
               </p>
             </div>
             <div className="p-8 rounded-2xl bg-emerald-50 border border-brand-green/10">
@@ -132,13 +132,13 @@ export default function AboutPage() {
               <SectionHeading id="story-heading" label="Our Story" title="Born from Nigeria's Healthcare Reality" align="left" />
               <div className="mt-6 space-y-4 text-gray-700 leading-relaxed">
                 <p>
-                  Healths.ng was born from a clear observation: Nigerian healthcare professionals are among the most resilient and capable in the world — but many remain invisible online, underequipped digitally, and unable to scale their reach or impact beyond their immediate environment.
+                  Healths.ng was born from a clear observation: Nigerian healthcare professionals are among the most resilient and capable in the world, but many remain invisible online, underequipped digitally, and unable to scale their reach or impact beyond their immediate environment.
                 </p>
                 <p>
-                  Meanwhile, millions of Nigerians are making life-and-death health decisions based on WhatsApp forwards and misinformation — because credible, context-relevant health content is scarce.
+                  Meanwhile, millions of Nigerians are making life-and-death health decisions based on WhatsApp forwards and misinformation, because credible, context-relevant health content is scarce.
                 </p>
                 <p>
-                  We built Healths.ng to solve both problems simultaneously — equipping professionals with the digital presence they need to thrive, while producing the trusted health content that every Nigerian deserves access to.
+                  We built Healths.ng to solve both problems simultaneously, equipping professionals with the digital presence they need to thrive, while producing the trusted health content that every Nigerian deserves access to.
                 </p>
                 <p>
                   Today, Healths.ng Media Limited is a registered company (CAC RC {SITE.cac}) working across health media, digital visibility and healthcare transformation. Our recent work includes serving as Digital Media Partner for the ASM Nigeria Conference 2026.
@@ -162,7 +162,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Pillars & Values — merged into one section */}
+      {/* Pillars & Values, merged into one section */}
       <section className="py-20 bg-white" aria-labelledby="pillars-heading">
         <div className="container mx-auto px-4 lg:px-8 max-w-7xl">
           <SectionHeading

@@ -94,7 +94,7 @@ export default function TermsPage() {
           <h2>5. Intellectual Property</h2>
           <h3>5.1 Our Content</h3>
           <p>
-            All content on this website — including articles, graphics, design, and copy — is owned
+            All content on this website, including articles, graphics, design, and copy, is owned
             by or licensed to Healths.ng Media Limited. You may not reproduce or republish any part
             of it without our prior written consent.
           </p>

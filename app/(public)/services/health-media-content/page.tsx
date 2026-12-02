@@ -15,7 +15,7 @@ export const metadata: Metadata = buildMetadata({
 
 const features = [
   { icon: PenLine, title: 'Health Blog Articles & Copywriting', description: 'SEO-optimized, evidence-based articles written by health communication experts that rank on Google and educate your audience.' },
-  { icon: Megaphone, title: 'Awareness Campaign Content', description: 'Compelling campaigns around health days, seasonal health issues, and public health priorities — designed to go viral and drive action.' },
+  { icon: Megaphone, title: 'Awareness Campaign Content', description: 'Compelling campaigns around health days, seasonal health issues, and public health priorities, designed to go viral and drive action.' },
   { icon: ImageIcon, title: 'Infographics & Educational Materials', description: 'Visually stunning infographics that simplify complex health information for patients, students, and the general public.' },
   { icon: Share, title: 'Social Media Health Content', description: 'Consistent social media content calendars with health posts, tips, and stories that build your following and engagement.' },
   { icon: Mail, title: 'Email Newsletters', description: 'Regular newsletters that keep your patients, subscribers, and stakeholders informed, engaged, and coming back.' },
@@ -44,7 +44,7 @@ export default function HealthMediaPage() {
               Health Media & Content Creation
             </h1>
             <p className="text-white/85 text-xl leading-relaxed mb-8">
-              Professional health content that educates, informs, and builds trust — from blog articles to awareness campaigns and everything in between.
+              Professional health content that educates, informs, and builds trust, from blog articles to awareness campaigns and everything in between.
             </p>
             <Link href="/contact#booking">
               <Button className="bg-white text-brand-green hover:bg-brand-teal-50 font-bold px-8">

@@ -4,7 +4,7 @@ import { buildMetadata } from '@/lib/utils/seo'
 
 export const metadata: Metadata = buildMetadata({
   title: 'Privacy Policy',
-  description: 'How Healths.ng Media Limited collects, uses, and protects your personal data — in compliance with the Nigeria Data Protection Regulation (NDPR).',
+  description: 'How Healths.ng Media Limited collects, uses, and protects your personal data, in compliance with the Nigeria Data Protection Regulation (NDPR).',
   path: '/privacy-policy',
 })
 
@@ -86,7 +86,7 @@ export default function PrivacyPolicyPage() {
           <ul>
             <li>To respond to your enquiries and contact form submissions</li>
             <li>To confirm and manage your discovery call or training booking</li>
-            <li>To send you our newsletter (only if you subscribed — you can unsubscribe at any time)</li>
+            <li>To send you our newsletter (only if you subscribed, you can unsubscribe at any time)</li>
             <li>To deliver services you have engaged us for</li>
             <li>To improve our website and services through aggregated, anonymised analytics</li>
             <li>To comply with applicable Nigerian law</li>
@@ -111,10 +111,10 @@ export default function PrivacyPolicyPage() {
             under written agreements, who help us deliver our services:
           </p>
           <ul>
-            <li><strong>Resend</strong> — email delivery (contact form notifications, newsletters, booking confirmations)</li>
-            <li><strong>Vercel</strong> — website hosting and analytics (anonymised traffic data)</li>
-            <li><strong>GitHub</strong> — content storage for our editorial system (article content only; no personal data stored)</li>
-            <li><strong>Supabase</strong> — database infrastructure (for registered users only)</li>
+            <li><strong>Resend</strong>: email delivery (contact form notifications, newsletters, booking confirmations)</li>
+            <li><strong>Vercel</strong>: website hosting and analytics (anonymised traffic data)</li>
+            <li><strong>GitHub</strong>: content storage for our editorial system (article content only; no personal data stored)</li>
+            <li><strong>Supabase</strong>: database infrastructure (for registered users only)</li>
           </ul>
           <p>
             All processors are bound by data processing agreements and are only permitted to use your
@@ -144,9 +144,9 @@ export default function PrivacyPolicyPage() {
           <ul>
             <li><strong>Access</strong> the personal data we hold about you</li>
             <li><strong>Rectify</strong> inaccurate or incomplete data</li>
-            <li><strong>Erasure</strong> (&ldquo;right to be forgotten&rdquo;) — request deletion of your data where we have no lawful reason to retain it</li>
+            <li><strong>Erasure</strong> (&ldquo;right to be forgotten&rdquo;), request deletion of your data where we have no lawful reason to retain it</li>
             <li><strong>Restriction</strong> of processing in certain circumstances</li>
-            <li><strong>Data portability</strong> — receive your data in a structured, machine-readable format</li>
+            <li><strong>Data portability</strong>: receive your data in a structured, machine-readable format</li>
             <li><strong>Object</strong> to processing based on legitimate interest</li>
             <li><strong>Withdraw consent</strong> at any time for consent-based processing (e.g., newsletter unsubscribe)</li>
           </ul>

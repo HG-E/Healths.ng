@@ -8,7 +8,7 @@ import { buildMetadata } from '@/lib/utils/seo'
 
 export const metadata: Metadata = buildMetadata({
   title: 'Pricing',
-  description: 'Transparent service plans for Nigerian healthcare professionals and organizations. Retainer plans, training programs, and one-time services — contact us for a personalised quote.',
+  description: 'Transparent service plans for Nigerian healthcare professionals and organizations. Retainer plans, training programs, and one-time services, contact us for a personalised quote.',
   path: '/pricing',
 })
 
@@ -52,7 +52,7 @@ I run a healthcare practice and I'd like to know the pricing and what's included
 
 I'm looking at the *Growth Plan* and I'd like to understand the pricing.
 
-I want to grow my practice's online reach — articles, paid ads, and a dedicated account manager sounds exactly like what I need. What does it cost and how do we get started?`,
+I want to grow my practice's online reach, articles, paid ads, and a dedicated account manager sounds exactly like what I need. What does it cost and how do we get started?`,
   },
   {
     name: 'Authority',
@@ -72,7 +72,7 @@ I want to grow my practice's online reach — articles, paid ads, and a dedicate
 
 I represent a healthcare organisation and we're interested in the *Authority Plan*.
 
-We're looking for full digital transformation — PR, content at scale, brand strategy, and staff training. I'd like to receive a custom proposal. Can we schedule a call?`,
+We're looking for full digital transformation, PR, content at scale, brand strategy, and staff training. I'd like to receive a custom proposal. Can we schedule a call?`,
   },
 ]
 
@@ -119,7 +119,7 @@ Could you give me a pricing quote? I'd also like to know how long it takes, what
     service: 'Brand identity kit (logo, colours, style guide)',
     waText: `Hi Healths.ng 👋
 
-I need a brand identity kit for my healthcare practice — logo, colour palette, and a style guide.
+I need a brand identity kit for my healthcare practice, logo, colour palette, and a style guide.
 
 Can you share the pricing for this and what the design process looks like from start to finish?`,
   },
@@ -160,7 +160,7 @@ What does this cost and what platform do you set it up on? I'd love to see an ex
 const faqs = [
   {
     q: 'Do I need to sign a long-term contract?',
-    a: 'No. Our retainer plans are month-to-month. We ask for a minimum of 3 months so we can show meaningful results — but there are no annual lock-ins. Most clients stay because results speak for themselves.',
+    a: 'No. Our retainer plans are month-to-month. We ask for a minimum of 3 months so we can show meaningful results, but there are no annual lock-ins. Most clients stay because results speak for themselves.',
   },
   {
     q: 'Are there setup or onboarding fees?',
@@ -168,7 +168,7 @@ const faqs = [
   },
   {
     q: 'Do prices include VAT?',
-    a: 'All fees are quoted exclusive of 7.5% VAT as required by Nigerian law. Your invoice will reflect the applicable VAT clearly. USD pricing is available for diaspora clients — just ask.',
+    a: 'All fees are quoted exclusive of 7.5% VAT as required by Nigerian law. Your invoice will reflect the applicable VAT clearly. USD pricing is available for diaspora clients, just ask.',
   },
   {
     q: 'Do you offer discounts for NGOs and nonprofits?',
@@ -204,7 +204,7 @@ export default function PricingPage() {
           <div className="max-w-2xl">
             <SectionHeading
               label="Plans & Services"
-              title="Built for Nigerian Healthcare — Priced to Match."
+              title="Built for Nigerian Healthcare. Priced to Match."
               subtitle="We offer monthly retainer plans, training programmes, and one-time services. Tap any plan to chat with us on WhatsApp and get a clear, no-pressure quote within 24 hours."
               inverted
               align="left"
@@ -402,7 +402,7 @@ export default function PricingPage() {
 
       <CTASection
         title="Ready to Start? Let's Talk."
-        subtitle="Book a free 30-minute discovery call. We'll listen to where you are, tell you exactly what we'd do, and give you a clear proposal — no pressure, no fluff."
+        subtitle="Book a free 30-minute discovery call. We'll listen to where you are, tell you exactly what we'd do, and give you a clear proposal, no pressure, no fluff."
         primaryCTA={{ label: 'Book Your Free Discovery Call', href: '/contact#booking' }}
         secondaryCTA={{ label: 'View Our Services', href: '/services' }}
       />

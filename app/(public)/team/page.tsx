@@ -6,7 +6,7 @@ import { buildMetadata } from '@/lib/utils/seo'
 
 export const metadata: Metadata = buildMetadata({
   title: 'Our Team',
-  description: 'Meet the dedicated team behind Healths.ng Media Limited — health professionals, digital experts, and media specialists.',
+  description: 'Meet the dedicated team behind Healths.ng Media Limited, health professionals, digital experts, and media specialists.',
   path: '/team',
 })
 
@@ -35,7 +35,7 @@ export default function TeamPage() {
           <h2 id="team-grid-heading" className="sr-only">Team Members</h2>
           <div className="text-center py-20">
             <p className="text-gray-500 text-lg">Team profiles coming soon.</p>
-            <p className="text-gray-400 text-sm mt-2">We&apos;re a growing team — profiles will be published here shortly.</p>
+            <p className="text-gray-400 text-sm mt-2">We&apos;re a growing team, profiles will be published here shortly.</p>
           </div>
         </div>
       </section>

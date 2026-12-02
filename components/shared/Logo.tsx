@@ -14,7 +14,7 @@ const fullWidthPx = { sm: 120, md: 160, lg: 210 }
 export function Logo({ variant = 'icon', size = 'md', className }: LogoProps) {
   if (variant === 'full') {
     return (
-      <Link href="/" aria-label="Healths.ng — Home" className={cn('inline-flex', className)}>
+      <Link href="/" aria-label="Healths.ng Home" className={cn('inline-flex', className)}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/logo-full.png"
@@ -28,7 +28,7 @@ export function Logo({ variant = 'icon', size = 'md', className }: LogoProps) {
   }
 
   return (
-    <Link href="/" aria-label="Healths.ng — Home" className={cn('inline-flex', className)}>
+    <Link href="/" aria-label="Healths.ng Home" className={cn('inline-flex', className)}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/logo-icon-trimmed.png"
