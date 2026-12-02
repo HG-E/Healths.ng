@@ -1,0 +1,58 @@
+'use client'
+
+import { useId, useState } from 'react'
+import { cn } from '@/lib/utils'
+import { BUTTON } from '@/components/site/ui'
+import { FIELD } from '@/components/site/fields'
+
+export function NewsletterForm({ stacked = false, source = 'website' }: { stacked?: boolean; source?: string }) {
+  const id = useId()
+  const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
+
+  async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const email = new FormData(event.currentTarget).get('email')
+    setState('sending')
+    try {
+      const res = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, source }),
+      })
+      setState(res.ok ? 'done' : 'error')
+    } catch {
+      setState('error')
+    }
+  }
+
+  if (state === 'done') {
+    return (
+      <p role="status" className="font-bold text-brand-teal-dark">
+        You are subscribed. Thank you.
+      </p>
+    )
+  }
+
+  return (
+    <form onSubmit={onSubmit} className={cn('flex flex-wrap gap-3', stacked && 'flex-col')}>
+      <label htmlFor={id} className="sr-only">Email address</label>
+      <input
+        id={id}
+        name="email"
+        type="email"
+        required
+        autoComplete="email"
+        placeholder="you@example.com"
+        className={cn(FIELD, !stacked && 'min-w-0 flex-[1_1_240px]')}
+      />
+      <button type="submit" disabled={state === 'sending'} className={cn(BUTTON.primary, 'disabled:opacity-60')}>
+        {state === 'sending' ? 'Subscribing...' : 'Subscribe free'}
+      </button>
+      {state === 'error' && (
+        <p role="alert" className="w-full text-sm text-red-700">
+          We could not subscribe you. Please check the address and try again.
+        </p>
+      )}
+    </form>
+  )
+}

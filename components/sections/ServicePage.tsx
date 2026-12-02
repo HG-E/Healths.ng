@@ -1,10 +1,9 @@
 import Link from 'next/link'
 import type { LucideIcon } from 'lucide-react'
-import { CheckCircle } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { SectionHeading } from '@/components/shared/SectionHeading'
-import { CTASection } from '@/components/sections/CTASection'
+import { Check } from 'lucide-react'
+import { ButtonLink, CtaBand, Eyebrow, H1, H2, LEAD, TEXT_LINK, Wrap } from '@/components/site/ui'
 import { whatsappLink } from '@/lib/site'
+import { cn } from '@/lib/utils'
 
 interface Feature {
   icon: LucideIcon
@@ -17,6 +16,7 @@ interface ServicePageProps {
   heroIcon: LucideIcon
   intro: string
   primaryCta: { label: string; whatsappMessage: string }
+  secondaryCta?: { label: string; href: string }
   featuresTitle: string
   features: Feature[]
   audienceTitle: string
@@ -31,6 +31,7 @@ export function ServicePage({
   heroIcon: HeroIcon,
   intro,
   primaryCta,
+  secondaryCta = { label: 'Get a free review', href: '/free-review' },
   featuresTitle,
   features,
   audienceTitle,
@@ -39,95 +40,71 @@ export function ServicePage({
   closingTitle,
   closingSubtitle,
 }: ServicePageProps) {
+  const whatsapp = whatsappLink(primaryCta.whatsappMessage)
+
   return (
     <>
-      <section className="py-20 bg-gradient-to-br from-brand-teal to-brand-teal-dark text-white">
-        <div className="container mx-auto px-4 lg:px-8 max-w-7xl">
-          <nav aria-label="Breadcrumb" className="mb-6">
-            <ol className="flex items-center gap-2 text-white/60 text-sm">
-              <li><Link href="/" className="hover:text-white">Home</Link></li>
-              <li aria-hidden="true">/</li>
-              <li><Link href="/services" className="hover:text-white">Services</Link></li>
-              <li aria-hidden="true">/</li>
-              <li className="text-white">{title}</li>
-            </ol>
+      <section className="bg-gradient-to-br from-brand-teal-dark to-brand-charcoal text-white">
+        <Wrap className="flex flex-col items-start gap-5 py-12 md:py-20">
+          <nav aria-label="Breadcrumb" className="text-sm text-white/80">
+            <Link href="/services" className="underline underline-offset-2">Services</Link> › {title}
           </nav>
-          <div className="max-w-2xl">
-            <div className="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center mb-6">
-              <HeroIcon size={28} />
-            </div>
-            <h1 className="font-display font-bold text-4xl md:text-5xl leading-tight mb-4">{title}</h1>
-            <p className="text-white/85 text-xl leading-relaxed mb-8">{intro}</p>
-            <a href={whatsappLink(primaryCta.whatsappMessage)} target="_blank" rel="noopener noreferrer">
-              <Button className="bg-white text-brand-teal hover:bg-brand-teal-50 font-bold px-8">
-                {primaryCta.label}
-              </Button>
-            </a>
+          <HeroIcon size={32} className="text-brand-gold" aria-hidden="true" />
+          <h1 className={cn(H1, 'max-w-[820px]')}>{title}</h1>
+          <p className={cn(LEAD, 'max-w-[680px] text-white/90')}>{intro}</p>
+          <div className="flex flex-wrap gap-3.5">
+            <ButtonLink href={whatsapp} variant="gold">{primaryCta.label}</ButtonLink>
+            <ButtonLink href={secondaryCta.href} variant="outlineWhite">{secondaryCta.label}</ButtonLink>
           </div>
-        </div>
+        </Wrap>
       </section>
 
-      <section className="py-20 bg-white" aria-labelledby="features-heading">
-        <div className="container mx-auto px-4 lg:px-8 max-w-7xl">
-          <SectionHeading id="features-heading" label="What's Included" title={featuresTitle} />
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
-            {features.map(({ icon: Icon, title: t, description }) => (
-              <div key={t} className="p-6 rounded-2xl bg-brand-warm-gray border border-gray-100 hover:border-brand-teal/30 transition-colors">
-                <div className="w-10 h-10 bg-brand-teal-50 rounded-xl flex items-center justify-center mb-4">
-                  <Icon size={20} className="text-brand-teal" />
-                </div>
-                <h3 className="font-display font-bold text-brand-charcoal mb-2">{t}</h3>
-                <p className="text-gray-600 text-sm leading-relaxed">{description}</p>
+      <section aria-labelledby="features-heading">
+        <Wrap className="flex flex-col gap-8 py-14 md:py-20">
+          <h2 id="features-heading" className={H2}>{featuresTitle}</h2>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {features.map(({ icon: Icon, title: name, description }) => (
+              <div key={name} className="flex flex-col gap-3 rounded-2xl border p-7">
+                <span className="flex size-11 items-center justify-center rounded-xl bg-brand-teal-50">
+                  <Icon size={22} className="text-brand-teal" aria-hidden="true" />
+                </span>
+                <h3 className="text-lg font-bold">{name}</h3>
+                <p className="text-[15px] leading-relaxed text-brand-slate">{description}</p>
               </div>
             ))}
           </div>
-        </div>
+        </Wrap>
       </section>
 
-      <section className="py-20 bg-brand-warm-gray" aria-labelledby="audience-heading">
-        <div className="container mx-auto px-4 lg:px-8 max-w-7xl">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <SectionHeading id="audience-heading" label="Who This Is For" title={audienceTitle} align="left" />
-              <ul className="mt-8 space-y-3">
-                {audience.map((item) => (
-                  <li key={item} className="flex items-center gap-3 text-gray-700">
-                    <CheckCircle size={18} className="text-brand-teal shrink-0" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="bg-white rounded-2xl p-8 border border-brand-teal/20">
-              {proof ? (
-                <>
-                  <p className="text-brand-teal font-semibold text-sm uppercase tracking-widest mb-2">Our work</p>
-                  <h3 className="font-display font-bold text-2xl text-brand-charcoal mb-4">{proof.title}</h3>
-                  <p className="text-gray-600 mb-6 leading-relaxed">{proof.body}</p>
-                  <Link href={proof.href}>
-                    <Button variant="outline" className="w-full font-bold">{proof.linkLabel}</Button>
-                  </Link>
-                </>
-              ) : (
-                <>
-                  <p className="text-brand-teal font-semibold text-sm uppercase tracking-widest mb-2">Pricing</p>
-                  <h3 className="font-display font-bold text-2xl text-brand-charcoal mb-4">Scoped to your project</h3>
-                  <p className="text-gray-600 mb-6 leading-relaxed">
-                    Every project is different. Tell us what you need and we will send a clear proposal.
-                  </p>
-                </>
-              )}
-              <a href={whatsappLink(primaryCta.whatsappMessage)} target="_blank" rel="noopener noreferrer" className="block mt-4">
-                <Button className="w-full bg-brand-teal hover:bg-brand-teal-dark text-white font-bold">
-                  Get Pricing on WhatsApp
-                </Button>
-              </a>
-            </div>
+      <section className="bg-brand-off-white" aria-labelledby="audience-heading">
+        <Wrap className="grid items-center gap-10 py-14 md:py-20 lg:grid-cols-2 lg:gap-14">
+          <div className="flex flex-col gap-6">
+            <h2 id="audience-heading" className={H2}>{audienceTitle}</h2>
+            <ul className="flex flex-col gap-3">
+              {audience.map((item) => (
+                <li key={item} className="flex items-start gap-3">
+                  <Check size={20} strokeWidth={3} className="mt-0.5 shrink-0 text-brand-green" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
+          <div className="flex flex-col items-start gap-4 rounded-2xl border bg-white p-8">
+            <Eyebrow>{proof ? 'Our work' : 'Pricing'}</Eyebrow>
+            <h3 className="text-2xl font-bold">{proof?.title ?? 'Scoped to your project'}</h3>
+            <p className="leading-relaxed text-brand-slate">
+              {proof?.body ?? 'Every project is different. Tell us what you need and we will send a clear proposal.'}
+            </p>
+            {proof && <Link href={proof.href} className={TEXT_LINK}>{proof.linkLabel}</Link>}
+            <ButtonLink href={whatsapp} className="w-full">Get pricing on WhatsApp</ButtonLink>
+          </div>
+        </Wrap>
       </section>
 
-      <CTASection title={closingTitle} subtitle={closingSubtitle} />
+      <CtaBand title={closingTitle}>
+        <p className="w-full max-w-sm text-white/90">{closingSubtitle}</p>
+        <ButtonLink href="/contact#booking" variant="gold">Book a free discovery call</ButtonLink>
+      </CtaBand>
     </>
   )
 }

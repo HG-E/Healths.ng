@@ -1,4 +1,5 @@
 import { Resend } from 'resend'
+import { unsubscribeUrl } from '@/lib/unsubscribe'
 
 let _resend: Resend | null = null
 
@@ -19,6 +20,17 @@ export const resend = {
 export const FROM_EMAIL = process.env.RESEND_FROM_EMAIL ?? 'hello@healths.ng'
 export const TEAM_EMAIL = process.env.RESEND_TEAM_EMAIL ?? 'hello@healths.ng'
 
+// User input is placed into HTML emails, so escape it first.
+export function escapeHtml(value: string) {
+  return value.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
+}
+
+function escapeAll<T extends Record<string, string | undefined>>(data: T): T {
+  return Object.fromEntries(
+    Object.entries(data).map(([k, v]) => [k, v === undefined ? v : escapeHtml(v)])
+  ) as T
+}
+
 export function buildContactNotificationEmail(data: {
   fullName: string
   email: string
@@ -28,10 +40,12 @@ export function buildContactNotificationEmail(data: {
   message: string
   sourcePage?: string
 }) {
+  const subject = `New Contact: ${data.fullName}: ${data.serviceInterest ?? 'General Inquiry'}`
+  data = escapeAll(data)
   return {
     from: FROM_EMAIL,
     to: TEAM_EMAIL,
-    subject: `New Contact: ${data.fullName}: ${data.serviceInterest ?? 'General Inquiry'}`,
+    subject,
     html: `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
         <div style="background: #0B6E6E; padding: 24px; border-radius: 8px 8px 0 0;">
@@ -58,6 +72,7 @@ export function buildContactNotificationEmail(data: {
 }
 
 export function buildContactAutoReply(to: string, name: string) {
+  name = escapeHtml(name)
   return {
     from: FROM_EMAIL,
     to,
@@ -74,7 +89,7 @@ export function buildContactAutoReply(to: string, name: string) {
           <p style="color: #374151; line-height: 1.6;">For urgent matters, you can reach us via WhatsApp:</p>
           <a href="https://wa.me/2347030515183" style="display: inline-block; background: #25D366; color: white; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: 600; margin: 8px 0;">Message us on WhatsApp</a>
           <hr style="margin: 24px 0; border-color: #e5e7eb;" />
-          <p style="color: #6b7280; font-size: 14px; margin: 0;">Warm regards,<br/><strong style="color: #0B6E6E;">The Healths.ng Team</strong><br/>Nigeria's Health Media &amp; Digital Empowerment Platform</p>
+          <p style="color: #6b7280; font-size: 14px; margin: 0;">Warm regards,<br/><strong style="color: #0B6E6E;">The Healths.ng Team</strong><br/>Health Media · Digital Visibility · Healthcare Transformation</p>
         </div>
       </div>
     `,
@@ -82,6 +97,7 @@ export function buildContactAutoReply(to: string, name: string) {
 }
 
 export function buildNewsletterWelcomeEmail(to: string, name?: string) {
+  name = name && escapeHtml(name)
   return {
     from: FROM_EMAIL,
     to,
@@ -97,7 +113,7 @@ export function buildNewsletterWelcomeEmail(to: string, name?: string) {
           <ul style="color: #374151; line-height: 1.8;">
             <li>📰 Weekly health tips and articles</li>
             <li>💼 Digital empowerment resources for health professionals</li>
-            <li>🎓 Early access to training programs and events</li>
+            <li>🎓 News of training programs and events</li>
             <li>📣 Health awareness campaigns and insights</li>
           </ul>
           <div style="background: #F8F9FA; padding: 20px; border-radius: 8px; margin: 24px 0;">
@@ -105,7 +121,7 @@ export function buildNewsletterWelcomeEmail(to: string, name?: string) {
             <a href="https://healths.ng/articles" style="color: #0B6E6E; font-weight: 600;">Read our latest health articles →</a>
           </div>
           <hr style="margin: 24px 0; border-color: #e5e7eb;" />
-          <p style="color: #9ca3af; font-size: 12px; margin: 0;">You're receiving this because you subscribed at healths.ng. <a href="https://healths.ng/unsubscribe" style="color: #9ca3af;">Unsubscribe</a></p>
+          <p style="color: #9ca3af; font-size: 12px; margin: 0;">You're receiving this because you subscribed at healths.ng. <a href="${unsubscribeUrl(to)}" style="color: #9ca3af;">Unsubscribe</a></p>
         </div>
       </div>
     `,
@@ -116,6 +132,7 @@ export function buildBookingConfirmationEmail(
   to: string,
   data: { fullName: string; serviceType: string; preferredDate?: string; preferredTime?: string }
 ) {
+  data = escapeAll(data)
   return {
     from: FROM_EMAIL,
     to,

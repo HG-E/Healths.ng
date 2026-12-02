@@ -1,7 +1,10 @@
-import { config, collection, fields } from '@keystatic/core'
+import { config, collection, singleton, fields } from '@keystatic/core'
+
+const image = (label: string) =>
+  fields.image({ label, directory: 'public/images/people', publicPath: '/images/people/' })
 
 export default config({
-  storage: (process.env.NODE_ENV === 'production' && process.env.KEYSTATIC_GITHUB_CLIENT_ID)
+  storage: (process.env.NODE_ENV === 'production' && process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG)
     ? {
         kind: 'github',
         repo: { owner: 'HG-E', name: 'Healths.ng' },
@@ -16,7 +19,7 @@ export default config({
     articles: collection({
       label: 'Articles',
       slugField: 'title',
-      path: 'content/articles/*',
+      path: 'content/articles/*/',
       entryLayout: 'content',
       format: { contentField: 'content' },
       schema: {
@@ -57,7 +60,93 @@ export default config({
           fields.text({ label: 'Tag' }),
           { label: 'Tags', itemLabel: (props) => props.value ?? 'Tag' }
         ),
+        // Review and article extras. Each block shows only when filled.
+        reviewer: fields.relationship({
+          label: 'Reviewer (only once they have actually reviewed this article)',
+          collection: 'reviewers',
+        }),
+        reviewedAt: fields.date({ label: 'Review date' }),
+        nextReviewAt: fields.date({ label: 'Next review due' }),
+        keyTakeaways: fields.array(fields.text({ label: 'Takeaway' }), {
+          label: 'Key takeaways',
+          itemLabel: (props) => props.value || 'Takeaway',
+        }),
+        warningSigns: fields.text({ label: 'When to see a professional', multiline: true }),
+        sources: fields.array(fields.text({ label: 'Reference, publisher, year' }), {
+          label: 'Sources',
+          itemLabel: (props) => props.value || 'Source',
+        }),
         content: fields.mdx({ label: 'Content' }),
+      },
+    }),
+    reviewers: collection({
+      label: 'Reviewers',
+      slugField: 'name',
+      path: 'content/reviewers/*',
+      format: { data: 'yaml' },
+      schema: {
+        name: fields.slug({ name: { label: 'Full name' } }),
+        credential: fields.text({ label: 'Credential or title (e.g. Chief Nurse)' }),
+        details: fields.text({ label: 'Specialty, employer or practice' }),
+        registration: fields.text({ label: 'Registration body and number (only if checked)' }),
+        photo: image('Photo'),
+      },
+    }),
+    spotlights: collection({
+      label: 'Spotlights',
+      slugField: 'name',
+      path: 'content/spotlights/*/',
+      entryLayout: 'content',
+      format: { contentField: 'content' },
+      schema: {
+        name: fields.slug({ name: { label: 'Professional name' } }),
+        specialty: fields.text({ label: 'Specialty' }),
+        city: fields.text({ label: 'City' }),
+        portrait: image('Portrait'),
+        quote: fields.text({ label: 'Quote from the interview', multiline: true }),
+        oneLine: fields.text({ label: 'One-line story (about 140 characters)' }),
+        summary: fields.text({ label: 'Three-sentence story', multiline: true }),
+        registrationVerified: fields.checkbox({ label: 'We have checked this registration' }),
+        registration: fields.text({ label: 'Registration body and number checked' }),
+        sponsored: fields.checkbox({ label: 'Paid feature (labelled Sponsored)' }),
+        publishedAt: fields.date({ label: 'Published date', defaultValue: { kind: 'today' } }),
+        content: fields.mdx({ label: 'Full story' }),
+      },
+    }),
+  },
+
+  singletons: {
+    site: singleton({
+      label: 'Site content (blocks stay hidden until filled)',
+      path: 'content/site/settings',
+      format: { data: 'yaml' },
+      schema: {
+        founderNote: fields.text({ label: 'Home: note from the founder', multiline: true }),
+        founderPhoto: image('Founder photo (home and about)'),
+        ourStory: fields.text({ label: 'About: our story', multiline: true }),
+        team: fields.array(
+          fields.object({
+            name: fields.text({ label: 'Name' }),
+            role: fields.text({ label: 'Role' }),
+            bio: fields.text({ label: 'Two lines about them', multiline: true }),
+            photo: image('Photo'),
+          }),
+          { label: 'About: team members besides the founder', itemLabel: (p) => p.fields.name.value || 'Person' }
+        ),
+        editorialSources: fields.text({ label: 'Editorial policy: sources', multiline: true }),
+        editorialCorrections: fields.text({ label: 'Editorial policy: updates and corrections', multiline: true }),
+        editorialIndependence: fields.text({ label: 'Editorial policy: independence', multiline: true }),
+        spotlightPolicy: fields.text({ label: 'Spotlights: free, editorial or paid?', multiline: true }),
+        reviewPreparer: fields.text({ label: 'Free review page: who prepares the review (full sentence)', multiline: true }),
+        facilitatorPhoto: image('Training: facilitator photo'),
+        cohortLinkedIn: fields.text({ label: 'Training: LinkedIn cohort length, date, format' }),
+        cohortResearch: fields.text({ label: 'Training: research cohort length, date, format' }),
+        cohortLiteracy: fields.text({ label: 'Training: digital literacy cohort length, date, format' }),
+        cohortMarketing: fields.text({ label: 'Training: marketing cohort length, date, format' }),
+        asmScreenshot: image('Our work: ASM website screenshot (needs permission)'),
+        asmResult: fields.text({ label: 'Our work: ASM result (only figures you can show)', multiline: true }),
+        asmQuote: fields.text({ label: 'Our work: quote from the organiser', multiline: true }),
+        asmQuoteBy: fields.text({ label: 'Our work: quote attribution (name, role)' }),
       },
     }),
   },

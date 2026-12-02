@@ -12,6 +12,9 @@ const nextConfig: NextConfig = {
   // Old WordPress URLs (pre-2024 site) so existing links and search results keep working.
   async redirects() {
     return [
+      // Pricing now lives on the services page; the team is part of About.
+      { source: '/pricing', destination: '/services#plans', permanent: true },
+      { source: '/team', destination: '/about#team', permanent: true },
       { source: '/a-day-in-the-life-of-a-pediatric-nurse-living-in-nigeria', destination: '/articles/a-day-in-the-life-of-a-pediatric-nurse-living-in-nigeria', permanent: true },
       { source: '/balancing-work-and-family-life-as-a-nurse', destination: '/articles/balancing-work-and-family-life-as-a-nurse', permanent: true },
       { source: '/common-eye-conditions-in-nigeria-and-how-to-treat-them-in-2023', destination: '/articles/common-eye-conditions-in-nigeria-and-how-to-treat-them-in-2023', permanent: true },

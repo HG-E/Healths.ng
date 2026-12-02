@@ -1,124 +1,106 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
-import { Calendar, MapPin, Users, ExternalLink } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
-import { SectionHeading } from '@/components/shared/SectionHeading'
-import { CTASection } from '@/components/sections/CTASection'
-import { formatDate } from '@/lib/utils/formatDate'
+import Image from 'next/image'
+import { ButtonLink, CtaBand, Eyebrow, H1, H2, LEAD, TEXT_LINK, Wrap } from '@/components/site/ui'
+import { getSiteSettings } from '@/lib/content/site'
+import { whatsappLink } from '@/lib/site'
 import { buildMetadata } from '@/lib/utils/seo'
+import { cn } from '@/lib/utils'
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Training & Capacity Building Programs',
-  description: 'Upcoming training programs, workshops, and courses for Nigerian healthcare professionals. Digital literacy, personal branding, research visibility, and healthcare marketing.',
+  title: 'Training and Cohorts',
+  description: 'Practical cohorts for Nigerian health professionals and teams: LinkedIn branding, research visibility, digital literacy and healthcare marketing.',
   path: '/training',
 })
 
 export const revalidate = 3600
 
-const trainingCategories = [
-  { title: 'Digital Literacy for Nigerian Healthcare Workers', description: 'Master the digital tools transforming Nigerian healthcare, telemedicine platforms, electronic health records, social media for patient education, and digital communication tools used in Nigerian hospitals and clinics.' },
-  { title: 'Research Visibility & Publication', description: 'Nigerian researchers produce world-class work that often goes unseen. Learn to publish in indexed journals, use platforms like ResearchGate and PubMed, and get your work into health media.' },
-  { title: 'LinkedIn & Personal Branding for Health Professionals', description: 'Build a powerful online presence that positions you as the go-to expert in your specialty, attracting patients, speaking opportunities, consulting requests, and career advancement in Nigeria and beyond.' },
-  { title: 'Healthcare Marketing for Nigerian Practices', description: 'Learn the digital marketing strategies that actually work in Nigeria, from Google My Business to WhatsApp marketing, Instagram reels for clinics, and community health campaigns that convert.' },
+const cohorts = [
+  { audience: 'FOR DOCTORS, NURSES, PHARMACISTS', title: 'LinkedIn branding for health professionals', body: 'Build a profile that patients, employers and partners trust. Photo, headline, story and a posting habit you can keep.', detail: 'cohortLinkedIn' },
+  { audience: 'FOR RESEARCHERS AND ACADEMICS', title: 'Research visibility', body: 'Set up ORCID, Google Scholar and a research profile so your work is found and cited.', detail: 'cohortResearch' },
+  { audience: 'FOR CLINICS AND LABS', title: 'Digital literacy for health teams', body: 'Everyday tools, safe data habits and clear online communication for your staff.', detail: 'cohortLiteracy' },
+  { audience: 'FOR PRACTICE OWNERS', title: 'Healthcare marketing basics', body: 'Get found on Google and Maps, write for patients, and measure what brings enquiries.', detail: 'cohortMarketing' },
+] as const
+
+const formats = [
+  { name: 'Individual place', body: 'Join a scheduled cohort.' },
+  { name: 'Group cohort', body: 'A team of 5 to 15 learns together, with a resource pack.' },
+  { name: 'In-house day', body: 'A full day at your facility, built around your team.', highlight: true },
 ]
 
-export default async function TrainingPage() {
-  const events: { _id: string; title: string; description?: string; date: string; location?: string; isOnline?: boolean; registrationUrl?: string; price?: number; capacity?: number }[] = []
+const SECTION = 'flex flex-col gap-7 py-14 md:py-[72px]'
+
+export default function TrainingPage() {
+  const settings = getSiteSettings()
 
   return (
     <>
-      <section className="py-20 bg-gradient-to-br from-brand-gold-dark to-brand-gold text-white">
-        <div className="container mx-auto px-4 lg:px-8 max-w-7xl">
-          <nav aria-label="Breadcrumb" className="mb-6">
-            <ol className="flex items-center gap-2 text-white/70 text-sm">
-              <li><Link href="/" className="hover:text-white">Home</Link></li>
-              <li aria-hidden="true">/</li>
-              <li className="text-white">Training</li>
-            </ol>
-          </nav>
-          <SectionHeading label="Training Programs" title="Grow Your Skills. Grow Your Impact. Grow Nigeria's Healthcare." subtitle="Practical, hands-on training programs designed specifically for Nigerian healthcare professionals, from Kano to Lagos, Enugu to Abuja. Online and in-person options available." inverted align="left" />
-          <div className="mt-8 flex flex-col sm:flex-row gap-4">
-            <Link href="/contact#booking">
-              <Button className="bg-white text-brand-gold-dark hover:bg-amber-50 font-bold px-8">Request Custom Training</Button>
-            </Link>
-          </div>
-        </div>
+      <section className="bg-brand-charcoal text-white">
+        <Wrap className="flex flex-col items-start gap-6 py-14 md:py-[72px]">
+          <Eyebrow className="text-brand-gold">Training</Eyebrow>
+          <h1 className={cn(H1, 'max-w-[820px]')}>Learn to be seen for the work you do.</h1>
+          <p className={cn(LEAD, 'max-w-[720px] text-[#d4d4e0]')}>
+            Practical cohorts for health professionals and teams, taught by practitioners. You leave with a profile, a plan and a habit.
+          </p>
+          <ButtonLink href={whatsappLink('Hello Healths.ng, when are your next training cohorts?')} variant="gold">Ask about upcoming dates</ButtonLink>
+        </Wrap>
       </section>
 
-      {/* Upcoming events */}
-      <section className="py-20 bg-white" aria-labelledby="events-heading">
-        <div className="container mx-auto px-4 lg:px-8 max-w-7xl">
-          <SectionHeading id="events-heading" label="Upcoming" title="Upcoming Training Programs & Workshops" />
-          {events.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
-              {events.map((event) => (
-                <div key={event._id} className="bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg transition-shadow">
-                  <div className="bg-brand-teal-50 p-6">
-                    <div className="flex items-start justify-between gap-2 mb-3">
-                      <Badge className={event.price === 0 ? 'bg-brand-green text-white border-0' : 'bg-brand-gold text-white border-0'}>
-                        {event.price === 0 ? 'Free' : `₦${event.price?.toLocaleString()}`}
-                      </Badge>
-                      <Badge variant="outline" className="text-xs">{event.isOnline ? 'Online' : 'In-Person'}</Badge>
-                    </div>
-                    <h3 className="font-display font-bold text-brand-charcoal text-lg leading-snug">{event.title}</h3>
-                  </div>
-                  <div className="p-5 space-y-2">
-                    {event.description && <p className="text-gray-600 text-sm leading-relaxed line-clamp-2">{event.description}</p>}
-                    <div className="flex items-center gap-2 text-sm text-gray-500">
-                      <Calendar size={13} className="text-brand-teal" />
-                      <span>{formatDate(event.date, 'EEE, MMM d yyyy · h:mm a')}</span>
-                    </div>
-                    {event.location && (
-                      <div className="flex items-center gap-2 text-sm text-gray-500">
-                        <MapPin size={13} className="text-brand-teal" />
-                        <span>{event.location}</span>
-                      </div>
-                    )}
-                    {event.capacity && (
-                      <div className="flex items-center gap-2 text-sm text-gray-500">
-                        <Users size={13} className="text-brand-teal" />
-                        <span>{event.capacity} spots available</span>
-                      </div>
-                    )}
-                    {event.registrationUrl && (
-                      <a href={event.registrationUrl} target="_blank" rel="noopener noreferrer" className="mt-3 flex items-center justify-center gap-2 w-full py-2 bg-brand-teal text-white rounded-lg text-sm font-semibold hover:bg-brand-teal-dark transition-colors">
-                        Register Now <ExternalLink size={13} />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="text-center py-20 bg-brand-warm-gray rounded-2xl mt-12">
-              <Calendar size={40} className="text-gray-300 mx-auto mb-4" />
-              <p className="text-gray-500 text-lg font-medium">No upcoming events scheduled yet.</p>
-              <p className="text-gray-400 text-sm mt-2 mb-6">Request a custom training session for your hospital, clinic, or health organization anywhere in Nigeria.</p>
-              <Link href="/contact#booking">
-                <Button className="bg-brand-teal hover:bg-brand-teal-dark text-white font-bold">Request Custom Training</Button>
-              </Link>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* Training categories */}
-      <section className="py-20 bg-brand-warm-gray" aria-labelledby="categories-heading">
-        <div className="container mx-auto px-4 lg:px-8 max-w-7xl">
-          <SectionHeading id="categories-heading" label="Training Areas" title="What We Train On" />
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
-            {trainingCategories.map(({ title, description }) => (
-              <div key={title} className="bg-white rounded-2xl p-6 border border-gray-100">
-                <h3 className="font-display font-bold text-brand-charcoal text-lg mb-2">{title}</h3>
-                <p className="text-gray-600 text-sm leading-relaxed">{description}</p>
+      <section aria-labelledby="cohorts-heading">
+        <Wrap className={SECTION}>
+          <h2 id="cohorts-heading" className={H2}>Cohorts for individuals</h2>
+          <div className="grid gap-6 md:grid-cols-2">
+            {cohorts.map(({ audience, title, body, detail }) => (
+              <div key={title} className="flex flex-col items-start gap-3 rounded-2xl border p-7">
+                <span className="text-xs font-bold tracking-[0.1em] text-brand-teal">{audience}</span>
+                <h3 className="text-[22px] font-extrabold">{title}</h3>
+                <p className="leading-relaxed text-brand-slate">{body}</p>
+                {settings[detail] && <p className="text-sm text-brand-slate">{settings[detail]}</p>}
+                <a href={whatsappLink(`Hello Healths.ng, I would like to reserve a place on "${title}". Please share dates and pricing.`)} target="_blank" rel="noopener noreferrer" className={cn(TEXT_LINK, 'mt-auto')}>
+                  Reserve a place
+                </a>
               </div>
             ))}
           </div>
-        </div>
+        </Wrap>
       </section>
 
-      <CTASection title="Need Training for Your Hospital or Health Team?" subtitle="We design custom training programs for Nigerian healthcare institutions, NGOs, and state health agencies. Tell us what you need and we'll build it." primaryCTA={{ label: 'Request Custom Training', href: '/contact#booking' }} secondaryCTA={{ label: 'View All Services', href: '/services' }} />
+      <section className="bg-brand-off-white" aria-labelledby="teams-heading">
+        <Wrap className={SECTION}>
+          <h2 id="teams-heading" className={H2}>Training for your team</h2>
+          <div className="grid gap-6 md:grid-cols-3">
+            {formats.map(({ name, body, highlight }) => (
+              <div key={name} className={cn('flex flex-col gap-3 rounded-2xl border bg-white p-7', highlight && 'border-2 border-brand-teal')}>
+                <h3 className="text-xl font-extrabold">{name}</h3>
+                <p className="leading-relaxed text-brand-slate">{body}</p>
+                <ButtonLink href={whatsappLink(`Hello Healths.ng, I would like pricing for training: ${name}.`)} variant={highlight ? 'primary' : 'outline'} className="mt-auto">
+                  Get pricing
+                </ButtonLink>
+              </div>
+            ))}
+          </div>
+        </Wrap>
+      </section>
+
+      <section aria-label="Your facilitator">
+        <Wrap className="py-14 md:py-[72px]">
+          <div className="grid max-w-[900px] items-center gap-10 sm:grid-cols-[200px_1fr]">
+            <div className="relative flex h-60 w-[200px] items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-brand-teal to-brand-green font-display text-5xl font-extrabold text-white">
+              {settings.facilitatorPhoto ? <Image src={settings.facilitatorPhoto} alt="Ekene Hillary" fill className="object-cover" sizes="200px" /> : 'EH'}
+            </div>
+            <div className="flex flex-col gap-2.5">
+              <Eyebrow>Your facilitator</Eyebrow>
+              <h2 className="text-[26px] font-extrabold">Ekene Hillary</h2>
+              <p className="text-[17px] leading-relaxed text-brand-slate">
+                Founder of Healths.ng. Runs digital visibility clinics for academic and professional institutions, with over ten years in digital health.
+              </p>
+            </div>
+          </div>
+        </Wrap>
+      </section>
+
+      <CtaBand title="Not sure which cohort fits? Tell us your role and goal.">
+        <ButtonLink href="/get-featured?interest=training" variant="gold">Talk to us</ButtonLink>
+      </CtaBand>
     </>
   )
 }

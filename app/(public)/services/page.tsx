@@ -1,224 +1,185 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Monitor, Newspaper, GraduationCap, Megaphone, Landmark, CheckCircle, ArrowRight, Phone } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { SectionHeading } from '@/components/shared/SectionHeading'
-import { CTASection } from '@/components/sections/CTASection'
+import { ButtonLink, CtaBand, Eyebrow, H1, H2, LEAD, Wrap } from '@/components/site/ui'
+import { whatsappLink } from '@/lib/site'
 import { buildMetadata } from '@/lib/utils/seo'
+import { cn } from '@/lib/utils'
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Our Services',
-  description:
-    'Healthcare websites and digital presence, researcher visibility, conference and institutional platforms, health media, training and brand consulting for healthcare and scientific organisations in Nigeria.',
+  title: 'Services and Pricing',
+  description: 'Digital presence, content and training for hospitals, laboratories, researchers, associations and health-tech founders in Nigeria.',
   path: '/services',
 })
 
-const services = [
+const ask = (what: string) => whatsappLink(`Hello Healths.ng, I would like pricing for ${what}.`)
+
+const lines = [
+  { href: '/services/healthcare-digital-transformation', title: 'Healthcare digital presence', body: 'Websites, Google listings and social pages' },
+  { href: '/services/professional-researcher-visibility', title: 'Professional and researcher visibility', body: 'LinkedIn, ORCID, research profiles' },
+  { href: '/services/conference-institutional-platforms', title: 'Conference and institutional platforms', body: 'Event and association websites' },
+  { href: '/services/health-media-content', title: 'Health media and content', body: 'Articles, campaigns and newsletters' },
+  { href: '/services/training-capacity-building', title: 'Training and capacity building', body: 'Cohorts and in-house sessions' },
+  { href: '/services/brand-media-consulting', title: 'Brand and media consulting', body: 'Positioning, campaigns and media relations' },
+]
+
+const plans = [
   {
-    icon: GraduationCap,
-    title: 'Professional & Researcher Visibility',
-    href: '/services/professional-researcher-visibility',
-    color: 'text-brand-green',
-    bg: 'bg-emerald-50',
-    border: 'border-brand-green/20',
-    description:
-      'Your expertise should not be invisible online. We help researchers, academics and healthcare professionals build a connected, credible digital identity.',
-    includes: [
-      'LinkedIn optimisation',
-      'ORCID, Google Scholar and research profiles',
-      'Personal and professional websites',
-      'Visibility strategy and research communication',
-    ],
-    audience: 'Researchers, lecturers, clinicians, consultants',
+    name: 'Starter',
+    tagline: 'For a clinic or practice getting properly online.',
+    features: ['Five-page website, built in month one', 'Google Business Profile management', 'Three social posts a week', 'Monthly analytics report', 'Email and WhatsApp support'],
   },
   {
-    icon: Landmark,
-    title: 'Conference & Institutional Platforms',
-    href: '/services/conference-institutional-platforms',
-    color: 'text-brand-gold-dark',
-    bg: 'bg-amber-50',
-    border: 'border-brand-gold/30',
-    description:
-      'A reliable digital home for conferences, associations and institutions: programme, speakers, registration, announcements and technical support.',
-    includes: [
-      'Conference and event websites',
-      'Association and institutional websites',
-      'Hosting, deployment and technical support',
-      'Digital communication for events',
-    ],
-    audience: 'Conference organisers, associations, universities, NGOs',
+    name: 'Growth',
+    tagline: 'For organisations that want steady patient and partner enquiries.',
+    features: ['Everything in Starter', 'Two SEO articles a month', 'Bi-monthly patient newsletter', 'Facebook and Google Ads management (ad budget billed separately)', 'Bi-weekly strategy calls', 'Quarterly competitor report'],
+    highlight: true,
   },
   {
-    icon: Monitor,
-    title: 'Healthcare Digital Transformation',
-    href: '/services/healthcare-digital-transformation',
-    color: 'text-brand-teal',
-    bg: 'bg-brand-teal-50',
-    border: 'border-brand-teal/20',
-    description:
-      'We help Nigerian clinics, hospitals, and health professionals establish and grow their digital presence, from professional websites to full digital marketing management built for the Nigerian market.',
-    includes: [
-      'Professional website design & development',
-      'Google My Business setup & optimization',
-      'Social media management (Facebook, Instagram, X)',
-      'Digital marketing campaigns for Nigerian audiences',
-      'Online appointment booking systems',
-    ],
-    audience: 'Nigerian clinics, hospitals, pharmacies, private practitioners',
-  },
-  {
-    icon: Newspaper,
-    title: 'Health Media & Content',
-    href: '/services/health-media-content',
-    color: 'text-brand-green',
-    bg: 'bg-emerald-50',
-    border: 'border-brand-green/20',
-    description:
-      'Nigeria-focused health content that educates, informs, and builds trust. We create medically accurate content that speaks to Nigerian patients and communities in a way they understand and trust.',
-    includes: [
-      'Health blog articles & medical copywriting',
-      'Awareness campaign content (malaria, hypertension, diabetes & more)',
-      'Infographics & educational materials',
-      'Social media health content for Nigerian audiences',
-      'Email newsletters for patients and professionals',
-    ],
-    audience: 'Nigerian health organizations, NGOs, clinics, research institutions',
-  },
-  {
-    icon: GraduationCap,
-    title: 'Training & Capacity Building',
-    href: '/services/training-capacity-building',
-    color: 'text-brand-gold-dark',
-    bg: 'bg-amber-50',
-    border: 'border-brand-gold/30',
-    description:
-      'Practical, hands-on training programs that equip Nigerian healthcare workers with modern digital and communication skills to advance their careers, grow their practice, and lead their field.',
-    includes: [
-      'Digital literacy for Nigerian healthcare workers',
-      'Research visibility & academic publication training',
-      'LinkedIn & personal branding for health professionals',
-      'Healthcare marketing for Nigerian practices',
-      'Online and in-person workshops across Nigeria',
-    ],
-    audience: 'Nigerian healthcare professionals, students, health organizations',
-  },
-  {
-    icon: Megaphone,
-    title: 'Brand & Media Consulting',
-    href: '/services/brand-media-consulting',
-    color: 'text-brand-teal',
-    bg: 'bg-brand-teal-50',
-    border: 'border-brand-teal/20',
-    description:
-      'Strategic consulting to define, position, and amplify your health brand across Nigerian media, for practitioners who want to become the trusted voice in their specialty and location.',
-    includes: [
-      'Health brand positioning strategy for Nigeria',
-      'Visibility & content strategy',
-      'Campaign planning & execution',
-      'Personal branding for Nigerian doctors, nurses & pharmacists',
-      'Media relations & PR (TV, radio, online publications)',
-    ],
-    audience: 'Nigerian health professionals, organizations, pharma companies',
+    name: 'Partner',
+    tagline: 'For institutions that want us to run their whole online presence.',
+    features: ['Everything in Growth', 'Dedicated senior account manager', 'PR and media placements', 'Multi-channel campaigns and brand strategy', 'Staff digital skills training'],
   },
 ]
 
-const process = [
-  { step: '01', title: 'Free Discovery Call', description: 'We start with a free 30-minute call to understand your goals, your current challenges, and what growth looks like for your specific Nigerian healthcare context.' },
-  { step: '02', title: 'Strategy & Proposal', description: 'We design a tailored strategy for your practice or organization and present a clear proposal with deliverables, timelines, and transparent pricing.' },
-  { step: '03', title: 'Execution', description: 'Our Nigerian health media team gets to work, keeping you informed at every step with regular updates, drafts, and progress reports.' },
-  { step: '04', title: 'Results & Growth', description: 'We measure what matters, patient inquiries, visibility, engagement, and revenue, and optimize continuously to ensure lasting impact for your practice.' },
+const steps = [
+  { when: 'FREE · DAY 0', title: 'Presence review', body: 'One-page plan in 2 business days. Yours to keep, with or without us.' },
+  { when: 'WEEK 1', title: 'Plan and sign-off', body: 'We agree goals, a written scope and your starting numbers.' },
+  { when: 'MONTH 1', title: 'First wins live', body: 'Website or listings go live. You see the first progress report.' },
+  { when: 'EVERY MONTH', title: 'Report and review', body: 'Enquiries, searches and content results against your starting numbers, then a call on what to do next.' },
 ]
+
+const training = [
+  { name: 'Individual enrolment', body: 'Scheduled cohorts: LinkedIn branding, digital literacy, research visibility' },
+  { name: 'Group cohort', body: 'Teams of 5 to 15, with a resource pack' },
+  { name: 'In-house training', body: 'Full day at your facility, customised' },
+]
+
+const oneTime = ['Website design and development', 'Brand identity kit', 'Google Business Profile setup', 'Health content, per article', 'Social media audit and setup', 'Email newsletter template and setup']
+
+const faqs = [
+  { q: 'What is the contract?', a: "Month-to-month after a 3-month minimum. Cancel with 30 days' notice. Pause once a year with 14 days' notice." },
+  { q: 'Are there setup fees?', a: 'No separate setup fee. Your five-page website or listing setup is built in month one and paid for within the 3-month minimum.' },
+  { q: 'Is there an NGO or diaspora rate?', a: 'Registered NGOs get a discount with a CAC or NGO registration number. International and diaspora clients can ask for a quote in US dollars.' },
+  { q: 'Do prices include VAT?', a: 'Fees are quoted in naira, with 7.5% VAT added.' },
+  { q: 'How fast do you reply?', a: 'Within 24 business hours.' },
+]
+
+const SECTION = 'flex flex-col gap-8 py-14 md:py-20'
+
+function QuoteRow({ name, body }: { name: string; body?: string }) {
+  return (
+    <a href={ask(name.toLowerCase())} target="_blank" rel="noopener noreferrer" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-white p-5 hover:border-brand-teal">
+      <span className="min-w-0 flex-1">
+        <b>{name}</b>
+        {body && <span className="block text-sm text-brand-slate">{body}</span>}
+      </span>
+      <span className="text-sm font-bold text-brand-teal">Get pricing</span>
+    </a>
+  )
+}
 
 export default function ServicesPage() {
   return (
     <>
-      {/* Hero */}
-      <section className="py-20 bg-gradient-to-br from-brand-teal to-brand-green text-white">
-        <div className="container mx-auto px-4 lg:px-8 max-w-7xl">
-          <nav aria-label="Breadcrumb" className="mb-6">
-            <ol className="flex items-center gap-2 text-white/60 text-sm">
-              <li><Link href="/" className="hover:text-white">Home</Link></li>
-              <li aria-hidden="true">/</li>
-              <li className="text-white font-medium">Services</li>
-            </ol>
-          </nav>
-          <SectionHeading
-            label="Our Services"
-            title="Digital Services for Healthcare, Science and Professional Communities"
-            subtitle="Websites, visibility, health media and training for healthcare organisations, researchers, associations and institutions. Start with a conversation, not a sales pitch."
-            align="left"
-            inverted
-          />
-          <div className="mt-8 flex flex-col sm:flex-row gap-4">
-            <Link href="/contact#booking">
-              <Button className="bg-white text-brand-teal hover:bg-brand-teal-50 font-bold px-8">
-                <Phone size={16} className="mr-2" /> Request a Digital Presence Review
-              </Button>
-            </Link>
+      <section className="bg-gradient-to-br from-brand-teal-dark to-brand-charcoal text-white">
+        <Wrap className="flex flex-col gap-5 py-14 md:py-20">
+          <Eyebrow className="text-brand-gold">Healths.ng Services</Eyebrow>
+          <h1 className={cn(H1, 'max-w-[820px]')}>Be easy to find. Be easy to trust.</h1>
+          <p className={cn(LEAD, 'max-w-[680px] text-white/90')}>
+            Digital presence, content and training for hospitals, laboratories, researchers, associations and health-tech founders, from the team behind Healths.ng.
+          </p>
+          <div className="flex flex-wrap gap-3.5">
+            <ButtonLink href="/free-review" variant="gold">Get my free Digital Presence Review</ButtonLink>
+            <ButtonLink href={whatsappLink('Hello Healths.ng, I would like to talk about your services.')} variant="outlineWhite">Chat on WhatsApp</ButtonLink>
           </div>
-        </div>
+        </Wrap>
       </section>
 
-      {/* Services grid */}
-      <section className="py-20 bg-white" aria-labelledby="services-list-heading">
-        <div className="container mx-auto px-4 lg:px-8 max-w-7xl">
-          <h2 id="services-list-heading" className="sr-only">Our Service Lines</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {services.map(({ icon: Icon, title, href, color, bg, border, description, includes, audience }) => (
-              <div key={href} className={`rounded-2xl border ${border} p-8 hover:shadow-lg transition-shadow`}>
-                <div className={`w-12 h-12 ${bg} rounded-xl flex items-center justify-center mb-5`}>
-                  <Icon size={24} className={color} />
-                </div>
-                <h3 className="font-display font-bold text-xl text-brand-charcoal mb-3">{title}</h3>
-                <p className="text-gray-600 leading-relaxed mb-5">{description}</p>
-                <ul className="space-y-2 mb-6">
-                  {includes.map((item) => (
-                    <li key={item} className="flex items-center gap-2 text-sm text-gray-700">
-                      <CheckCircle size={14} className="text-brand-teal shrink-0" />
-                      {item}
-                    </li>
-                  ))}
+      <section aria-labelledby="lines-heading">
+        <Wrap className={SECTION}>
+          <h2 id="lines-heading" className={H2}>What we do</h2>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {lines.map(({ href, title, body }) => (
+              <Link key={href} href={href} className="flex flex-col gap-1.5 rounded-xl border p-5 hover:border-brand-teal">
+                <b>{title}</b>
+                <span className="text-sm text-brand-slate">{body}</span>
+              </Link>
+            ))}
+          </div>
+        </Wrap>
+      </section>
+
+      <section id="plans" className="scroll-mt-4 bg-brand-off-white" aria-labelledby="plans-heading">
+        <Wrap className={SECTION}>
+          <div className="flex flex-col gap-2">
+            <h2 id="plans-heading" className={H2}>Monthly plans</h2>
+            <p className="text-[17px] leading-relaxed text-brand-slate">Month-to-month after a 3-month minimum. Cancel with 30 days&apos; notice.</p>
+          </div>
+          <div className="grid gap-6 lg:grid-cols-3">
+            {plans.map(({ name, tagline, features, highlight }) => (
+              <div key={name} className={cn('flex flex-col gap-4 rounded-2xl border bg-white p-8', highlight && 'border-[3px] border-brand-teal bg-brand-teal-50')}>
+                <h3 className="text-2xl font-bold">{name}</h3>
+                <p className="text-[15px] text-brand-slate">{tagline}</p>
+                <ul className="flex flex-col gap-2.5 text-[15px] leading-normal">
+                  {features.map((f) => <li key={f}>{f}</li>)}
                 </ul>
-                <div className="flex items-center justify-between pt-4 border-t border-gray-100">
-                  <p className="text-xs text-gray-500">For: {audience}</p>
-                  <Link
-                    href={href}
-                    className={`inline-flex items-center gap-1 text-sm font-semibold ${color} hover:opacity-80 transition-opacity`}
-                  >
-                    Learn More <ArrowRight size={14} />
-                  </Link>
-                </div>
+                <ButtonLink href={ask(`the ${name} monthly plan`)} variant={highlight ? 'primary' : 'outline'} className="mt-auto">
+                  Ask about {name}
+                </ButtonLink>
               </div>
             ))}
           </div>
-        </div>
+        </Wrap>
       </section>
 
-      {/* How we work */}
-      <section className="py-20 bg-brand-warm-gray" aria-labelledby="process-heading">
-        <div className="container mx-auto px-4 lg:px-8 max-w-7xl">
-          <SectionHeading
-            id="process-heading"
-            label="Our Process"
-            title="How We Work With You"
-            subtitle="Simple, transparent, and designed around your schedule, even if you're a busy clinician or hospital administrator."
-          />
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mt-12 relative">
-            <div className="hidden md:block absolute top-8 left-16 right-16 h-0.5 bg-brand-teal/20" aria-hidden="true" />
-            {process.map(({ step, title, description }) => (
-              <div key={step} className="relative text-center">
-                <div className="w-16 h-16 bg-brand-teal text-white font-display font-bold text-xl rounded-2xl flex items-center justify-center mx-auto mb-4 relative z-10">
-                  {step}
-                </div>
-                <h3 className="font-display font-bold text-brand-charcoal mb-2">{title}</h3>
-                <p className="text-gray-600 text-sm leading-relaxed">{description}</p>
-              </div>
-            ))}
+      <section className="bg-brand-teal-50" aria-labelledby="process-heading">
+        <Wrap className={SECTION}>
+          <div className="flex flex-col gap-2">
+            <h2 id="process-heading" className={H2}>What working with us looks like</h2>
+            <p className="max-w-[720px] text-[17px] leading-relaxed text-brand-slate">You always know what is happening, what it costs, and what changed because of it.</p>
           </div>
+          <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {steps.map(({ when, title, body }) => (
+              <li key={title} className="flex flex-col gap-2 rounded-xl bg-white p-6">
+                <span className="text-xs font-bold tracking-[0.1em] text-brand-teal">{when}</span>
+                <b className="font-display text-xl">{title}</b>
+                <span className="text-[15px] leading-normal text-brand-slate">{body}</span>
+              </li>
+            ))}
+          </ol>
+        </Wrap>
+      </section>
+
+      <section className="bg-brand-off-white">
+        <Wrap className="grid gap-8 py-14 md:py-20 lg:grid-cols-2">
+          <div className="flex flex-col gap-4">
+            <h2 className={H2}>Training</h2>
+            {training.map((t) => <QuoteRow key={t.name} {...t} />)}
+            <Link href="/training" className="self-start font-bold text-brand-teal underline underline-offset-2">See the cohorts</Link>
+          </div>
+          <div className="flex flex-col gap-4">
+            <h2 className={H2}>One-time services</h2>
+            {oneTime.map((name) => <QuoteRow key={name} name={name} />)}
+          </div>
+        </Wrap>
+      </section>
+
+      <section aria-labelledby="faq-heading">
+        <div className="mx-auto flex max-w-[880px] flex-col gap-5 px-5 py-14 md:px-8 md:py-20">
+          <h2 id="faq-heading" className={H2}>Plain answers</h2>
+          {faqs.map(({ q, a }) => (
+            <div key={q} className="border-t pt-4">
+              <h3 className="font-body font-bold">{q}</h3>
+              <p className="mt-1.5 leading-relaxed text-brand-slate">{a}</p>
+            </div>
+          ))}
         </div>
       </section>
 
-      <CTASection />
+      <CtaBand title="Not sure which plan fits? Tell us what you need.">
+        <ButtonLink href="/contact#booking" variant="gold">Book a free discovery call</ButtonLink>
+        <ButtonLink href={whatsappLink('Hello Healths.ng, I am not sure which plan fits. Here is what I need:')} variant="outlineWhite">Chat on WhatsApp</ButtonLink>
+      </CtaBand>
     </>
   )
 }

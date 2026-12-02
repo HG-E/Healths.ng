@@ -8,7 +8,7 @@ export const metadata: Metadata = buildMetadata({
   path: '/privacy-policy',
 })
 
-const lastUpdated = '13 May 2025'
+const lastUpdated = '2 December 2026'
 
 export default function PrivacyPolicyPage() {
   return (
@@ -64,7 +64,7 @@ export default function PrivacyPolicyPage() {
 
           <h3>a. Information you provide directly</h3>
           <ul>
-            <li><strong>Contact forms:</strong> full name, email address, phone number, organisation name, and your message</li>
+            <li><strong>Contact, free review and application forms:</strong> full name, email address, phone or WhatsApp number, organisation, city, profession, registration details, website links and your message, as each form asks</li>
             <li><strong>Booking forms:</strong> name, email, phone, preferred date and time for discovery calls</li>
             <li><strong>Newsletter sign-up:</strong> email address and, optionally, your name</li>
             <li><strong>Training registration:</strong> name, email, profession, and payment information (processed by our payment partner)</li>
@@ -114,7 +114,9 @@ export default function PrivacyPolicyPage() {
             <li><strong>Resend</strong>: email delivery (contact form notifications, newsletters, booking confirmations)</li>
             <li><strong>Vercel</strong>: website hosting and analytics (anonymised traffic data)</li>
             <li><strong>GitHub</strong>: content storage for our editorial system (article content only; no personal data stored)</li>
-            <li><strong>Supabase</strong>: database infrastructure (for registered users only)</li>
+            <li><strong>Supabase</strong>: database that stores form submissions, bookings and newsletter subscriptions</li>
+            <li><strong>Brevo</strong>: newsletter mailing list</li>
+            <li><strong>Google Analytics</strong>: website usage measurement</li>
           </ul>
           <p>
             All processors are bound by data processing agreements and are only permitted to use your
@@ -133,10 +135,10 @@ export default function PrivacyPolicyPage() {
           <p>We use the following types of cookies:</p>
           <ul>
             <li><strong>Strictly necessary:</strong> required for the website to function (session cookies). Cannot be disabled.</li>
-            <li><strong>Analytics:</strong> Vercel Analytics collects anonymised, aggregated data. No cookies are set; data is not shared with advertising networks.</li>
+            <li><strong>Analytics:</strong> Vercel Analytics collects aggregated data without cookies. Google Analytics sets cookies to measure how the site is used. You can block these in your browser settings.</li>
           </ul>
           <p>
-            We do not use advertising, retargeting, or third-party tracking cookies.
+            We do not use advertising or retargeting cookies.
           </p>
 
           <h2>8. Your Rights Under the NDPR</h2>

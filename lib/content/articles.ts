@@ -4,14 +4,6 @@ import matter from 'gray-matter'
 
 const ARTICLES_DIR = path.join(process.cwd(), 'content/articles')
 
-export const CATEGORY_COLORS: Record<string, string> = {
-  'health-tips': '#0B6E6E',
-  'professional-growth': '#2EAE7D',
-  'digital-skills': '#E8A020',
-  'research': '#1A1A2E',
-  'community-health': '#059669',
-}
-
 export const CATEGORY_LABELS: Record<string, string> = {
   'health-tips': 'Health Tips',
   'professional-growth': 'Professional Growth',
@@ -35,11 +27,27 @@ export interface ArticleMeta {
   seoTitle?: string
   seoDescription?: string
   tags?: string[]
+  reviewer?: string
+  reviewedAt?: string
+  nextReviewAt?: string
+  keyTakeaways: string[]
+  warningSigns?: string
+  sources: string[]
   readingTimeMinutes: number
 }
 
 export interface Article extends ArticleMeta {
   content: string
+}
+
+// YAML turns unquoted dates into Date objects; keep them as YYYY-MM-DD strings.
+function toDateString(value: unknown): string | undefined {
+  if (value instanceof Date) return value.toISOString().slice(0, 10)
+  return typeof value === 'string' && value ? value : undefined
+}
+
+function toList(value: unknown): string[] {
+  return Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string' && !!v.trim()) : []
 }
 
 function getSlugDirs(): string[] {
@@ -61,7 +69,7 @@ function parseArticle(slug: string): Article | null {
     title: data.title ?? slug,
     excerpt: data.excerpt,
     coverImage: data.coverImage,
-    publishedAt: data.publishedAt,
+    publishedAt: toDateString(data.publishedAt),
     author: data.author,
     authorRole: data.authorRole,
     authorBio: data.authorBio,
@@ -71,6 +79,12 @@ function parseArticle(slug: string): Article | null {
     seoTitle: data.seoTitle,
     seoDescription: data.seoDescription,
     tags: Array.isArray(data.tags) ? data.tags : [],
+    reviewer: data.reviewer || undefined,
+    reviewedAt: toDateString(data.reviewedAt),
+    nextReviewAt: toDateString(data.nextReviewAt),
+    keyTakeaways: toList(data.keyTakeaways),
+    warningSigns: data.warningSigns || undefined,
+    sources: toList(data.sources),
     readingTimeMinutes: Math.max(1, Math.ceil(words / 200)),
     content,
   }
@@ -95,6 +109,14 @@ export async function getAllArticles(limit?: number, offset = 0): Promise<Articl
 
 export async function getArticleBySlug(slug: string): Promise<Article | null> {
   return parseArticle(slug)
+}
+
+// Categories that have at least one article, so no filter leads to an empty page.
+export async function getActiveCategories(): Promise<{ value: string; label: string }[]> {
+  const used = new Set((await getAllArticles()).map((a) => a.category))
+  return Object.entries(CATEGORY_LABELS)
+    .filter(([value]) => used.has(value))
+    .map(([value, label]) => ({ value, label }))
 }
 
 export async function getFeaturedArticles(limit = 3): Promise<ArticleMeta[]> {

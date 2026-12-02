@@ -1,194 +1,170 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { CheckCircle, Target, Eye, Heart, Globe, Lightbulb, Shield } from 'lucide-react'
-import { SectionHeading } from '@/components/shared/SectionHeading'
-import { CTASection } from '@/components/sections/CTASection'
-import { buildMetadata } from '@/lib/utils/seo'
+import Image from 'next/image'
+import { ButtonLink, CtaBand, Eyebrow, H1, H2, LEAD, Wrap, initials } from '@/components/site/ui'
+import { getAllArticles } from '@/lib/content/articles'
+import { getReviewers, getSiteSettings } from '@/lib/content/site'
 import { SITE } from '@/lib/site'
+import { buildMetadata } from '@/lib/utils/seo'
+import { cn } from '@/lib/utils'
 
 export const metadata: Metadata = buildMetadata({
-  title: 'About Us',
-  description: 'Healths.ng Media Limited is a Nigerian health media and digital company helping healthcare organisations, professionals, researchers and institutions build visibility and digital capacity.',
+  title: 'About, Reviewers and Editorial Policy',
+  description: 'Healths.ng Media Limited publishes health information for Nigerians and gives the professionals behind it the visibility they have earned.',
   path: '/about',
 })
 
-const pillars = [
-  {
-    icon: Heart,
-    title: 'Health First',
-    description: "Every decision is guided by what's best for health outcomes in Nigeria. We never compromise on accuracy or patient safety for any business reason.",
-    bg: 'bg-brand-teal-50',
-    color: 'text-brand-teal',
-  },
-  {
-    icon: Globe,
-    title: 'Nigeria-Centred',
-    description: 'We build for the Nigerian context, understanding NHIS, MDCN regulations, NMA dynamics, and the real challenges professionals face daily.',
-    bg: 'bg-emerald-50',
-    color: 'text-brand-green',
-  },
-  {
-    icon: Target,
-    title: 'Practical Impact',
-    description: "We focus on outcomes you can see and track: a clearer online presence, easier discovery and better communication.",
-    bg: 'bg-amber-50',
-    color: 'text-brand-gold-dark',
-  },
-  {
-    icon: Shield,
-    title: 'Professional Excellence',
-    description: 'We hold ourselves to the highest standards of accuracy, integrity, and professionalism. Every piece of content is reviewed by Nigerian healthcare professionals.',
-    bg: 'bg-brand-teal-50',
-    color: 'text-brand-teal',
-  },
-  {
-    icon: Lightbulb,
-    title: 'Accessible Knowledge',
-    description: 'We believe every Nigerian deserves access to reliable health information, not just those who can afford private care or hold a degree.',
-    bg: 'bg-amber-50',
-    color: 'text-brand-gold-dark',
-  },
-  {
-    icon: CheckCircle,
-    title: 'Transparency',
-    description: 'We are honest with clients, partners, and our audience, about what we do, how we do it, and what results you can realistically expect.',
-    bg: 'bg-emerald-50',
-    color: 'text-brand-green',
-  },
-]
-
 export const revalidate = 3600
 
-export default function AboutPage() {
+const SECTION = 'flex flex-col gap-7 py-14 md:py-20'
+
+export default async function AboutPage() {
+  const reviewers = getReviewers()
+  const settings = getSiteSettings()
+  const articles = await getAllArticles()
+
+  const people = [
+    {
+      name: 'Ekene Hillary',
+      role: 'Founder',
+      bio: 'Over ten years in digital health. Built Uloogwu Health, which helped patients and health professionals connect faster during COVID-19. Runs digital visibility clinics for academic and professional institutions.',
+      photo: settings.founderPhoto,
+    },
+    ...settings.team,
+  ]
+
+  const policies = [
+    {
+      title: 'How an article is made',
+      body: 'Every article names its author. When a named professional has also reviewed it, their name and the review date appear on the article. An article without that badge has not been through named review.',
+    },
+    { title: 'Sources', body: settings.editorialSources },
+    { title: 'Updates and corrections', body: settings.editorialCorrections ?? `To report an error, write to ${SITE.email}.` },
+    { title: 'Independence', body: settings.editorialIndependence },
+  ]
+
   const orgJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'Healths.ng Media Limited',
-    url: 'https://healths.ng',
-    logo: 'https://healths.ng/og/default-og.jpg',
-    description: 'Health media, digital visibility and healthcare transformation for healthcare organisations, professionals, researchers and institutions in Nigeria.',
+    name: SITE.name,
+    url: SITE.url,
+    logo: `${SITE.url}/logo-full.png`,
+    description: 'Health information, professional visibility and digital services for healthcare in Nigeria.',
     identifier: `CAC RC ${SITE.cac}`,
     address: { '@type': 'PostalAddress', addressCountry: 'NG' },
-    contactPoint: { '@type': 'ContactPoint', email: SITE.email, telephone: '+2347030515183', contactType: 'customer service' },
+    contactPoint: { '@type': 'ContactPoint', email: SITE.email, telephone: `+${SITE.whatsappNumber}`, contactType: 'customer service' },
   }
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
 
-      {/* Hero */}
-      <section className="py-20 bg-gradient-to-br from-brand-teal to-brand-green text-white">
-        <div className="container mx-auto px-4 lg:px-8 max-w-7xl">
-          <nav aria-label="Breadcrumb" className="mb-6">
-            <ol className="flex items-center gap-2 text-white/60 text-sm">
-              <li><Link href="/" className="hover:text-white">Home</Link></li>
-              <li aria-hidden="true">/</li>
-              <li className="text-white">About</li>
-            </ol>
-          </nav>
-          <div className="max-w-3xl">
-            <SectionHeading
-              label="About Us"
-              title="Health Media. Digital Visibility. Healthcare Transformation."
-              subtitle="We build the digital systems, visibility, communication tools and media infrastructure that help healthcare organisations and professionals reach the people they serve."
-              inverted
-              align="left"
-            />
-          </div>
-        </div>
+      <section className="bg-brand-teal-50">
+        <Wrap className="flex flex-col gap-5 py-14 md:py-20">
+          <Eyebrow className="text-brand-teal-dark">About Healths.ng</Eyebrow>
+          <h1 className={cn(H1, 'max-w-[860px]')}>Reliable health knowledge, and the professionals behind it.</h1>
+          <p className={cn(LEAD, 'max-w-[760px] text-brand-slate')}>
+            Many Nigerians get health information from forwarded messages, and many qualified professionals are invisible online. Healths.ng exists to fix both: publish information people can trust, and give the professionals who write and review it the visibility they have earned.
+          </p>
+        </Wrap>
       </section>
 
-      {/* Mission & Vision */}
-      <section className="py-20 bg-white" aria-labelledby="mission-heading">
-        <div className="container mx-auto px-4 lg:px-8 max-w-7xl">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            <div className="p-8 rounded-2xl bg-brand-teal-50 border border-brand-teal/10">
-              <div className="w-12 h-12 bg-brand-teal rounded-xl flex items-center justify-center mb-4">
-                <Target size={24} className="text-white" />
+      <section>
+        <Wrap className="grid gap-6 py-14 md:grid-flow-col md:auto-cols-fr md:py-20">
+          {[
+            { title: 'Mission', body: 'Make health knowledge accessible and actionable for Nigerians, and equip professionals with the digital tools to be found.' },
+            { title: 'Our story', body: settings.ourStory },
+            { title: 'Registered in Nigeria', body: `${SITE.name} · CAC RC ${SITE.cac}.` },
+          ]
+            .filter((c) => c.body)
+            .map(({ title, body }) => (
+              <div key={title} className="flex flex-col gap-2.5 rounded-2xl border p-7">
+                <h2 className="text-[22px] font-bold">{title}</h2>
+                <p className="leading-relaxed text-brand-slate">{body}</p>
               </div>
-              <h2 id="mission-heading" className="font-display font-bold text-2xl text-brand-charcoal mb-4">Our Mission</h2>
-              <p className="text-gray-700 leading-relaxed">
-                To make health knowledge accessible, visible, and actionable for every Nigerian, by equipping healthcare professionals with the digital tools they need to thrive, and by publishing the trusted health content every Nigerian deserves.
-              </p>
-            </div>
-            <div className="p-8 rounded-2xl bg-emerald-50 border border-brand-green/10">
-              <div className="w-12 h-12 bg-brand-green rounded-xl flex items-center justify-center mb-4">
-                <Eye size={24} className="text-white" />
-              </div>
-              <h2 className="font-display font-bold text-2xl text-brand-charcoal mb-4">Our Vision</h2>
-              <p className="text-gray-700 leading-relaxed">
-                A Nigeria where every citizen has access to reliable health information, and every healthcare professional has the digital tools and visibility to deliver quality care, grow their practice, and drive positive health outcomes nationwide.
-              </p>
-            </div>
-          </div>
-        </div>
+            ))}
+        </Wrap>
       </section>
 
-      {/* Story */}
-      <section className="py-20 bg-brand-warm-gray" aria-labelledby="story-heading">
-        <div className="container mx-auto px-4 lg:px-8 max-w-7xl">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <SectionHeading id="story-heading" label="Our Story" title="Born from Nigeria's Healthcare Reality" align="left" />
-              <div className="mt-6 space-y-4 text-gray-700 leading-relaxed">
-                <p>
-                  Healths.ng was born from a clear observation: Nigerian healthcare professionals are among the most resilient and capable in the world, but many remain invisible online, underequipped digitally, and unable to scale their reach or impact beyond their immediate environment.
-                </p>
-                <p>
-                  Meanwhile, millions of Nigerians are making life-and-death health decisions based on WhatsApp forwards and misinformation, because credible, context-relevant health content is scarce.
-                </p>
-                <p>
-                  We built Healths.ng to solve both problems simultaneously, equipping professionals with the digital presence they need to thrive, while producing the trusted health content that every Nigerian deserves access to.
-                </p>
-                <p>
-                  Today, Healths.ng Media Limited is a registered company (CAC RC {SITE.cac}) working across health media, digital visibility and healthcare transformation. Our recent work includes serving as Digital Media Partner for the ASM Nigeria Conference 2026.
-                </p>
-              </div>
-            </div>
-
-            <div className="space-y-4">
-              {[
-                { k: 'Health media', v: 'Health information publishing and communication, the foundation Healths.ng was built on.' },
-                { k: 'Digital visibility', v: 'Websites, professional profiles and online presence for organisations, researchers and professionals.' },
-                { k: 'Healthcare transformation', v: 'Digital tools, platforms and training that help healthcare and scientific organisations work and communicate better.' },
-              ].map(({ k, v }) => (
-                <div key={k} className="bg-white rounded-xl p-5 border border-gray-100">
-                  <div className="font-display font-bold text-brand-teal text-base mb-1">{k}</div>
-                  <p className="text-gray-700 text-sm leading-relaxed">{v}</p>
+      <section id="team" className="scroll-mt-4" aria-labelledby="team-heading">
+        <Wrap className="flex flex-col gap-7 pb-14 md:pb-20">
+          <h2 id="team-heading" className={H2}>The people behind Healths.ng</h2>
+          <div className="grid gap-6 lg:grid-cols-2">
+            {people.map(({ name, role, bio, photo }) => (
+              <div key={name} className="grid items-center gap-6 rounded-2xl border p-7 sm:grid-cols-[140px_1fr]">
+                <div className="relative flex h-[170px] w-[140px] items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-brand-teal to-brand-green font-display text-3xl font-extrabold text-white">
+                  {photo ? <Image src={photo} alt={name} fill className="object-cover" sizes="140px" /> : initials(name)}
                 </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Pillars & Values, merged into one section */}
-      <section className="py-20 bg-white" aria-labelledby="pillars-heading">
-        <div className="container mx-auto px-4 lg:px-8 max-w-7xl">
-          <SectionHeading
-            id="pillars-heading"
-            label="What We Stand For"
-            title="The Principles Behind Everything We Do"
-            subtitle="Six commitments that shape how we work, what we build, and who we serve."
-          />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
-            {pillars.map(({ icon: Icon, title, description, bg, color }) => (
-              <div key={title} className="p-6 rounded-2xl bg-brand-warm-gray border border-gray-100">
-                <div className={`w-11 h-11 ${bg} rounded-xl flex items-center justify-center mb-4`}>
-                  <Icon size={20} className={color} />
+                <div className="flex flex-col gap-1.5">
+                  <h3 className="text-[22px] font-bold">{name}</h3>
+                  {role && <span className="text-sm font-bold text-brand-teal">{role}</span>}
+                  {bio && <p className="text-[15px] leading-normal text-brand-slate">{bio}</p>}
                 </div>
-                <h3 className="font-display font-bold text-brand-charcoal mb-2">{title}</h3>
-                <p className="text-gray-600 text-sm leading-relaxed">{description}</p>
               </div>
             ))}
           </div>
+        </Wrap>
+      </section>
+
+      <section id="reviewers" className="scroll-mt-4 bg-brand-off-white" aria-labelledby="reviewers-heading">
+        <Wrap className={SECTION}>
+          <div className="flex flex-col gap-2">
+            <h2 id="reviewers-heading" className={H2}>Our reviewers</h2>
+            <p className="max-w-[720px] text-[17px] leading-relaxed text-brand-slate">
+              {reviewers.length > 0
+                ? 'Licensed professionals who check articles. Their name appears on each one they have reviewed.'
+                : 'We are building our reviewer panel. Reviewers will be listed here by name, with their credentials.'}
+            </p>
+          </div>
+          {reviewers.length > 0 ? (
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {reviewers.map((r) => {
+                const reviewed = articles.filter((a) => a.reviewer === r.slug)
+                return (
+                  <div key={r.slug} className="flex flex-col gap-3 rounded-2xl border bg-white p-6">
+                    <div className="flex items-center gap-3.5">
+                      <span className="relative flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-teal text-xl font-bold text-white">
+                        {r.photo ? <Image src={r.photo} alt="" fill className="object-cover" sizes="64px" /> : initials(r.name)}
+                      </span>
+                      <span className="leading-snug">
+                        <b className="text-lg">{r.name}</b>
+                        <span className="block text-sm text-brand-slate">{r.credential}</span>
+                      </span>
+                    </div>
+                    <p className="text-sm leading-normal text-brand-slate">{[r.details, r.registration].filter(Boolean).join(' · ')}</p>
+                    {reviewed.length > 0 && (
+                      <details className="text-sm">
+                        <summary className="cursor-pointer font-bold text-brand-teal">Articles reviewed ({reviewed.length})</summary>
+                        <ul className="mt-2 flex flex-col gap-1.5">
+                          {reviewed.map((a) => <li key={a.slug}><Link href={`/articles/${a.slug}`} className="underline">{a.title}</Link></li>)}
+                        </ul>
+                      </details>
+                    )}
+                  </div>
+                )
+              })}
+            </div>
+          ) : (
+            <ButtonLink href="/get-featured?interest=reviewer" className="self-start">Apply to review</ButtonLink>
+          )}
+        </Wrap>
+      </section>
+
+      <section id="editorial-policy" className="scroll-mt-4" aria-labelledby="policy-heading">
+        <div className="mx-auto flex max-w-[880px] flex-col gap-5 px-5 py-14 md:px-8 md:py-20">
+          <h2 id="policy-heading" className={H2}>Editorial policy</h2>
+          {policies.filter((p) => p.body).map(({ title, body }) => (
+            <div key={title} className="border-t pt-4">
+              <h3 className="font-body font-bold">{title}</h3>
+              <p className="mt-1.5 leading-relaxed text-brand-slate">{body}</p>
+            </div>
+          ))}
         </div>
       </section>
 
-      <CTASection
-        title="Start a Project with Healths.ng"
-        subtitle="Whether you are a clinic, a researcher, an association or a health organisation, let's talk about how we can strengthen your digital presence."
-      />
+      <CtaBand tone="charcoal" title="Are you a licensed professional? Join our reviewer panel.">
+        <ButtonLink href="/get-featured?interest=reviewer" variant="gold">Become a reviewer</ButtonLink>
+      </CtaBand>
     </>
   )
 }

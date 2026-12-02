@@ -9,7 +9,7 @@ export function PageWrapper({ children }: PageWrapperProps) {
   return (
     <>
       <Navbar />
-      <main id="main-content" className="flex-1 pt-16 md:pt-20">
+      <main id="main-content" className="flex-1">
         {children}
       </main>
       <Footer />

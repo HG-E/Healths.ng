@@ -2,78 +2,61 @@ import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { createServiceClient } from '@/lib/supabase/server'
 import { resend, buildNewsletterWelcomeEmail } from '@/lib/resend/client'
+import { addToBrevo } from '@/lib/brevo'
 
 const schema = z.object({
-  email: z.string().email(),
-  fullName: z.string().optional(),
-  source: z.string().optional(),
+  email: z.email().max(300),
+  fullName: z.string().max(200).optional(),
+  source: z.string().max(100).optional(),
 })
 
-async function addToBrevo(email: string, name?: string) {
-  const apiKey = process.env.BREVO_API_KEY
-  const listId = process.env.BREVO_LIST_ID
-  if (!apiKey || !listId) return null
-
-  const res = await fetch('https://api.brevo.com/v3/contacts', {
-    method: 'POST',
-    headers: { 'api-key': apiKey, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      email,
-      attributes: name ? { FIRSTNAME: name.split(' ')[0], LASTNAME: name.split(' ').slice(1).join(' ') } : {},
-      listIds: [parseInt(listId, 10)],
-      updateEnabled: true,
-    }),
-  })
-
-  if (!res.ok) {
-    console.error('Brevo API error:', await res.text())
-    return null
-  }
-
-  const data = await res.json()
-  return data.id?.toString()
-}
-
 export async function POST(request: NextRequest) {
-  try {
-    const body = await request.json()
-    const data = schema.parse(body)
+  const parsed = schema.safeParse(await request.json().catch(() => null))
+  if (!parsed.success) {
+    return NextResponse.json({ error: 'Invalid email address' }, { status: 400 })
+  }
+  const data = parsed.data
 
+  const brevo = await addToBrevo(data.email, data.fullName)
+
+  let saved = false
+  try {
     const supabase = await createServiceClient()
 
-    // Check if already subscribed
     const { data: existing } = await supabase
       .from('newsletter_subscribers')
-      .select('id, status')
+      .select('status')
       .eq('email', data.email)
-      .single()
-
+      .maybeSingle()
     if ((existing as { status?: string } | null)?.status === 'active') {
-      return NextResponse.json({ success: true, message: 'Already subscribed' }, { status: 200 })
+      return NextResponse.json({ success: true, message: 'Already subscribed' })
     }
 
-    // Add to Brevo
-    const brevoId = await addToBrevo(data.email, data.fullName)
-
-    // Save to Supabase
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    await (supabase.from('newsletter_subscribers') as any).upsert({
+    const { error } = await (supabase.from('newsletter_subscribers') as any).upsert({
       email: data.email,
-      full_name: data.fullName,
+      full_name: data.fullName ?? null,
       source: data.source ?? 'website',
-      brevo_contact_id: brevoId,
+      brevo_contact_id: brevo.id ?? null,
       status: 'active',
     }, { onConflict: 'email' })
-
-    // Send welcome email
-    await resend.emails.send(buildNewsletterWelcomeEmail(data.email, data.fullName))
-
-    return NextResponse.json({ success: true }, { status: 200 })
+    if (error) console.error('Supabase newsletter error:', error)
+    saved = !error
   } catch (error) {
-    if (error instanceof z.ZodError) {
-      return NextResponse.json({ error: 'Invalid email address' }, { status: 400 })
-    }
-    console.error('Newsletter API error:', error)
-    return NextResponse.json({ error: 'Failed to subscribe. Please try again.' }, { status: 500 })
+    console.error('Supabase unavailable:', error)
   }
+
+  if (!saved && !brevo.ok) {
+    return NextResponse.json({ error: 'Failed to subscribe. Please try again.' }, { status: 502 })
+  }
+
+  // The subscription stands even if the welcome email cannot be sent.
+  try {
+    const { error } = await resend.emails.send(buildNewsletterWelcomeEmail(data.email, data.fullName))
+    if (error) console.error('Resend welcome error:', error)
+  } catch (error) {
+    console.error('Resend unavailable:', error)
+  }
+
+  return NextResponse.json({ success: true })
 }

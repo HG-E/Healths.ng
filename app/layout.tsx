@@ -1,25 +1,25 @@
 import type { Metadata } from 'next'
-import { Plus_Jakarta_Sans, DM_Sans, DM_Serif_Display } from 'next/font/google'
+import { Plus_Jakarta_Sans, DM_Sans, Source_Serif_4 } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/react'
 import Script from 'next/script'
 import './globals.css'
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  variable: '--font-display',
+  variable: '--font-jakarta',
   display: 'swap',
 })
 
 const dmSans = DM_Sans({
   subsets: ['latin'],
-  variable: '--font-body',
+  variable: '--font-dm-sans',
   display: 'swap',
 })
 
-const dmSerifDisplay = DM_Serif_Display({
+const sourceSerif = Source_Serif_4({
   subsets: ['latin'],
-  weight: '400',
-  variable: '--font-accent',
+  style: ['normal', 'italic'],
+  variable: '--font-source-serif',
   display: 'swap',
 })
 
@@ -30,14 +30,14 @@ export const metadata: Metadata = {
     template: '%s | Healths.ng',
   },
   description:
-    "Nigeria's health media and digital empowerment platform. Evidence-based health articles, digital transformation services for healthcare professionals, and capacity building training.",
+    'Plain-language health articles for Nigerians, visibility for health professionals, and digital services for healthcare organisations.',
   keywords: [
     'health media Nigeria',
     'healthcare digital transformation',
     'health articles Nigeria',
     'medical professionals digital skills',
     'health content Nigeria',
-    'healthcare marketing Africa',
+    'healthcare marketing Nigeria',
     'digital health Nigeria',
     'health training Nigeria',
   ],
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     siteName: 'Healths.ng Media Limited',
     title: 'Healths.ng Media Limited',
     description:
-      "Nigeria's health media and digital empowerment platform.",
+      'Health media, digital visibility and healthcare transformation in Nigeria.',
     images: [
       {
         url: '/og/default-og.jpg',
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     creator: '@healthsng',
     title: 'Healths.ng Media Limited',
     description:
-      "Nigeria's health media and digital empowerment platform.",
+      'Health media, digital visibility and healthcare transformation in Nigeria.',
     images: ['/og/default-og.jpg'],
   },
   robots: {
@@ -97,13 +97,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakartaSans.variable} ${dmSans.variable} ${dmSerifDisplay.variable} h-full`}
+      className={`${plusJakartaSans.variable} ${dmSans.variable} ${sourceSerif.variable} h-full`}
     >
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      </head>
-      <body className="min-h-full flex flex-col antialiased bg-brand-off-white text-brand-charcoal font-body">
+      <body className="min-h-full flex flex-col antialiased bg-white text-brand-charcoal font-body">
         <a href="#main-content" className="skip-nav">
           Skip to main content
         </a>

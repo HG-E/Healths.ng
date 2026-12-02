@@ -1,88 +1,18 @@
-'use client'
-
-import { useState } from 'react'
-import { useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { z } from 'zod'
-import { Loader2, CheckCircle2 } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { SectionHeading } from '@/components/shared/SectionHeading'
-
-const schema = z.object({ email: z.string().email('Please enter a valid email address') })
-type FormData = z.infer<typeof schema>
+import { NewsletterForm } from '@/components/site/NewsletterForm'
+import { H2, Wrap } from '@/components/site/ui'
 
 export function NewsletterSection() {
-  const [success, setSuccess] = useState(false)
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-    reset,
-  } = useForm<FormData>({ resolver: zodResolver(schema) })
-
-  const onSubmit = async (data: FormData) => {
-    try {
-      const res = await fetch('/api/newsletter', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      })
-      if (res.ok) {
-        setSuccess(true)
-        reset()
-      }
-    } catch {
-      // Handled by form error state
-    }
-  }
-
   return (
-    <section className="py-20 bg-brand-charcoal" aria-labelledby="newsletter-heading">
-      <div className="container mx-auto px-4 lg:px-8 max-w-3xl text-center">
-        <SectionHeading
-          id="newsletter-heading"
-          label="Newsletter"
-          title="Health Insights and Digital Tips from Healths.ng"
-          subtitle="Get health updates, digital visibility tips and news from Healths.ng, free."
-          inverted
-        />
-
-        {success ? (
-          <div className="mt-10 flex flex-col items-center gap-3 text-white">
-            <CheckCircle2 size={40} className="text-brand-green" />
-            <p className="font-semibold text-lg">You&apos;re subscribed!</p>
-            <p className="text-white/70">Welcome to the Healths.ng community. Your first newsletter is on its way.</p>
-          </div>
-        ) : (
-          <form onSubmit={handleSubmit(onSubmit)} className="mt-10" noValidate>
-            <div className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-              <div className="flex-1">
-                <Input
-                  type="email"
-                  placeholder="Enter your email address"
-                  className="bg-white/10 border-white/20 text-white placeholder:text-white/50 focus:border-white focus:ring-white/30 h-12"
-                  aria-label="Email address for newsletter"
-                  {...register('email')}
-                />
-                {errors.email && (
-                  <p className="text-red-300 text-xs mt-1 text-left">{errors.email.message}</p>
-                )}
-              </div>
-              <Button
-                type="submit"
-                disabled={isSubmitting}
-                className="bg-brand-gold hover:bg-brand-gold-dark text-white font-bold h-12 px-8 whitespace-nowrap"
-              >
-                {isSubmitting ? <Loader2 size={16} className="animate-spin" /> : 'Subscribe Free'}
-              </Button>
-            </div>
-            <p className="mt-4 text-white/50 text-xs">
-              No spam, ever. Unsubscribe anytime. We respect your privacy.
-            </p>
-          </form>
-        )}
-      </div>
+    <section id="newsletter" className="bg-brand-teal-50" aria-labelledby="newsletter-heading">
+      <Wrap className="grid items-center gap-8 py-14 md:grid-cols-2 md:py-[72px]">
+        <div className="flex flex-col gap-3">
+          <h2 id="newsletter-heading" className={H2}>One useful health read, every week.</h2>
+          <p className="text-[17px] leading-relaxed text-brand-slate">
+            Plain-language health reading in your inbox. No spam. Unsubscribe any time.
+          </p>
+        </div>
+        <NewsletterForm />
+      </Wrap>
     </section>
   )
 }

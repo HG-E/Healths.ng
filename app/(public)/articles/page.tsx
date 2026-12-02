@@ -1,160 +1,133 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Search } from 'lucide-react'
-import { SectionHeading } from '@/components/shared/SectionHeading'
+import Image from 'next/image'
 import { ArticleCard } from '@/components/articles/ArticleCard'
 import { NewsletterSection } from '@/components/sections/NewsletterSection'
-import { getAllArticles, getArticlesCount, CATEGORY_COLORS } from '@/lib/content/articles'
+import { ButtonLink, CtaBand, Eyebrow, H1, H2, LEAD, VerifiedBadge, Wrap } from '@/components/site/ui'
+import { CATEGORY_LABELS, getActiveCategories, getAllArticles } from '@/lib/content/articles'
+import { getReviewer } from '@/lib/content/site'
 import { buildMetadata } from '@/lib/utils/seo'
+import { cn } from '@/lib/utils'
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Health Articles & Resources',
-  description: 'Evidence-based health articles, tips, and resources for healthcare professionals and the general public in Nigeria.',
+  title: 'Health Articles',
+  description: 'Plain-language health articles for Nigerians: health tips, community health, research, digital skills and professional growth.',
   path: '/articles',
 })
 
 export const revalidate = 60
 
-const categories = [
-  { label: 'All', value: '' },
-  { label: 'Health Tips', value: 'health-tips' },
-  { label: 'Professional Growth', value: 'professional-growth' },
-  { label: 'Digital Skills', value: 'digital-skills' },
-  { label: 'Research', value: 'research' },
-  { label: 'Community Health', value: 'community-health' },
-]
+const PAGE_SIZE = 9
 
 interface ArticlesPageProps {
   searchParams: Promise<{ category?: string; page?: string }>
 }
 
+function pageHref(page: number, category?: string) {
+  const query = new URLSearchParams()
+  if (category) query.set('category', category)
+  if (page > 1) query.set('page', String(page))
+  const q = query.toString()
+  return q ? `/articles?${q}` : '/articles'
+}
+
 export default async function ArticlesPage({ searchParams }: ArticlesPageProps) {
-  const params = await searchParams
-  const currentPage = Math.max(1, parseInt(params.page ?? '1', 10))
-  const pageSize = 9
-  const offset = (currentPage - 1) * pageSize
+  const { category, page } = await searchParams
+  const [all, categories] = await Promise.all([getAllArticles(), getActiveCategories()])
+  const filtered = category ? all.filter((a) => a.category === category) : all
 
-  const allArticles = await getAllArticles()
-  const filtered = params.category
-    ? allArticles.filter((a) => a.category === params.category)
-    : allArticles
-
-  const totalCount = await getArticlesCount()
-  const articles = filtered.slice(offset, offset + pageSize)
-  const totalPages = Math.ceil(filtered.length / pageSize)
+  const featured = category ? undefined : (all.find((a) => a.featured) ?? all[0])
+  const rest = featured ? filtered.filter((a) => a.slug !== featured.slug) : filtered
+  const totalPages = Math.max(1, Math.ceil(rest.length / PAGE_SIZE))
+  const current = Math.min(totalPages, Math.max(1, parseInt(page ?? '1', 10) || 1))
+  const shown = rest.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE)
+  const featuredReviewer = getReviewer(featured?.reviewer)
 
   return (
     <>
-      {/* Hero */}
-      <section className="py-16 bg-gradient-to-br from-brand-teal to-brand-green text-white">
-        <div className="container mx-auto px-4 lg:px-8 max-w-7xl">
-          <nav aria-label="Breadcrumb" className="mb-6">
-            <ol className="flex items-center gap-2 text-white/60 text-sm">
-              <li><Link href="/" className="hover:text-white">Home</Link></li>
-              <li aria-hidden="true">/</li>
-              <li className="text-white">Articles</li>
-            </ol>
-          </nav>
-          <SectionHeading
-            label="Health Articles"
-            title="Health Insights from Healths.ng"
-            subtitle={`${totalCount > 0 ? `${totalCount} articles` : 'Articles'} on health, nursing, pharmacy, public health and more, for everyone. Stay informed, stay healthy.`}
-            inverted
-            align="left"
-          />
-          <div className="mt-8 max-w-xl relative">
-            <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-white/50" aria-hidden="true" />
-            <input
-              type="search"
-              placeholder="Search articles..."
-              aria-label="Search health articles"
-              className="w-full pl-11 pr-4 py-3 rounded-xl bg-white/15 backdrop-blur-sm border border-white/20 text-white placeholder:text-white/50 focus:outline-none focus:border-white/60 focus:bg-white/20 transition-all"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Category filters */}
-      <section className="py-4 bg-white border-b border-gray-100 sticky top-16 md:top-20 z-10">
-        <div className="container mx-auto px-4 lg:px-8 max-w-7xl">
-          <div className="flex items-center gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Article categories">
-            {categories.map(({ label, value }) => {
-              const isActive = (params.category ?? '') === value
+      <section className="bg-brand-teal-50">
+        <Wrap className="flex flex-col gap-6 py-12 md:py-[72px]">
+          <Eyebrow>Health articles</Eyebrow>
+          <h1 className={cn(H1, 'max-w-[820px]')}>Health answers you can trust, in plain language.</h1>
+          <p className={cn(LEAD, 'max-w-[720px] text-brand-slate')}>
+            Each article names its author. Where a professional has reviewed it, their name appears too.
+          </p>
+          <nav aria-label="Article categories" className="flex flex-wrap gap-2.5">
+            {[{ value: '', label: 'All' }, ...categories].map(({ value, label }) => {
+              const active = (category ?? '') === value
               return (
                 <Link
                   key={value}
-                  href={value ? `/articles?category=${value}` : '/articles'}
-                  role="tab"
-                  aria-selected={isActive}
-                  className={`shrink-0 px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
-                    isActive
-                      ? 'bg-brand-teal text-white'
-                      : 'text-gray-600 hover:text-brand-teal hover:bg-brand-teal-50 bg-brand-warm-gray'
-                  }`}
+                  href={pageHref(1, value)}
+                  aria-current={active ? 'page' : undefined}
+                  className={cn('rounded-full px-4 py-2.5 text-sm font-bold', active ? 'bg-brand-teal text-white' : 'bg-white hover:bg-brand-warm-gray')}
                 >
                   {label}
                 </Link>
               )
             })}
-          </div>
-        </div>
+          </nav>
+        </Wrap>
       </section>
 
-      {/* Articles grid */}
-      <section className="py-16 bg-brand-warm-gray" aria-labelledby="articles-grid-heading">
-        <div className="container mx-auto px-4 lg:px-8 max-w-7xl">
-          <h2 id="articles-grid-heading" className="sr-only">Health Articles</h2>
+      {featured && current === 1 && (
+        <section aria-label="Featured article">
+          <Wrap className="pt-12 md:pt-16">
+            <Link href={`/articles/${featured.slug}`} className="group grid items-center gap-8 md:grid-cols-2">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-gradient-to-br from-brand-teal-dark via-brand-teal to-brand-green">
+                {featured.coverImage && (
+                  <Image src={featured.coverImage} alt="" fill priority className="object-cover" sizes="(max-width: 768px) 100vw, 580px" />
+                )}
+              </div>
+              <div className="flex flex-col gap-3.5">
+                <Eyebrow>
+                  Featured{featured.category && ` · ${CATEGORY_LABELS[featured.category]}`} · {featured.readingTimeMinutes} min
+                </Eyebrow>
+                <h2 className={cn(H2, 'group-hover:text-brand-teal')}>{featured.title}</h2>
+                {featured.excerpt && <p className="text-[17px] leading-relaxed text-brand-slate">{featured.excerpt}</p>}
+                {featuredReviewer ? (
+                  <VerifiedBadge>Reviewed by {featuredReviewer.name}{featuredReviewer.credential && `, ${featuredReviewer.credential}`}</VerifiedBadge>
+                ) : (
+                  featured.author && <span className="text-[15px] text-brand-slate">By {featured.author}</span>
+                )}
+              </div>
+            </Link>
+          </Wrap>
+        </section>
+      )}
 
-          {articles.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {articles.map((article) => (
-                <ArticleCard
-                  key={article.slug}
-                  title={article.title}
-                  excerpt={article.excerpt}
-                  slug={article.slug}
-                  coverImageUrl={article.coverImage}
-                  author={{ name: article.author ?? 'Healths.ng' }}
-                  publishedAt={article.publishedAt}
-                  readingTime={article.readingTimeMinutes}
-                  category={article.category ? categories.find(c => c.value === article.category)?.label : undefined}
-                  categoryColor={article.category ? CATEGORY_COLORS[article.category] : undefined}
-                />
-              ))}
+      <section aria-labelledby="latest-heading">
+        <Wrap className="flex flex-col gap-7 pb-16 pt-12">
+          <h2 id="latest-heading" className={H2}>{category ? (CATEGORY_LABELS[category] ?? 'Articles') : 'Latest'}</h2>
+          {shown.length > 0 ? (
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {shown.map((a, i) => <ArticleCard key={a.slug} article={a} index={i} />)}
             </div>
           ) : (
-            <div className="text-center py-20">
-              <p className="text-gray-500 text-lg mb-4">No articles yet. Check back soon!</p>
-              <Link href="/" className="text-brand-teal font-semibold hover:underline">Go back home</Link>
-            </div>
+            <p className="text-brand-slate">
+              Nothing here yet. <Link href="/articles" className="font-bold text-brand-teal underline">See all articles</Link>.
+            </p>
           )}
-
           {totalPages > 1 && (
-            <nav aria-label="Pagination" className="mt-12 flex items-center justify-center gap-2">
-              {currentPage > 1 && (
-                <Link href={`/articles?page=${currentPage - 1}${params.category ? `&category=${params.category}` : ''}`} className="px-4 py-2 rounded-lg border border-gray-200 text-brand-charcoal hover:border-brand-teal hover:text-brand-teal transition-colors text-sm">
-                  ← Previous
-                </Link>
-              )}
-              {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+            <nav aria-label="Pagination" className="flex flex-wrap items-center justify-center gap-2 pt-4">
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
                 <Link
-                  key={page}
-                  href={`/articles?page=${page}${params.category ? `&category=${params.category}` : ''}`}
-                  aria-current={page === currentPage ? 'page' : undefined}
-                  className={`w-10 h-10 flex items-center justify-center rounded-lg text-sm font-medium transition-colors ${page === currentPage ? 'bg-brand-teal text-white' : 'border border-gray-200 text-brand-charcoal hover:border-brand-teal hover:text-brand-teal'}`}
+                  key={n}
+                  href={pageHref(n, category)}
+                  aria-current={n === current ? 'page' : undefined}
+                  className={cn('flex size-11 items-center justify-center rounded-lg text-sm font-bold', n === current ? 'bg-brand-teal text-white' : 'border hover:border-brand-teal')}
                 >
-                  {page}
+                  {n}
                 </Link>
               ))}
-              {currentPage < totalPages && (
-                <Link href={`/articles?page=${currentPage + 1}${params.category ? `&category=${params.category}` : ''}`} className="px-4 py-2 rounded-lg border border-gray-200 text-brand-charcoal hover:border-brand-teal hover:text-brand-teal transition-colors text-sm">
-                  Next →
-                </Link>
-              )}
             </nav>
           )}
-        </div>
+        </Wrap>
       </section>
+
+      <CtaBand title="Have something to teach? Write or review for Healths.ng.">
+        <ButtonLink href="/get-featured?interest=contributor" variant="gold">Become a contributor</ButtonLink>
+      </CtaBand>
 
       <NewsletterSection />
     </>

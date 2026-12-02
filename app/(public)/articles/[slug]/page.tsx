@@ -4,21 +4,19 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import remarkGfm from 'remark-gfm'
-import { Clock, Calendar, ArrowLeft, Share2 } from 'lucide-react'
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
-import { Badge } from '@/components/ui/badge'
-import { SectionHeading } from '@/components/shared/SectionHeading'
-import { ArticleCard } from '@/components/articles/ArticleCard'
-import { NewsletterSection } from '@/components/sections/NewsletterSection'
+import { CopyLink } from '@/components/articles/CopyLink'
+import { NewsletterForm } from '@/components/site/NewsletterForm'
+import { Eyebrow, TEXT_LINK, VerifiedBadge, Wrap, initials } from '@/components/site/ui'
 import { mdxComponents } from '@/components/mdx'
 import {
   getArticleBySlug,
   getAllSlugs,
   getRelatedArticles,
-  CATEGORY_COLORS,
   CATEGORY_LABELS,
 } from '@/lib/content/articles'
+import { getReviewer } from '@/lib/content/site'
 import { formatDate } from '@/lib/utils/formatDate'
+import { cn } from '@/lib/utils'
 
 interface ArticlePageProps {
   params: Promise<{ slug: string }>
@@ -62,9 +60,10 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   if (!article) notFound()
 
   const related = await getRelatedArticles(slug, article.category, 3)
-  const authorInitials = article.author
-    ? article.author.split(' ').map((n) => n[0]).join('').toUpperCase().slice(0, 2)
-    : 'HN'
+  const reviewer = getReviewer(article.reviewer)
+  const author = article.author ?? 'Healths.ng'
+  const categoryLabel = article.category ? CATEGORY_LABELS[article.category] : undefined
+  const url = `https://healths.ng/articles/${slug}`
 
   const articleJsonLd = {
     '@context': 'https://schema.org',
@@ -76,220 +75,154 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     author: article.author
       ? { '@type': 'Person', name: article.author, jobTitle: article.authorRole }
       : { '@type': 'Organization', name: 'Healths.ng' },
-    publisher: {
-      '@type': 'Organization',
-      name: 'Healths.ng Media Limited',
-      url: 'https://healths.ng',
-    },
+    ...(reviewer && { editor: { '@type': 'Person', name: reviewer.name, jobTitle: reviewer.credential } }),
+    publisher: { '@type': 'Organization', name: 'Healths.ng Media Limited', url: 'https://healths.ng' },
     keywords: article.tags?.join(', '),
   }
 
-  const categoryLabel = article.category ? CATEGORY_LABELS[article.category] : undefined
-  const categoryColor = article.category ? CATEGORY_COLORS[article.category] : undefined
+  const shareLinks = [
+    { label: 'WhatsApp', href: `https://wa.me/?text=${encodeURIComponent(`${article.title} ${url}`)}` },
+    { label: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}` },
+  ]
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd).replace(/</g, '\\u003c') }}
       />
 
-      <article>
-        {/* Header */}
-        <header className="pt-12 pb-8 bg-white border-b border-gray-100">
-          <div className="container mx-auto px-4 lg:px-8 max-w-4xl">
-            <nav aria-label="Breadcrumb" className="mb-6">
-              <ol className="flex items-center gap-2 text-gray-500 text-sm">
-                <li><Link href="/" className="hover:text-brand-teal">Home</Link></li>
-                <li aria-hidden="true">/</li>
-                <li><Link href="/articles" className="hover:text-brand-teal">Articles</Link></li>
-                <li aria-hidden="true">/</li>
-                <li className="text-brand-charcoal truncate max-w-[200px]">{article.title}</li>
-              </ol>
-            </nav>
+      <Wrap className="flex flex-col gap-8 pb-20 pt-8 md:pb-24 md:pt-10">
+        <nav aria-label="Breadcrumb" className="text-sm text-brand-slate">
+          <Link href="/articles" className="underline underline-offset-2">Articles</Link>
+          {categoryLabel && (
+            <>
+              {' › '}
+              <Link href={`/articles?category=${article.category}`} className="underline underline-offset-2">{categoryLabel}</Link>
+            </>
+          )}
+        </nav>
 
-            {categoryLabel && (
-              <div className="mb-4">
-                <Link href={`/articles?category=${article.category}`}>
-                  <Badge
-                    className="text-xs font-semibold text-white border-0 hover:opacity-90"
-                    style={{ backgroundColor: categoryColor ?? '#0B6E6E' }}
-                  >
-                    {categoryLabel}
-                  </Badge>
-                </Link>
-              </div>
-            )}
-
-            <h1 className="font-display font-bold text-3xl md:text-4xl lg:text-5xl text-brand-charcoal leading-tight mb-6">
-              {article.title}
-            </h1>
-
-            <div className="flex flex-wrap items-center gap-4 text-sm text-gray-500">
-              <div className="flex items-center gap-2">
-                <Avatar className="h-8 w-8">
-                  {article.authorAvatar && (
-                    <AvatarImage src={article.authorAvatar} alt={article.author ?? 'Author'} />
-                  )}
-                  <AvatarFallback className="bg-brand-teal-50 text-brand-teal text-xs font-semibold">
-                    {authorInitials}
-                  </AvatarFallback>
-                </Avatar>
-                <div>
-                  <span className="font-medium text-brand-charcoal">{article.author ?? 'Healths.ng'}</span>
-                  {article.authorRole && (
-                    <span className="text-gray-400 text-xs ml-2">{article.authorRole}</span>
-                  )}
-                </div>
-              </div>
-              {article.publishedAt && (
-                <span className="flex items-center gap-1">
-                  <Calendar size={13} />{formatDate(article.publishedAt)}
-                </span>
-              )}
-              <span className="flex items-center gap-1">
-                <Clock size={13} />{article.readingTimeMinutes} min read
+        <header className="flex max-w-[820px] flex-col gap-5">
+          <Eyebrow>{categoryLabel ? `${categoryLabel} · ` : ''}{article.readingTimeMinutes} min read</Eyebrow>
+          <h1 className="font-display text-[32px] font-extrabold leading-[1.12] md:text-[46px]">{article.title}</h1>
+          {article.excerpt && <p className="font-serif text-xl leading-normal text-brand-slate md:text-[22px]">{article.excerpt}</p>}
+          <div className="flex flex-wrap items-center gap-5 pt-2 text-[15px] text-brand-slate">
+            <span className="flex items-center gap-2.5">
+              <span className="relative flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-teal-50 font-bold text-brand-teal-dark">
+                {article.authorAvatar ? <Image src={article.authorAvatar} alt="" fill className="object-cover" sizes="44px" /> : initials(author)}
               </span>
-            </div>
+              <span>
+                <b className="text-brand-charcoal">{author}</b>
+                {article.authorRole && <><br />{article.authorRole}</>}
+              </span>
+            </span>
+            {article.publishedAt && <span>Published {formatDate(article.publishedAt)}</span>}
+            {reviewer && (
+              <VerifiedBadge className="self-center">
+                Reviewed by {reviewer.name}{reviewer.credential && `, ${reviewer.credential}`}
+                {article.reviewedAt && ` · ${formatDate(article.reviewedAt)}`}
+              </VerifiedBadge>
+            )}
           </div>
         </header>
 
-        {/* Cover image */}
         {article.coverImage && (
-          <div className="bg-gray-100">
-            <div className="container mx-auto px-4 lg:px-8 max-w-4xl">
-              <div className="relative aspect-[16/7] overflow-hidden rounded-b-2xl">
-                <Image
-                  src={article.coverImage}
-                  alt={article.title}
-                  fill
-                  priority
-                  className="object-cover"
-                  sizes="(max-width: 896px) 100vw, 896px"
-                />
-              </div>
-            </div>
+          <div className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-brand-teal-50 md:aspect-[16/7]">
+            <Image src={article.coverImage} alt={article.title} fill priority className="object-cover" sizes="(max-width: 1200px) 100vw, 1136px" />
           </div>
         )}
 
-        {/* Body */}
-        <div className="py-12 bg-white">
-          <div className="container mx-auto px-4 lg:px-8 max-w-4xl">
-            <div className="grid grid-cols-1 lg:grid-cols-[1fr_220px] gap-12">
-              <div className="prose prose-lg prose-headings:font-display prose-headings:text-brand-charcoal prose-a:text-brand-teal max-w-none">
-                <MDXRemote
-                  source={article.content}
-                  components={mdxComponents}
-                  options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
-                />
-              </div>
-
-              {/* Sidebar */}
-              <aside className="space-y-6">
-                <div className="p-5 bg-brand-warm-gray rounded-2xl">
-                  <h3 className="font-display font-bold text-brand-charcoal mb-3 flex items-center gap-2">
-                    <Share2 size={16} /> Share
-                  </h3>
-                  <div className="space-y-2">
-                    <a
-                      href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(article.title)}&url=${encodeURIComponent(`https://healths.ng/articles/${slug}`)}`}
-                      target="_blank" rel="noopener noreferrer"
-                      className="block w-full text-center py-2 px-4 rounded-lg bg-black text-white text-sm font-medium hover:bg-gray-800 transition-colors"
-                    >
-                      Share on X
-                    </a>
-                    <a
-                      href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(`https://healths.ng/articles/${slug}`)}&title=${encodeURIComponent(article.title)}`}
-                      target="_blank" rel="noopener noreferrer"
-                      className="block w-full text-center py-2 px-4 rounded-lg bg-[#0077B5] text-white text-sm font-medium hover:bg-[#006097] transition-colors"
-                    >
-                      Share on LinkedIn
-                    </a>
-                    <a
-                      href={`https://wa.me/?text=${encodeURIComponent(`${article.title} https://healths.ng/articles/${slug}`)}`}
-                      target="_blank" rel="noopener noreferrer"
-                      className="block w-full text-center py-2 px-4 rounded-lg bg-[#25D366] text-white text-sm font-medium hover:bg-[#1da851] transition-colors"
-                    >
-                      Share on WhatsApp
-                    </a>
-                  </div>
-                </div>
-
-                {article.tags && article.tags.length > 0 && (
-                  <div className="p-5 bg-brand-warm-gray rounded-2xl">
-                    <h3 className="font-display font-bold text-brand-charcoal mb-3">Tags</h3>
-                    <div className="flex flex-wrap gap-2">
-                      {article.tags.map((tag) => (
-                        <span key={tag} className="px-3 py-1 bg-white border border-gray-200 rounded-full text-xs text-gray-600">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </aside>
-            </div>
-
-            {/* Author bio */}
-            {article.author && (
-              <div className="mt-12 p-6 bg-brand-teal-50 rounded-2xl border border-brand-teal/10 flex flex-col sm:flex-row gap-4">
-                <Avatar className="h-16 w-16 shrink-0">
-                  {article.authorAvatar && (
-                    <AvatarImage src={article.authorAvatar} alt={article.author} />
-                  )}
-                  <AvatarFallback className="bg-brand-teal text-white font-bold text-lg">
-                    {authorInitials}
-                  </AvatarFallback>
-                </Avatar>
-                <div>
-                  <div className="font-display font-bold text-brand-charcoal text-lg">{article.author}</div>
-                  {article.authorRole && (
-                    <div className="text-brand-teal text-sm mb-2">{article.authorRole}</div>
-                  )}
-                  {article.authorBio && (
-                    <p className="text-gray-600 text-sm leading-relaxed">{article.authorBio}</p>
-                  )}
-                </div>
+        <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16">
+          <article className="flex min-w-0 max-w-[680px] flex-col gap-6">
+            {article.keyTakeaways.length > 0 && (
+              <div className="rounded-xl bg-brand-teal-50 p-6">
+                <h2 className="mb-2.5 text-[15px] font-bold tracking-wide text-brand-teal-dark">KEY TAKEAWAYS</h2>
+                <ul className="flex flex-col gap-2.5 text-[17px] leading-normal">
+                  {article.keyTakeaways.map((t) => <li key={t}>{t}</li>)}
+                </ul>
               </div>
             )}
-          </div>
-        </div>
-      </article>
 
-      {/* Related articles */}
-      {related.length > 0 && (
-        <section className="py-16 bg-brand-warm-gray" aria-labelledby="related-heading">
-          <div className="container mx-auto px-4 lg:px-8 max-w-7xl">
-            <SectionHeading id="related-heading" label="Keep Reading" title="Related Articles" align="left" />
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
-              {related.map((ra) => (
-                <ArticleCard
-                  key={ra.slug}
-                  title={ra.title}
-                  excerpt={ra.excerpt}
-                  slug={ra.slug}
-                  coverImageUrl={ra.coverImage}
-                  author={{ name: ra.author ?? 'Healths.ng' }}
-                  publishedAt={ra.publishedAt}
-                  readingTime={ra.readingTimeMinutes}
-                  category={ra.category ? CATEGORY_LABELS[ra.category] : undefined}
-                  categoryColor={ra.category ? CATEGORY_COLORS[ra.category] : undefined}
-                />
+            <div className="prose article-body">
+              <MDXRemote source={article.content} components={mdxComponents} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
+            </div>
+
+            {article.warningSigns && (
+              <p className="rounded-xl border border-brand-gold bg-[#fff7e6] p-5 leading-normal">
+                <b>When to see a professional.</b> {article.warningSigns}
+              </p>
+            )}
+
+            <div className="flex flex-col gap-2 border-t pt-6 text-[15px] leading-relaxed text-brand-slate">
+              {article.sources.length > 0 && (
+                <>
+                  <b className="text-brand-charcoal">Sources</b>
+                  <ol className="list-decimal pl-5">
+                    {article.sources.map((s) => <li key={s} className="break-words">{s}</li>)}
+                  </ol>
+                </>
+              )}
+              <p className="text-sm">This article is for information and does not replace advice from a licensed professional.</p>
+            </div>
+
+            {article.authorBio && (
+              <div className="rounded-xl border p-5">
+                <b>About {author}</b>
+                <p className="mt-1.5 text-[15px] leading-relaxed text-brand-slate">{article.authorBio}</p>
+              </div>
+            )}
+          </article>
+
+          <aside className="flex flex-col gap-5 lg:sticky lg:top-6">
+            {reviewer && (
+              <div className="flex flex-col gap-2.5 rounded-xl bg-brand-teal-50 p-5">
+                <b className="text-xs tracking-[0.1em] text-brand-teal-dark">PROFESSIONALLY REVIEWED</b>
+                <div className="flex items-center gap-3">
+                  <span className="flex size-[52px] shrink-0 items-center justify-center rounded-full bg-brand-teal font-bold text-white">{initials(reviewer.name)}</span>
+                  <span className="text-[15px] leading-snug">
+                    <b>{reviewer.name}</b>
+                    <br />
+                    {[reviewer.credential, reviewer.registration].filter(Boolean).join(' · ')}
+                  </span>
+                </div>
+                {(article.reviewedAt || article.nextReviewAt) && (
+                  <p className="text-sm text-brand-slate">
+                    {article.reviewedAt && `Reviewed ${formatDate(article.reviewedAt)}. `}
+                    {article.nextReviewAt && `Next review due ${formatDate(article.nextReviewAt)}.`}
+                  </p>
+                )}
+                <Link href="/about#editorial-policy" className={cn(TEXT_LINK, 'text-sm')}>How we review</Link>
+              </div>
+            )}
+            <div className="flex flex-col gap-2.5 rounded-xl border p-5">
+              <b>Get one useful read a week</b>
+              <NewsletterForm stacked source="article" />
+            </div>
+            <div className="flex flex-col items-start gap-1 rounded-xl border p-5 text-[15px]">
+              <b>Share</b>
+              {shareLinks.map(({ label, href }) => (
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="py-1.5 text-brand-teal underline underline-offset-2">{label}</a>
+              ))}
+              <CopyLink url={url} />
+            </div>
+          </aside>
+        </div>
+
+        {related.length > 0 && (
+          <section className="flex flex-col gap-5 border-t pt-6" aria-labelledby="related-heading">
+            <h2 id="related-heading" className="font-display text-[28px] font-extrabold">Keep reading</h2>
+            <div className="grid gap-6 md:grid-cols-3">
+              {related.map((r) => (
+                <Link key={r.slug} href={`/articles/${r.slug}`} className="flex flex-col gap-2 rounded-xl border p-5 hover:border-brand-teal">
+                  {r.category && <Eyebrow>{CATEGORY_LABELS[r.category]}</Eyebrow>}
+                  <span className="font-display text-[19px] font-bold leading-snug">{r.title}</span>
+                </Link>
               ))}
             </div>
-          </div>
-        </section>
-      )}
-
-      <NewsletterSection />
-
-      <div className="py-8 bg-white border-t border-gray-100">
-        <div className="container mx-auto px-4 lg:px-8 max-w-7xl">
-          <Link href="/articles" className="inline-flex items-center gap-2 text-brand-teal font-semibold hover:text-brand-teal-dark transition-colors">
-            <ArrowLeft size={16} /> Back to All Articles
-          </Link>
-        </div>
-      </div>
+          </section>
+        )}
+      </Wrap>
     </>
   )
 }

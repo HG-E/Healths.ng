@@ -1,106 +1,65 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { Clock, Calendar } from 'lucide-react'
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
-import { Badge } from '@/components/ui/badge'
+import { Check } from 'lucide-react'
+import { CATEGORY_LABELS, type ArticleMeta } from '@/lib/content/articles'
+import { getReviewer } from '@/lib/content/site'
 import { formatShortDate } from '@/lib/utils/formatDate'
+import { initials } from '@/components/site/ui'
+import { cn } from '@/lib/utils'
 
-interface ArticleCardProps {
-  title: string
-  excerpt?: string
-  slug: string
-  coverImageUrl?: string
-  author: { name: string; avatarUrl?: string }
-  publishedAt?: string
-  readingTime?: number
-  category?: string
-  categoryColor?: string
-}
+const GRADIENTS = [
+  'from-brand-teal-dark to-brand-teal',
+  'from-brand-teal to-brand-green',
+  'from-brand-charcoal to-brand-teal-dark',
+]
 
-export function ArticleCard({
-  title,
-  excerpt,
-  slug,
-  coverImageUrl,
-  author,
-  publishedAt,
-  readingTime,
-  category,
-  categoryColor,
-}: ArticleCardProps) {
-  const initials = author.name
-    .split(' ')
-    .map((n) => n[0])
-    .join('')
-    .toUpperCase()
-    .slice(0, 2)
+export function ArticleCard({ article, index = 0 }: { article: ArticleMeta; index?: number }) {
+  const reviewer = getReviewer(article.reviewer)
+  const author = article.author ?? 'Healths.ng'
+  const category = article.category ? CATEGORY_LABELS[article.category] : undefined
 
   return (
-    <article className="group bg-white rounded-2xl overflow-hidden border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col h-full">
-      <Link href={`/articles/${slug}`} className="block overflow-hidden aspect-[16/9] relative bg-brand-teal-50">
-        {coverImageUrl ? (
-          <Image
-            src={coverImageUrl}
-            alt={title}
-            fill
-            className="object-cover group-hover:scale-105 transition-transform duration-500"
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          />
-        ) : (
-          <div className="absolute inset-0 flex items-center justify-center">
-            <span className="text-brand-teal/30 font-display font-bold text-4xl">H</span>
-          </div>
-        )}
-        {category && (
-          <div className="absolute top-3 left-3">
-            <Badge
-              className="text-xs font-semibold text-white border-0"
-              style={{ backgroundColor: categoryColor ?? '#0B6E6E' }}
-            >
-              {category}
-            </Badge>
-          </div>
-        )}
-      </Link>
-
-      <div className="p-5 flex flex-col flex-1">
-        <Link href={`/articles/${slug}`}>
-          <h3 className="font-display font-bold text-brand-charcoal text-base leading-snug mb-2 group-hover:text-brand-teal transition-colors line-clamp-2">
-            {title}
-          </h3>
-        </Link>
-        {excerpt && (
-          <p className="text-gray-600 text-sm leading-relaxed mb-4 line-clamp-3 flex-1">
-            {excerpt}
-          </p>
-        )}
-
-        <div className="flex items-center justify-between mt-auto pt-4 border-t border-gray-50">
-          <div className="flex items-center gap-2">
-            <Avatar className="h-7 w-7">
-              <AvatarImage src={author.avatarUrl} alt={author.name} />
-              <AvatarFallback className="bg-brand-teal-50 text-brand-teal text-xs font-semibold">
-                {initials}
-              </AvatarFallback>
-            </Avatar>
-            <span className="text-xs text-gray-600 font-medium">{author.name}</span>
-          </div>
-          <div className="flex items-center gap-3 text-xs text-gray-400">
-            {publishedAt && (
-              <span className="flex items-center gap-1">
-                <Calendar size={10} />
-                {formatShortDate(publishedAt)}
-              </span>
-            )}
-            {readingTime && (
-              <span className="flex items-center gap-1">
-                <Clock size={10} />
-                {readingTime} min
-              </span>
-            )}
-          </div>
+    <article className="h-full">
+      <Link
+        href={`/articles/${article.slug}`}
+        className="group flex h-full flex-col overflow-hidden rounded-xl border bg-white transition-colors duration-150 hover:border-brand-teal"
+      >
+        <div className={cn('relative aspect-[16/9] bg-gradient-to-br', GRADIENTS[index % GRADIENTS.length])}>
+          {article.coverImage && (
+            <Image
+              src={article.coverImage}
+              alt=""
+              fill
+              className="object-cover"
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            />
+          )}
         </div>
-      </div>
+        <div className="flex flex-1 flex-col gap-2.5 p-5">
+          <span className="text-xs font-bold uppercase tracking-[0.08em] text-brand-teal">
+            {category ? `${category} · ` : ''}
+            {article.readingTimeMinutes} min
+          </span>
+          <h3 className="line-clamp-2 font-display text-xl font-bold leading-snug group-hover:text-brand-teal">
+            {article.title}
+          </h3>
+          <div className="mt-auto flex items-center gap-2 pt-1 text-sm text-brand-slate">
+            <span aria-hidden="true" className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-teal-50 text-[10px] font-bold text-brand-teal-dark">
+              {initials(author)}
+            </span>
+            <span>
+              {author}
+              {article.publishedAt && ` · ${formatShortDate(article.publishedAt)}`}
+            </span>
+          </div>
+          {reviewer && (
+            <span className="flex items-center gap-1.5 text-[13px] font-bold text-brand-teal-dark">
+              <Check size={14} strokeWidth={3} className="text-brand-green" aria-hidden="true" />
+              Reviewed by {reviewer.name}
+            </span>
+          )}
+        </div>
+      </Link>
     </article>
   )
 }

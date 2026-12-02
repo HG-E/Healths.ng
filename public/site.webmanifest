@@ -1,11 +1,11 @@
 {
   "name": "Healths.ng Media Limited",
   "short_name": "Healths.ng",
-  "description": "Africa's leading health media and digital empowerment platform.",
+  "description": "Health media, digital visibility and healthcare transformation in Nigeria.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#007B6F",
+  "theme_color": "#0B6E6E",
   "icons": [
     {
       "src": "/icon-192.png",

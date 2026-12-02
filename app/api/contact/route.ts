@@ -3,61 +3,129 @@ import { z } from 'zod'
 import { createServiceClient } from '@/lib/supabase/server'
 import { resend, buildContactNotificationEmail, buildContactAutoReply } from '@/lib/resend/client'
 
+const KINDS = {
+  review: { subject: 'Free Digital Presence Review', sourcePage: '/free-review' },
+  contact: { subject: 'General enquiry', sourcePage: '/contact' },
+  featured: { subject: 'Get featured application', sourcePage: '/get-featured' },
+} as const
+
+const value = z.string().trim().max(4000).optional()
+
 const schema = z.object({
-  fullName: z.string().min(2),
-  email: z.string().email(),
-  phone: z.string().optional(),
-  organization: z.string().optional(),
-  serviceInterest: z.string().optional(),
-  message: z.string().min(20),
-  sourcePage: z.string().optional(),
+  kind: z.enum(['review', 'contact', 'featured']),
+  values: z.object({
+    fullName: z.string().trim().min(2, 'Please enter your name.').max(200),
+    reach: value, // email or WhatsApp number
+    email: value,
+    phone: value,
+    organization: value,
+    profile: value,
+    link: value,
+    topic: value,
+    profession: value,
+    registration: value,
+    city: value,
+    message: value,
+    company_fax: value, // honeypot
+  }),
 })
 
-export async function POST(request: NextRequest) {
-  try {
-    const body = await request.json()
-    const data = schema.parse(body)
+const LABELS = {
+  profile: 'Describes themselves as',
+  link: 'Website or social link',
+  profession: 'Profession or specialty',
+  registration: 'Registration body and number',
+  city: 'City',
+} as const
 
-    // 1. Save to Supabase
+const isEmail = (s: string) => z.email().safeParse(s).success
+const isPhone = (s: string) => /^\+?[\d\s()-]{7,20}$/.test(s)
+
+export async function POST(request: NextRequest) {
+  let body: unknown
+  try {
+    body = await request.json()
+  } catch {
+    return NextResponse.json({ error: 'Invalid request.' }, { status: 400 })
+  }
+
+  const parsed = schema.safeParse(body)
+  if (!parsed.success) {
+    return NextResponse.json({ error: parsed.error.issues[0]?.message ?? 'Invalid form data.' }, { status: 400 })
+  }
+
+  const { kind, values: v } = parsed.data
+  if (v.company_fax) return NextResponse.json({ success: true })
+
+  const reach = v.reach ?? ''
+  const email = v.email || (isEmail(reach) ? reach : '')
+  const phone = v.phone || (isPhone(reach) ? reach : '')
+  if (email && !isEmail(email)) {
+    return NextResponse.json({ error: 'Please check your email address.' }, { status: 400 })
+  }
+  if (phone && !isPhone(phone)) {
+    return NextResponse.json({ error: 'Please check your WhatsApp number.' }, { status: 400 })
+  }
+  if (!email && !phone) {
+    return NextResponse.json({ error: 'Please give us an email address or WhatsApp number.' }, { status: 400 })
+  }
+
+  const subject = v.topic ? `${KINDS[kind].subject}: ${v.topic}` : KINDS[kind].subject
+  const details = (Object.keys(LABELS) as (keyof typeof LABELS)[])
+    .filter((key) => v[key])
+    .map((key) => `${LABELS[key]}: ${v[key]}`)
+  const message = [...details, v.message].filter(Boolean).join('\n') || subject
+
+  const lead = {
+    fullName: v.fullName,
+    email,
+    phone: phone || undefined,
+    organization: v.organization || undefined,
+    serviceInterest: subject,
+    message,
+    sourcePage: KINDS[kind].sourcePage,
+  }
+
+  let saved = false
+  try {
     const supabase = await createServiceClient()
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { error } = await (supabase.from('contact_submissions') as any).insert({
-      full_name: data.fullName,
-      email: data.email,
-      phone: data.phone ?? null,
-      organization: data.organization ?? null,
-      service_interest: data.serviceInterest ?? null,
-      message: data.message,
-      source_page: data.sourcePage ?? null,
+      full_name: lead.fullName,
+      email: lead.email,
+      phone: lead.phone ?? null,
+      organization: lead.organization ?? null,
+      service_interest: lead.serviceInterest,
+      message: lead.message,
+      source_page: lead.sourcePage,
     })
-
-    if (error) {
-      console.error('Supabase insert error:', error)
-      // Continue even if DB save fails, don't block email
-    }
-
-    // 2. Send notification to team
-    await resend.emails.send(
-      buildContactNotificationEmail({
-        fullName: data.fullName,
-        email: data.email,
-        phone: data.phone,
-        organization: data.organization,
-        serviceInterest: data.serviceInterest,
-        message: data.message,
-        sourcePage: data.sourcePage,
-      })
-    )
-
-    // 3. Send auto-reply to submitter
-    await resend.emails.send(buildContactAutoReply(data.email, data.fullName))
-
-    return NextResponse.json({ success: true }, { status: 200 })
+    if (error) console.error('Supabase insert error:', error)
+    saved = !error
   } catch (error) {
-    if (error instanceof z.ZodError) {
-      return NextResponse.json({ error: 'Invalid form data', details: error.issues }, { status: 400 })
-    }
-    console.error('Contact API error:', error)
-    return NextResponse.json({ error: 'Failed to send message. Please try again.' }, { status: 500 })
+    console.error('Supabase unavailable:', error)
   }
+
+  let notified = false
+  try {
+    const { error } = await resend.emails.send(buildContactNotificationEmail(lead))
+    if (error) console.error('Resend notification error:', error)
+    notified = !error
+  } catch (error) {
+    console.error('Resend unavailable:', error)
+  }
+
+  // Never tell someone we have their request when we do not.
+  if (!saved && !notified) {
+    return NextResponse.json({ error: 'We could not receive your request just now.' }, { status: 502 })
+  }
+
+  if (email) {
+    try {
+      await resend.emails.send(buildContactAutoReply(email, lead.fullName))
+    } catch (error) {
+      console.error('Resend auto-reply error:', error)
+    }
+  }
+
+  return NextResponse.json({ success: true })
 }

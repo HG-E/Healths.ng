@@ -42,6 +42,8 @@
   --brand-charcoal-light: #2A2A45;
   --brand-off-white: #F8F9FA;
   --brand-warm-gray: #F1F3F4;
+  --brand-slate: #4B4B63;
+  --brand-field: #B9C7C7;
 }
 
 /* ── Tailwind v4 theme tokens ────────────────────────────────── */
@@ -81,11 +83,13 @@
   --color-brand-charcoal-light: var(--brand-charcoal-light);
   --color-brand-off-white: var(--brand-off-white);
   --color-brand-warm-gray: var(--brand-warm-gray);
+  --color-brand-slate: var(--brand-slate);
+  --color-brand-field: var(--brand-field);
 
   /* Font families */
-  --font-display: "Plus Jakarta Sans", sans-serif;
-  --font-body: "DM Sans", sans-serif;
-  --font-accent: "DM Serif Display", serif;
+  --font-display: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  --font-body: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), "Source Serif 4", Georgia, serif;
 
   /* Border radius */
   --radius-sm: calc(var(--radius) - 4px);
@@ -114,51 +118,77 @@
 }
 
 /* ── Base styles ─────────────────────────────────────────────── */
-* {
-  border-color: hsl(var(--border));
-}
+/* Kept in @layer base so Tailwind utilities can override them. */
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
 
-body {
-  background-color: hsl(var(--background));
-  color: hsl(var(--foreground));
-  font-family: var(--font-body);
-}
+  body {
+    background-color: #fff;
+    color: var(--brand-charcoal);
+    font-family: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+  }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-display);
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  }
+
+  /* Focus ring: 3px gold on every interactive element */
+  :focus-visible {
+    outline: 3px solid var(--brand-gold);
+    outline-offset: 2px;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
 
 /* Skip navigation */
 .skip-nav {
   position: absolute;
-  top: -100px;
-  left: 0;
-  background: var(--brand-teal);
+  left: -9999px;
+  top: 8px;
+  background: var(--brand-charcoal);
   color: white;
-  padding: 0.5rem 1rem;
+  padding: 12px 16px;
+  border-radius: 8px;
   z-index: 1000;
-  border-radius: 0 0 0.5rem 0;
 }
 
 .skip-nav:focus {
-  top: 0;
+  left: 8px;
 }
 
-/* Focus styles */
-:focus-visible {
-  outline: 2px solid var(--brand-teal);
-  outline-offset: 2px;
-}
-
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Prose overrides for article content */
-.prose {
+/* Article body: long reads in a serif, 19px, about 68 characters wide */
+.article-body {
+  --tw-prose-body: var(--brand-charcoal);
   --tw-prose-headings: var(--brand-charcoal);
   --tw-prose-links: var(--brand-teal);
   --tw-prose-bold: var(--brand-charcoal);
-  max-width: none;
+  --tw-prose-quote-borders: var(--brand-gold);
+  --tw-prose-quotes: var(--brand-charcoal);
+  max-width: 680px;
+  font-family: var(--font-source-serif), "Source Serif 4", Georgia, serif;
+  font-size: 19px;
+  line-height: 1.7;
+}
+
+.article-body :is(h2, h3, h4) {
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+}
+
+.article-body :is(table, figcaption) {
+  font-family: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
 }
