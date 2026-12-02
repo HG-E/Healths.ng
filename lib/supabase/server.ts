@@ -27,6 +27,10 @@ export async function createClient() {
   )
 }
 
+// The database is optional. Without it, requests reach the team by email only.
+export const databaseConfigured = () =>
+  !!(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY)
+
 export async function createServiceClient() {
   const cookieStore = await cookies()
 

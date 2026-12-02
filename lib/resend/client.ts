@@ -32,6 +32,21 @@ function escapeAll<T extends Record<string, string | undefined>>(data: T): T {
   ) as T
 }
 
+export function buildTeamNotice(subject: string, message: string) {
+  return { from: FROM_EMAIL, to: TEAM_EMAIL, subject, html: `<p>${escapeHtml(message)}</p>` }
+}
+
+export async function notifyTeam(subject: string, message: string): Promise<boolean> {
+  try {
+    const { error } = await resend.emails.send(buildTeamNotice(subject, message))
+    if (error) console.error('Resend team notice error:', error)
+    return !error
+  } catch (error) {
+    console.error('Resend unavailable:', error)
+    return false
+  }
+}
+
 export function buildContactNotificationEmail(data: {
   fullName: string
   email: string

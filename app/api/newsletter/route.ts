@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
-import { createServiceClient } from '@/lib/supabase/server'
-import { resend, buildNewsletterWelcomeEmail } from '@/lib/resend/client'
+import { createServiceClient, databaseConfigured } from '@/lib/supabase/server'
+import { resend, buildNewsletterWelcomeEmail, notifyTeam } from '@/lib/resend/client'
 import { addToBrevo } from '@/lib/brevo'
 import { guard } from '@/lib/guard'
 
@@ -26,7 +26,7 @@ export async function POST(request: NextRequest) {
   const brevo = await addToBrevo(data.email, data.fullName)
 
   let saved = false
-  try {
+  if (databaseConfigured()) try {
     const supabase = await createServiceClient()
 
     const { data: existing } = await supabase
@@ -52,8 +52,10 @@ export async function POST(request: NextRequest) {
     console.error('Supabase unavailable:', error)
   }
 
+  // With nowhere to store the address, send it to the team to add by hand.
   if (!saved && !brevo.ok) {
-    return NextResponse.json({ error: 'Failed to subscribe. Please try again.' }, { status: 502 })
+    const told = await notifyTeam('New newsletter subscriber (add to your list)', `Please add this address to the newsletter list: ${data.email}`)
+    if (!told) return NextResponse.json({ error: 'Failed to subscribe. Please try again.' }, { status: 502 })
   }
 
   // The subscription stands even if the welcome email cannot be sent.

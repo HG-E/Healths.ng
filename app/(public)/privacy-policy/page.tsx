@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { buildMetadata } from '@/lib/utils/seo'
+import { databaseConfigured } from '@/lib/supabase/server'
+import { brevoConfigured } from '@/lib/brevo'
 
 export const metadata: Metadata = buildMetadata({
   title: 'Privacy Policy',
@@ -115,9 +117,10 @@ export default function PrivacyPolicyPage() {
             <li><strong>Resend</strong>: email delivery (contact form notifications, newsletters, booking confirmations)</li>
             <li><strong>Vercel</strong>: website hosting and analytics (anonymised traffic data)</li>
             <li><strong>GitHub</strong>: content storage for our editorial system (article content only; no personal data stored)</li>
-            <li><strong>Supabase</strong>: database that stores form submissions, bookings and newsletter subscriptions</li>
-            <li><strong>Brevo</strong>: newsletter mailing list</li>
-            <li><strong>Google Analytics</strong>: website usage measurement</li>
+            <li><strong>Our mailbox provider</strong>: where the requests you send us arrive and are kept</li>
+            {databaseConfigured() && <li><strong>Supabase</strong>: database that stores form submissions, bookings and newsletter subscriptions</li>}
+            {brevoConfigured() && <li><strong>Brevo</strong>: newsletter mailing list</li>}
+            {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && <li><strong>Google Analytics</strong>: website usage measurement</li>}
           </ul>
           <p>
             All processors are bound by data processing agreements and are only permitted to use your
@@ -136,7 +139,7 @@ export default function PrivacyPolicyPage() {
           <p>We use the following types of cookies:</p>
           <ul>
             <li><strong>Strictly necessary:</strong> required for the website to function (session cookies). Cannot be disabled.</li>
-            <li><strong>Analytics:</strong> Vercel Analytics collects aggregated data without cookies. Google Analytics sets cookies to measure how the site is used. You can block these in your browser settings.</li>
+            <li><strong>Analytics:</strong> Vercel Analytics collects aggregated data without cookies. {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && 'Google Analytics sets cookies to measure how the site is used. You can block these in your browser settings.'}</li>
           </ul>
           <p>
             We do not use advertising or retargeting cookies.

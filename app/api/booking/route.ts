@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
-import { createServiceClient } from '@/lib/supabase/server'
+import { createServiceClient, databaseConfigured } from '@/lib/supabase/server'
 import { resend, TEAM_EMAIL, buildBookingConfirmationEmail, escapeHtml } from '@/lib/resend/client'
 import { FROM_EMAIL } from '@/lib/resend/client'
 import { guard } from '@/lib/guard'
@@ -45,7 +45,7 @@ export async function POST(request: NextRequest) {
 
     // 1. Save to Supabase
     let saved = false
-    try {
+    if (databaseConfigured()) try {
       const supabase = await createServiceClient()
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const { error } = await (supabase.from('booking_requests') as any).insert({

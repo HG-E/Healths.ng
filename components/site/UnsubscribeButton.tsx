@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils'
 export function UnsubscribeButton({ email, token }: { email: string; token: string }) {
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
   const [error, setError] = useState('')
+  const [manual, setManual] = useState(false)
 
   async function unsubscribe() {
     setState('sending')
@@ -17,8 +18,11 @@ export function UnsubscribeButton({ email, token }: { email: string; token: stri
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, token }),
       })
-      if (res.ok) return setState('done')
       const body = await res.json().catch(() => null)
+      if (res.ok) {
+        setManual(!!body?.manual)
+        return setState('done')
+      }
       setError(body?.error ?? 'We could not complete this just now.')
     } catch {
       setError('Please check your connection and try again.')
@@ -27,7 +31,9 @@ export function UnsubscribeButton({ email, token }: { email: string; token: stri
   }
 
   if (state === 'done') {
-    return <p role="status" className="font-bold text-brand-teal-dark">{email} is unsubscribed.</p>
+    return <p role="status" className="font-bold text-brand-teal-dark">
+        {manual ? `We have your request and will remove ${email}.` : `${email} is unsubscribed.`}
+      </p>
   }
 
   return (

@@ -1,5 +1,7 @@
 // Newsletter list at Brevo. Skipped when no API key is configured.
 
+const API = process.env.BREVO_BASE_URL || 'https://api.brevo.com'
+
 export const brevoConfigured = () => !!(process.env.BREVO_API_KEY && process.env.BREVO_LIST_ID)
 
 const headers = () => ({ 'api-key': process.env.BREVO_API_KEY!, 'Content-Type': 'application/json' })
@@ -8,7 +10,7 @@ export async function addToBrevo(email: string, name?: string): Promise<{ ok: bo
   if (!brevoConfigured()) return { ok: false }
   try {
     const [first, ...rest] = name?.split(' ') ?? []
-    const res = await fetch('https://api.brevo.com/v3/contacts', {
+    const res = await fetch(`${API}/v3/contacts`, {
       method: 'POST',
       headers: headers(),
       body: JSON.stringify({
@@ -35,7 +37,7 @@ export async function addToBrevo(email: string, name?: string): Promise<{ ok: bo
 export async function removeFromBrevo(email: string): Promise<boolean> {
   if (!brevoConfigured()) return true
   try {
-    const res = await fetch(`https://api.brevo.com/v3/contacts/${encodeURIComponent(email)}`, {
+    const res = await fetch(`${API}/v3/contacts/${encodeURIComponent(email)}`, {
       method: 'PUT',
       headers: headers(),
       body: JSON.stringify({ emailBlacklisted: true }),

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createServiceClient } from '@/lib/supabase/server'
+import { createServiceClient, databaseConfigured } from '@/lib/supabase/server'
 import { escapeHtml, FROM_EMAIL, resend, TEAM_EMAIL } from '@/lib/resend/client'
 import { replyOnWhatsappUrl } from '@/lib/leads'
 
@@ -48,6 +48,9 @@ export async function GET(request: NextRequest) {
   if (!secret || request.headers.get('authorization') !== `Bearer ${secret}`) {
     return NextResponse.json({ error: 'Unauthorised' }, { status: 401 })
   }
+
+  // Nothing to report on, and nothing wrong, when no database is in use.
+  if (!databaseConfigured()) return NextResponse.json({ database: 'not configured' })
 
   const result = await waitingLeads()
   if ('leads' in result && result.total === 0) return NextResponse.json({ waiting: 0 })
