@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Plus_Jakarta_Sans, DM_Sans, Source_Serif_4 } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/react'
 import Script from 'next/script'
@@ -85,6 +85,15 @@ export const metadata: Metadata = {
     canonical: 'https://healths.ng',
   },
   manifest: '/site.webmanifest',
+  appleWebApp: { capable: true, title: 'Healths.ng', statusBarStyle: 'default' },
+}
+
+// `cover` lets the bottom tab bar respect the home indicator on notched phones.
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#ffffff',
 }
 
 export default function RootLayout({

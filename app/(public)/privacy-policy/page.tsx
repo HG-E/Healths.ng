@@ -1,3 +1,4 @@
+import { Breadcrumbs } from '@/components/layout/Breadcrumbs'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { buildMetadata } from '@/lib/utils/seo'
@@ -18,13 +19,7 @@ export default function PrivacyPolicyPage() {
       {/* Header */}
       <div className="bg-brand-warm-gray border-b border-gray-200 py-12">
         <div className="container mx-auto px-4 lg:px-8 max-w-3xl">
-          <nav aria-label="Breadcrumb" className="mb-4">
-            <ol className="flex items-center gap-2 text-gray-500 text-sm">
-              <li><Link href="/" className="hover:text-brand-teal">Home</Link></li>
-              <li aria-hidden="true">/</li>
-              <li className="text-brand-charcoal">Privacy Policy</li>
-            </ol>
-          </nav>
+          <Breadcrumbs className="-ml-1 mb-4" items={[{ label: 'Privacy Policy' }]} />
           <h1 className="font-display font-bold text-3xl text-brand-charcoal">Privacy Policy</h1>
           <p className="mt-2 text-gray-500 text-sm">Last updated: {lastUpdated}</p>
         </div>

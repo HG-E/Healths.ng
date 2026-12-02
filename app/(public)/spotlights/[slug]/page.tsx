@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import Link from 'next/link'
+import { Breadcrumbs } from '@/components/layout/Breadcrumbs'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import remarkGfm from 'remark-gfm'
 import { mdxComponents } from '@/components/mdx'
@@ -38,7 +38,7 @@ export default async function SpotlightPage({ params }: PageProps) {
 
   return (
     <article className="mx-auto flex max-w-[760px] flex-col gap-6 px-5 py-10 md:py-16">
-      <Link href="/spotlights" className="text-sm text-brand-slate underline underline-offset-2">Spotlights</Link>
+      <Breadcrumbs items={[{ label: 'Spotlights', href: '/spotlights' }, { label: spotlight.name }]} />
       <Eyebrow>Spotlight{spotlight.sponsored && ' · Sponsored'}</Eyebrow>
       <h1 className={H1}>{spotlight.name}</h1>
       <p className="text-brand-slate">{[spotlight.specialty, spotlight.city].filter(Boolean).join(' · ')}</p>

@@ -1,5 +1,6 @@
 import { Navbar } from './Navbar'
 import { Footer } from './Footer'
+import { TabBar } from './TabBar'
 import { Conversion } from '@/components/site/Conversion'
 
 interface PageWrapperProps {
@@ -14,6 +15,7 @@ export function PageWrapper({ children }: PageWrapperProps) {
         {children}
       </main>
       <Footer />
+      <TabBar />
       <Conversion />
     </>
   )

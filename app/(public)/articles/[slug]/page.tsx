@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
+import { Breadcrumbs } from '@/components/layout/Breadcrumbs'
 import Image from 'next/image'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import remarkGfm from 'remark-gfm'
@@ -94,15 +95,14 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       />
 
       <Wrap className="flex flex-col gap-8 pb-20 pt-8 md:pb-24 md:pt-10">
-        <nav aria-label="Breadcrumb" className="text-sm text-brand-slate">
-          <Link href="/articles" className="underline underline-offset-2">Articles</Link>
-          {categoryLabel && (
-            <>
-              {' › '}
-              <Link href={`/articles?category=${article.category}`} className="underline underline-offset-2">{categoryLabel}</Link>
-            </>
-          )}
-        </nav>
+        <Breadcrumbs
+          className="-mb-3"
+          items={[
+            { label: 'Articles', href: '/articles' },
+            ...(categoryLabel ? [{ label: categoryLabel, href: `/articles?category=${article.category}` }] : []),
+            { label: article.title },
+          ]}
+        />
 
         <header className="flex max-w-[820px] flex-col gap-5">
           <Eyebrow>{categoryLabel ? `${categoryLabel} · ` : ''}{article.readingTimeMinutes} min read</Eyebrow>

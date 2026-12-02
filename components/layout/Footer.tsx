@@ -36,7 +36,7 @@ const columns = [
 export function Footer() {
   return (
     <footer className="bg-brand-charcoal text-[#d4d4e0]">
-      <Wrap className="flex flex-col gap-10 pb-24 pt-16">
+      <Wrap className="flex flex-col gap-10 pb-[calc(7rem+env(safe-area-inset-bottom))] pt-16 lg:pb-24">
         <div className="grid gap-8 text-[15px] sm:grid-cols-3 lg:grid-cols-[2fr_1fr_1fr_1fr]">
           <div className="flex flex-col gap-3 leading-relaxed sm:col-span-3 lg:col-span-1">
             <span className="font-display text-[22px] font-extrabold text-white">Healths.ng</span>

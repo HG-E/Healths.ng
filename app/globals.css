@@ -143,12 +143,14 @@
   html {
     scroll-behavior: smooth;
     /* Keeps anchored sections and focused fields clear of the sticky header. */
-    scroll-padding-top: 7.5rem;
+    scroll-padding-top: 4.5rem;
+    scroll-padding-bottom: 5.5rem;
   }
 
   @media (min-width: 64rem) {
     html {
       scroll-padding-top: 5.5rem;
+      scroll-padding-bottom: 0;
     }
   }
 
@@ -188,6 +190,36 @@
 @keyframes page-pop { from { opacity: 0; scale: 0.6; } to { opacity: 1; scale: 1; } }
 @keyframes page-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
 @keyframes page-reveal { from { opacity: 0.15; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+
+/* ── App-style mobile navigation ─────────────────────────────── */
+/* Sideways-scrolling rows without a visible scrollbar. */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* A swipeable row on phones; the parts that lay it out as a grid start at md. */
+@media (max-width: 47.99rem) {
+  .swipe {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1.25rem;
+    margin-inline: -1.25rem;
+    padding: 0.25rem 1.25rem;
+    scrollbar-width: none;
+  }
+  .swipe > * { flex: 0 0 82%; scroll-snap-align: start; }
+}
+
+/* Hide the tab bar while typing, so the keyboard and fields have the room. */
+body:has(:is(input:not([type='checkbox'], [type='radio']), textarea):focus) [data-tabbar] { display: none; }
+
+html:has(dialog.sheet[open]) { overflow: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sheet[open] { animation: sheet-up 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
+}
+
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
 
 /* Skip navigation */
 .skip-nav {

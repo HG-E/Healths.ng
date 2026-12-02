@@ -2,10 +2,17 @@
   "name": "Healths.ng Media Limited",
   "short_name": "Healths.ng",
   "description": "Health media, digital visibility and healthcare transformation in Nigeria.",
+  "id": "/",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#0B6E6E",
+  "shortcuts": [
+    { "name": "Health articles", "url": "/articles" },
+    { "name": "Free review", "url": "/free-review" },
+    { "name": "Services", "url": "/services" }
+  ],
   "icons": [
     {
       "src": "/icon-192.png",

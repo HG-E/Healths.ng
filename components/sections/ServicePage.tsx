@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { Breadcrumbs } from '@/components/layout/Breadcrumbs'
 import type { LucideIcon } from 'lucide-react'
 import { Check, MessageCircle } from 'lucide-react'
 import { Scene } from '@/components/art/Scene'
@@ -50,9 +51,7 @@ export function ServicePage({
       <section className="bg-gradient-to-br from-brand-teal-dark to-brand-charcoal text-white">
         <Wrap className="grid items-center gap-8 py-12 md:py-20 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
           <div className="flex flex-col items-start gap-5">
-          <nav aria-label="Breadcrumb" className="text-sm text-white/80">
-            <Link href="/services" className="underline underline-offset-2">Services</Link> › {title}
-          </nav>
+          <Breadcrumbs tone="dark" className="-ml-1" items={[{ label: 'Services', href: '/services' }, { label: title }]} />
           <HeroIcon size={32} className="text-brand-gold" aria-hidden="true" />
           <h1 className={cn(H1, 'max-w-[820px]')}>{title}</h1>
           <p className={cn(LEAD, 'max-w-[680px] text-white/90')}>{intro}</p>

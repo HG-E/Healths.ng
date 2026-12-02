@@ -15,7 +15,8 @@ const TOPICS: [prefix: string, message: string][] = [
   ['/spotlights', 'Hello Healths.ng, I would like to ask about a Spotlight.'],
 ]
 
-// Measures contact clicks on every page and keeps WhatsApp one tap away.
+// Measures contact clicks on every page and keeps WhatsApp one click away on desktop.
+// (Phones and tablets have it in the app bar.)
 export function Conversion() {
   const pathname = usePathname()
 
@@ -35,8 +36,7 @@ export function Conversion() {
     return () => document.removeEventListener('click', onClick)
   }, [])
 
-  // Not on the focused review form, the unsubscribe page, or the home page
-  // (which has its own bar on phones).
+  // Not on the focused review form, the unsubscribe page, or the home page.
   if (['/', '/free-review', '/unsubscribe'].includes(pathname)) return null
 
   const message = TOPICS.find(([prefix]) => pathname.startsWith(prefix))?.[1] ?? 'Hello Healths.ng, I have a question.'
@@ -48,7 +48,7 @@ export function Conversion() {
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"
       className={cn(
-        'fixed bottom-4 right-4 z-30 flex h-14 items-center gap-2 rounded-full bg-brand-teal px-4 font-bold text-white shadow-lg hover:bg-brand-teal-dark'
+        'fixed bottom-4 right-4 z-30 hidden h-14 lg:flex items-center gap-2 rounded-full bg-brand-teal px-4 font-bold text-white shadow-lg hover:bg-brand-teal-dark'
       )}
     >
       <MessageCircle size={24} aria-hidden="true" />

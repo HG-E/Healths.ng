@@ -28,8 +28,8 @@ const delay = (value: string) => ({ '--delay': value }) as CSSProperties
 export function HeroSection({ reviewer }: { reviewer?: Reviewer }) {
   return (
     <section className={cn('overflow-hidden bg-gradient-to-b from-brand-teal-50 to-white', styles.stage)} aria-labelledby="hero-heading">
-      <Wrap className="grid items-center gap-6 pb-12 pt-6 md:gap-8 md:pb-16 md:pt-14 lg:grid-cols-2 lg:gap-16">
-        <div className="flex flex-col gap-4 md:gap-[22px]">
+      <Wrap className="grid grid-cols-[minmax(0,1fr)] items-center gap-6 pb-12 pt-6 md:gap-8 md:pb-16 md:pt-14 lg:grid-cols-2 lg:gap-16">
+        <div className="flex min-w-0 flex-col gap-4 md:gap-[22px]">
           <span className={cn('text-xs font-bold tracking-[0.12em] text-brand-teal-dark', styles.fade)}>
             FOR NIGERIANS, BY NIGERIAN PROFESSIONALS
           </span>
@@ -50,9 +50,9 @@ export function HeroSection({ reviewer }: { reviewer?: Reviewer }) {
           </div>
           <div className={cn('flex flex-col gap-2.5', styles.fade)} style={delay('0.32s')}>
             <p id="hero-questions" className="text-sm font-bold text-brand-slate">What&apos;s on your mind today?</p>
-            <ul aria-labelledby="hero-questions" className="flex flex-wrap gap-2">
+            <ul aria-labelledby="hero-questions" className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto whitespace-nowrap px-5 py-1 md:mx-0 md:flex-wrap md:px-0">
               {questions.map(({ label, href }) => (
-                <li key={href}>
+                <li key={href} className="shrink-0">
                   <Link href={href} className="inline-flex min-h-11 items-center rounded-full rounded-bl-sm border-2 border-brand-teal/20 bg-white px-4 text-sm font-bold text-brand-teal-dark transition-[translate,border-color] duration-200 hover:border-brand-teal motion-safe:hover:-translate-y-0.5">
                     {label}
                   </Link>

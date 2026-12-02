@@ -52,25 +52,25 @@ export default async function HomePage() {
       <HeroSection reviewer={reviewers[0]} />
 
       <section aria-labelledby="paths-heading">
-        <Wrap className="flex flex-col gap-5 pb-10 pt-12 md:pt-14">
+        <Wrap className="flex flex-col gap-4 pb-10 pt-8 md:gap-5 md:pt-14">
           <h2 id="paths-heading" className="font-display text-2xl font-extrabold md:text-[30px]">Start where you are</h2>
-          <div className="reveal-group grid gap-5 md:grid-cols-3">
+          <div className="reveal-group grid gap-3 md:grid-cols-3 md:gap-5">
             {paths.map(({ icon: Icon, href, label, title, body, action, highlight }) => (
               <Link
                 key={href}
                 href={href}
                 className={cn(
-                  'group flex flex-col gap-2.5 rounded-2xl border-2 p-6 transition-[translate,border-color] duration-200 hover:border-brand-teal motion-safe:hover:-translate-y-1 md:p-7',
+                  'group grid grid-cols-[auto_1fr] content-start gap-x-4 gap-y-1 rounded-2xl border-2 p-4 md:flex md:flex-col md:gap-2.5 transition-[translate,border-color] duration-200 hover:border-brand-teal motion-safe:hover:-translate-y-1 md:p-7 active:bg-brand-teal-50',
                   highlight && 'border-brand-teal bg-brand-teal-50'
                 )}
               >
-                <span className="flex size-14 items-center justify-center rounded-t-full rounded-b-xl bg-[#fde6b3] text-brand-teal-dark motion-safe:transition-transform motion-safe:group-hover:-rotate-6">
+                <span className="row-span-3 flex size-14 items-center justify-center rounded-t-full rounded-b-xl bg-[#fde6b3] text-brand-teal-dark motion-safe:transition-transform motion-safe:group-hover:-rotate-6">
                   <Icon size={26} aria-hidden="true" />
                 </span>
-                <span className="text-xs font-bold tracking-[0.1em] text-brand-teal">{label}</span>
-                <span className="font-display text-[22px] font-bold leading-tight">{title}</span>
-                <span className="text-[15px] leading-relaxed text-brand-slate">{body}</span>
-                <span className="mt-auto pt-1.5 font-bold text-brand-teal">{action}</span>
+                <span className="text-[11px] font-bold tracking-[0.08em] text-brand-teal md:text-xs md:tracking-[0.1em]">{label}</span>
+                <span className="font-display text-lg font-bold leading-tight md:text-[22px]">{title}</span>
+                <span className="text-sm leading-normal text-brand-slate md:text-[15px] md:leading-relaxed">{body}</span>
+                <span className="col-start-2 mt-auto pt-1.5 text-sm font-bold text-brand-teal md:text-base">{action} →</span>
               </Link>
             ))}
           </div>
@@ -103,10 +103,10 @@ export default async function HomePage() {
               <h2 id="latest-heading" className={H2}>Latest health articles</h2>
               <Link href="/articles" className={TEXT_LINK}>View all articles</Link>
             </div>
-            <div className="reveal-group grid gap-6 md:grid-cols-3">
+            <div className="swipe reveal gap-4 md:grid md:grid-cols-3 md:gap-6">
               {articles.map((a, i) => <ArticleCard key={a.slug} article={a} index={i} />)}
             </div>
-            <div className="flex flex-wrap gap-2.5">
+            <div className="no-scrollbar -mx-5 flex gap-2.5 overflow-x-auto whitespace-nowrap px-5 py-1 md:mx-0 md:flex-wrap md:px-0">
               {categories.map(({ value, label }) => (
                 <Link key={value} href={`/articles?category=${value}`} className="rounded-full bg-brand-warm-gray px-4 py-2.5 text-sm font-bold hover:bg-brand-teal-50">
                   {label}
@@ -156,10 +156,10 @@ export default async function HomePage() {
               We run a Nigerian health publication, so we know what earns trust. We build the same for hospitals, laboratories, researchers and associations.
             </p>
           </div>
-          <div className="reveal-group grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="reveal-group grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-5">
             {services.map(({ icon: Icon, href, title, body }) => (
-              <Link key={href} href={href} className="grid grid-cols-[auto_1fr] content-start gap-x-4 gap-y-1.5 rounded-xl border p-5 transition-[translate,border-color] duration-200 hover:border-brand-teal motion-safe:hover:-translate-y-1 lg:grid-cols-1">
-                <span className="row-span-2 flex size-11 items-center justify-center rounded-xl bg-brand-teal-50 lg:row-span-1">
+              <Link key={href} href={href} className="flex flex-col gap-2 rounded-2xl border p-4 last:odd:col-span-2 lg:last:odd:col-span-1 md:p-5 active:bg-brand-teal-50 transition-[translate,border-color] duration-200 hover:border-brand-teal motion-safe:hover:-translate-y-1">
+                <span className="flex size-11 items-center justify-center rounded-xl bg-brand-teal-50">
                   <Icon size={22} className="text-brand-teal" aria-hidden="true" />
                 </span>
                 <b className="leading-snug">{title}</b>
@@ -224,10 +224,6 @@ export default async function HomePage() {
       )}
 
       <NewsletterSection />
-
-      <div className="sticky bottom-0 z-20 border-t bg-white px-4 py-2.5 shadow-[0_-4px_12px_rgba(0,0,0,0.08)] sm:hidden">
-        <ButtonLink href="/free-review" className="w-full">Get my free review</ButtonLink>
-      </div>
     </>
   )
 }
