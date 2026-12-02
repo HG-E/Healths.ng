@@ -475,3 +475,9 @@ Ten covers were replaced with branded, text-free covers (`public/images/articles
 Reasons: baked-in text that was cropped or garbled (including a typo, "Maker decisions"), a wrongly captioned "National Nurses Day" cartoon, a dropper bottle that contradicted the baby repellent article, a real newborn's eye being touched in the traditional beliefs piece, a headless crop on the depression article, and the maternal health article reusing the water-point photo from the WASH article.
 
 The other 43 covers were checked and kept. To swap any cover for a real photo later, set `coverImage` in the article and add the image to `public/images/articles/`.
+
+---
+
+## Services article series (2026-12-02)
+
+Six non-clinical articles written to lead readers to our services (digital presence self-check, clinic website checklist, Google Business Profile, researcher visibility, conference website, responsible health content). They contain no statistics, client claims or medical advice. A reviewer should still confirm: Google Business Profile and review-policy wording, the ORCID/Google Scholar steps, and the professional advertising rules readers are told to check (MDCN and other bodies).
