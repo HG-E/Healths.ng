@@ -465,3 +465,13 @@ The last 17 articles (12 nursing, 5 pharmacy) were rewritten to about a third of
 Reviewer to confirm: superintendent pharmacist and premises registration wording; PharmD six-year structure; NMCN and NANNM roles; continuing professional development requirements.
 
 **Every article has now been through a line-by-line pass. None is labelled "medically reviewed" until a clinician signs off.**
+
+---
+
+## Cover image fixes (2026-12-02)
+
+Ten covers were replaced with branded, text-free covers (`public/images/articles/branded-*.webp`, built by `marketing/graphics/build-covers.mjs`): baby repellents, depression, empathy, mindfulness, boundaries, Nurses Day, signs of malaria, nursing history, traditional beliefs, maternal and child health.
+
+Reasons: baked-in text that was cropped or garbled (including a typo, "Maker decisions"), a wrongly captioned "National Nurses Day" cartoon, a dropper bottle that contradicted the baby repellent article, a real newborn's eye being touched in the traditional beliefs piece, a headless crop on the depression article, and the maternal health article reusing the water-point photo from the WASH article.
+
+The other 43 covers were checked and kept. To swap any cover for a real photo later, set `coverImage` in the article and add the image to `public/images/articles/`.
