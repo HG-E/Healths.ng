@@ -72,6 +72,7 @@ export default function PrivacyPolicyPage() {
 
           <h3>b. Information collected automatically</h3>
           <ul>
+            <li><strong>Where you came from:</strong> the referring website or campaign tag and the first page you opened, attached to a form only when you send it</li>
             <li><strong>Usage data:</strong> pages visited, time on site, referral source, browser type, and device information (via Vercel Analytics)</li>
             <li><strong>Cookies:</strong> session identifiers and preference cookies. See Section 7 for details.</li>
           </ul>

@@ -3,22 +3,45 @@ import { z } from 'zod'
 import { createServiceClient } from '@/lib/supabase/server'
 import { resend, TEAM_EMAIL, buildBookingConfirmationEmail, escapeHtml } from '@/lib/resend/client'
 import { FROM_EMAIL } from '@/lib/resend/client'
+import { guard } from '@/lib/guard'
+import { replyOnWhatsappUrl } from '@/lib/leads'
 
+const SERVICES: Record<string, string> = {
+  'healthcare-digital': 'Healthcare website / digital presence',
+  'professional-visibility': 'Researcher / professional visibility',
+  'conference-institutional': 'Conference or institutional website',
+  'health-media': 'Health media and content',
+  training: 'Training and capacity building',
+  consulting: 'Brand and media consulting',
+  general: 'General discovery call',
+}
+
+// Parts of this are emailed back to whatever address was typed in, so the
+// service, date and time are limited to known shapes.
 const schema = z.object({
-  fullName: z.string().min(2),
-  email: z.string().email(),
-  phone: z.string().min(7),
-  organization: z.string().optional(),
-  serviceType: z.string().min(1),
-  preferredDate: z.string().optional(),
-  preferredTime: z.string().optional(),
-  message: z.string().optional(),
+  fullName: z.string().trim().min(2).max(200),
+  email: z.email().max(300),
+  phone: z.string().trim().regex(/^\+?[\d\s()-]{7,20}$/),
+  organization: z.string().max(200).optional(),
+  serviceType: z.string().refine((s) => s in SERVICES),
+  preferredDate: z.union([z.literal(''), z.iso.date()]).optional(),
+  preferredTime: z.enum(['', '9am-11am', '11am-1pm', '2pm-4pm', '4pm-6pm']).optional(),
+  message: z.string().max(4000).optional(),
+  source: z.string().max(300).optional(),
+  company_fax: z.string().max(300).optional(),
 })
 
 export async function POST(request: NextRequest) {
+  const refused = await guard(request, 'booking')
+  if (refused) return refused
+
   try {
-    const body = await request.json()
+    const body = await request.json().catch(() => null)
     const data = schema.parse(body)
+    if (data.company_fax) return NextResponse.json({ success: true })
+    const service = SERVICES[data.serviceType]
+    const reply = replyOnWhatsappUrl(data.phone, data.fullName, service)
+    const notes = [data.message, data.source && `Came from: ${data.source}`].filter(Boolean).join('\n')
 
     // 1. Save to Supabase
     let saved = false
@@ -30,11 +53,11 @@ export async function POST(request: NextRequest) {
         email: data.email,
         phone: data.phone,
         organization: data.organization ?? null,
-        service_type: data.serviceType,
+        service_type: service,
         preferred_date: data.preferredDate || null,
         preferred_time: data.preferredTime || null,
-        message: data.message ?? null,
-        })
+        message: notes || null,
+      })
       if (error) console.error('Supabase booking insert error:', error)
       saved = !error
     } catch (error) {
@@ -47,7 +70,7 @@ export async function POST(request: NextRequest) {
       const { error } = await resend.emails.send({
         from: FROM_EMAIL,
         to: TEAM_EMAIL,
-        subject: `New Booking Request: ${data.fullName}: ${data.serviceType}`,
+        subject: `New Booking Request: ${data.fullName}: ${service}`,
         html: `
           <div style="font-family: Arial, sans-serif; max-width: 600px;">
             <div style="background: #E8A020; padding: 20px; border-radius: 8px 8px 0 0;">
@@ -59,11 +82,12 @@ export async function POST(request: NextRequest) {
                 <tr><td style="color: #6b7280; padding: 6px 0;">Email</td><td><a href="mailto:${escapeHtml(data.email ?? '')}">${escapeHtml(data.email ?? '')}</a></td></tr>
                 <tr><td style="color: #6b7280; padding: 6px 0;">Phone</td><td>${escapeHtml(data.phone ?? '')}</td></tr>
                 ${data.organization ? `<tr><td style="color: #6b7280; padding: 6px 0;">Organization</td><td>${escapeHtml(data.organization ?? '')}</td></tr>` : ''}
-                <tr><td style="color: #6b7280; padding: 6px 0;">Service</td><td><strong>${escapeHtml(data.serviceType ?? '')}</strong></td></tr>
+                <tr><td style="color: #6b7280; padding: 6px 0;">Service</td><td><strong>${escapeHtml(service)}</strong></td></tr>
                 ${data.preferredDate ? `<tr><td style="color: #6b7280; padding: 6px 0;">Preferred Date</td><td>${escapeHtml(data.preferredDate ?? '')}</td></tr>` : ''}
                 ${data.preferredTime ? `<tr><td style="color: #6b7280; padding: 6px 0;">Preferred Time</td><td>${escapeHtml(data.preferredTime ?? '')}</td></tr>` : ''}
-                ${data.message ? `<tr><td style="color: #6b7280; padding: 6px 0;">Notes</td><td>${escapeHtml(data.message ?? '')}</td></tr>` : ''}
+                ${notes ? `<tr><td style="color: #6b7280; padding: 6px 0;">Notes</td><td>${escapeHtml(notes ?? '')}</td></tr>` : ''}
               </table>
+            ${reply ? `<p><a href="${escapeHtml(reply)}">Reply on WhatsApp now</a></p>` : ''}
             </div>
           </div>
         `,
@@ -84,7 +108,7 @@ export async function POST(request: NextRequest) {
       await resend.emails.send(
         buildBookingConfirmationEmail(data.email, {
           fullName: data.fullName,
-          serviceType: data.serviceType,
+          serviceType: service,
           preferredDate: data.preferredDate,
           preferredTime: data.preferredTime,
         })

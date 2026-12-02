@@ -3,19 +3,25 @@ import { z } from 'zod'
 import { createServiceClient } from '@/lib/supabase/server'
 import { resend, buildNewsletterWelcomeEmail } from '@/lib/resend/client'
 import { addToBrevo } from '@/lib/brevo'
+import { guard } from '@/lib/guard'
 
 const schema = z.object({
   email: z.email().max(300),
   fullName: z.string().max(200).optional(),
   source: z.string().max(100).optional(),
+  company_fax: z.string().max(300).optional(),
 })
 
 export async function POST(request: NextRequest) {
+  const refused = await guard(request, 'newsletter')
+  if (refused) return refused
+
   const parsed = schema.safeParse(await request.json().catch(() => null))
   if (!parsed.success) {
     return NextResponse.json({ error: 'Invalid email address' }, { status: 400 })
   }
   const data = parsed.data
+  if (data.company_fax) return NextResponse.json({ success: true })
 
   const brevo = await addToBrevo(data.email, data.fullName)
 

@@ -24,7 +24,7 @@ export function Navbar() {
       <div className={cn(WRAP, 'flex flex-wrap items-center justify-between gap-x-4 gap-y-3 py-4')}>
         <Link href="/" className="flex items-center gap-2.5 font-display text-[22px] font-extrabold text-brand-charcoal">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo-icon-trimmed.png" alt="" width={34} className="h-auto" />
+          <img src="/logo-mark.png" alt="" width={34} height={34} className="h-auto" />
           <span>
             Healths<span className="text-brand-teal">.ng</span>
           </span>

@@ -76,18 +76,8 @@ DROP POLICY IF EXISTS "Service role full access" ON booking_requests;
 DROP POLICY IF EXISTS "Service role full access" ON newsletter_subscribers;
 DROP POLICY IF EXISTS "Service role full access" ON training_registrations;
 
--- Allow anyone to submit forms (public inserts only)
-CREATE POLICY "Allow public inserts" ON contact_submissions
-  FOR INSERT WITH CHECK (true);
-
-CREATE POLICY "Allow public inserts" ON booking_requests
-  FOR INSERT WITH CHECK (true);
-
-CREATE POLICY "Allow public inserts" ON newsletter_subscribers
-  FOR INSERT WITH CHECK (true);
-
-CREATE POLICY "Allow public inserts" ON training_registrations
-  FOR INSERT WITH CHECK (true);
+-- No public policies: the website writes through its server key only, so the
+-- public key cannot read or insert anything (and cannot be used to flood tables).
 
 -- Service role can read/update everything (for your admin panel later)
 CREATE POLICY "Service role full access" ON contact_submissions

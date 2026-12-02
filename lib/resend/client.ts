@@ -1,5 +1,6 @@
 import { Resend } from 'resend'
 import { unsubscribeUrl } from '@/lib/unsubscribe'
+import { followUpLink, NEXT_STEPS, replyOnWhatsappUrl, safeFirstName } from '@/lib/leads'
 
 let _resend: Resend | null = null
 
@@ -41,6 +42,10 @@ export function buildContactNotificationEmail(data: {
   sourcePage?: string
 }) {
   const subject = `New Contact: ${data.fullName}: ${data.serviceInterest ?? 'General Inquiry'}`
+  const reply = data.phone && replyOnWhatsappUrl(data.phone, data.fullName, data.serviceInterest ?? 'your enquiry')
+  const replyButton = reply
+    ? `<p><a href="${escapeHtml(reply)}" style="display:inline-block;background:#0B6E6E;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:700">Reply on WhatsApp now</a></p>`
+    : ''
   data = escapeAll(data)
   return {
     from: FROM_EMAIL,
@@ -61,6 +66,7 @@ export function buildContactNotificationEmail(data: {
             ${data.serviceInterest ? `<tr><td style="padding: 8px 0; color: #6b7280;">Service</td><td style="padding: 8px 0;">${data.serviceInterest}</td></tr>` : ''}
             ${data.sourcePage ? `<tr><td style="padding: 8px 0; color: #6b7280;">Source Page</td><td style="padding: 8px 0;">${data.sourcePage}</td></tr>` : ''}
           </table>
+          ${replyButton}
           <hr style="margin: 16px 0; border-color: #e5e7eb;" />
           <h3 style="margin: 0 0 8px; color: #1A1A2E;">Message</h3>
           <p style="color: #374151; line-height: 1.6; margin: 0; background: #F8F9FA; padding: 16px; border-radius: 6px;">${data.message.replace(/\n/g, '<br>')}</p>
@@ -71,25 +77,26 @@ export function buildContactNotificationEmail(data: {
   }
 }
 
-export function buildContactAutoReply(to: string, name: string) {
-  name = escapeHtml(name)
+export function buildContactAutoReply(to: string, name: string, kind: keyof typeof NEXT_STEPS = 'contact') {
+  const greeting = escapeHtml(safeFirstName(name))
+  const { intro, steps } = NEXT_STEPS[kind]
   return {
     from: FROM_EMAIL,
     to,
-    subject: 'We received your message | Healths.ng',
+    subject: 'We received your request | Healths.ng',
     html: `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
         <div style="background: #0B6E6E; padding: 24px; border-radius: 8px 8px 0 0;">
-          <h1 style="color: white; margin: 0; font-size: 20px;">Thank you, ${name}!</h1>
-          <p style="color: #E8F5F5; margin: 8px 0 0;">Healths.ng Media Limited</p>
+          <h1 style="color: white; margin: 0; font-size: 20px;">Hello ${greeting},</h1>
         </div>
-        <div style="background: white; padding: 24px; border: 1px solid #e5e7eb; border-top: 0; border-radius: 0 0 8px 8px;">
-          <p style="color: #374151; line-height: 1.6;">We've received your message and we're delighted to hear from you.</p>
-          <p style="color: #374151; line-height: 1.6;">Our team will review your inquiry and get back to you within <strong>24 business hours</strong>.</p>
-          <p style="color: #374151; line-height: 1.6;">For urgent matters, you can reach us via WhatsApp:</p>
-          <a href="https://wa.me/2347030515183" style="display: inline-block; background: #25D366; color: white; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: 600; margin: 8px 0;">Message us on WhatsApp</a>
+        <div style="background: white; padding: 24px; border: 1px solid #e5e7eb; border-top: 0; border-radius: 0 0 8px 8px; color: #374151; line-height: 1.6;">
+          <p>${intro}</p>
+          <p><strong>What happens next</strong></p>
+          <ol>${steps.map((s) => `<li>${s}</li>`).join('')}</ol>
+          <p>Want to move faster?</p>
+          <a href="${followUpLink()}" style="display: inline-block; background: #0B6E6E; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 700;">Message us on WhatsApp</a>
           <hr style="margin: 24px 0; border-color: #e5e7eb;" />
-          <p style="color: #6b7280; font-size: 14px; margin: 0;">Warm regards,<br/><strong style="color: #0B6E6E;">The Healths.ng Team</strong><br/>Health Media · Digital Visibility · Healthcare Transformation</p>
+          <p style="color: #6b7280; font-size: 13px;">Healths.ng Media Limited. If you did not send this request, you can ignore this email.</p>
         </div>
       </div>
     `,
@@ -97,7 +104,7 @@ export function buildContactAutoReply(to: string, name: string) {
 }
 
 export function buildNewsletterWelcomeEmail(to: string, name?: string) {
-  name = name && escapeHtml(name)
+  name = name && escapeHtml(safeFirstName(name))
   return {
     from: FROM_EMAIL,
     to,
@@ -132,7 +139,7 @@ export function buildBookingConfirmationEmail(
   to: string,
   data: { fullName: string; serviceType: string; preferredDate?: string; preferredTime?: string }
 ) {
-  data = escapeAll(data)
+  data = escapeAll({ ...data, fullName: safeFirstName(data.fullName) })
   return {
     from: FROM_EMAIL,
     to,

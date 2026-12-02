@@ -3,10 +3,14 @@ import { z } from 'zod'
 import { createServiceClient } from '@/lib/supabase/server'
 import { removeFromBrevo } from '@/lib/brevo'
 import { verifyUnsubscribe } from '@/lib/unsubscribe'
+import { guard } from '@/lib/guard'
 
 const schema = z.object({ email: z.string().max(300), token: z.string().max(200) })
 
 export async function POST(request: NextRequest) {
+  const refused = await guard(request, 'unsubscribe', 20)
+  if (refused) return refused
+
   const parsed = schema.safeParse(await request.json().catch(() => null))
   if (!parsed.success || !verifyUnsubscribe(parsed.data.email, parsed.data.token)) {
     return NextResponse.json({ error: 'This unsubscribe link is not valid.' }, { status: 400 })

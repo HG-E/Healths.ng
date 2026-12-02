@@ -1,17 +1,17 @@
 import type { MetadataRoute } from 'next'
-import { getAllSlugs } from '@/lib/content/articles'
+import { getAllArticles } from '@/lib/content/articles'
 import { getSpotlights } from '@/lib/content/site'
 
 const BASE = 'https://healths.ng'
 const now = new Date()
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const slugs = await getAllSlugs()
+  const articles = await getAllArticles()
 
-  const articleUrls: MetadataRoute.Sitemap = slugs.map((slug) => ({
+  const articleUrls: MetadataRoute.Sitemap = articles.map(({ slug, publishedAt }) => ({
     url: `${BASE}/articles/${slug}`,
-    lastModified: now,
-    changeFrequency: 'weekly',
+    lastModified: publishedAt ? new Date(publishedAt) : now,
+    changeFrequency: 'monthly',
     priority: 0.8,
   }))
 

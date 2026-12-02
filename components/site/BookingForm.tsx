@@ -5,6 +5,8 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { Loader2, CheckCircle2 } from 'lucide-react'
+import { whatsappLink } from '@/lib/site'
+import { track, visitorSource } from '@/lib/track'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
@@ -27,14 +29,15 @@ export function BookingForm() {
   const [success, setSuccess] = useState(false)
   const { register, handleSubmit, setValue, formState: { errors, isSubmitting }, reset } = useForm<BookingData>({ resolver: zodResolver(bookingSchema) })
 
-  const [failed, setFailed] = useState(false)
+  const [failed, setFailed] = useState('')
 
   const onSubmit = async (data: BookingData) => {
-    setFailed(false)
+    const rescue = `Hello Healths.ng, I tried to book a call on your website.\nName: ${data.fullName}\nPhone: ${data.phone}\nEmail: ${data.email}`
+    setFailed('')
     try {
-      const res = await fetch('/api/booking', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-      if (res.ok) { setSuccess(true); reset() } else setFailed(true)
-    } catch { setFailed(true) }
+      const res = await fetch('/api/booking', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, source: visitorSource() }) })
+      if (res.ok) { track('generate_lead', { form: 'booking' }); setSuccess(true); reset() } else setFailed(rescue)
+    } catch { setFailed(rescue) }
   }
 
   if (success) {
@@ -117,7 +120,7 @@ export function BookingForm() {
         {isSubmitting ? <Loader2 size={16} className="animate-spin mr-2" /> : null}
         {isSubmitting ? 'Submitting...' : 'Book My Free Call'}
       </Button>
-      {failed && <p role="alert" className="text-center text-sm text-red-700">We could not send your booking. Please try again or message us on WhatsApp.</p>}
+      {failed && <p role="alert" className="text-center text-sm text-red-700">We could not send your booking. <a href={whatsappLink(failed)} target="_blank" rel="noopener noreferrer" className="font-bold underline">Send these details on WhatsApp instead.</a></p>}
       <p className="text-center text-xs text-gray-500">We confirm within 24 hours. No commitment required.</p>
     </form>
   )

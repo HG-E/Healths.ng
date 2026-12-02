@@ -4,6 +4,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import remarkGfm from 'remark-gfm'
+import { ArticleCta } from '@/components/articles/ArticleCta'
 import { CopyLink } from '@/components/articles/CopyLink'
 import { NewsletterForm } from '@/components/site/NewsletterForm'
 import { Eyebrow, TEXT_LINK, VerifiedBadge, Wrap, initials } from '@/components/site/ui'
@@ -165,6 +166,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               )}
               <p className="text-sm">This article is for information and does not replace advice from a licensed professional.</p>
             </div>
+
+            <ArticleCta category={article.category} />
 
             {article.authorBio && (
               <div className="rounded-xl border p-5">

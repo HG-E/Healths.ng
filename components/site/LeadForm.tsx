@@ -4,6 +4,7 @@ import { useId, useState } from 'react'
 import Link from 'next/link'
 import { cn } from '@/lib/utils'
 import { whatsappLink } from '@/lib/site'
+import { track, visitorSource } from '@/lib/track'
 import { BUTTON, TEXT_LINK } from '@/components/site/ui'
 import { FIELD } from '@/components/site/fields'
 
@@ -33,18 +34,29 @@ export function LeadForm({ kind, title, fields, submitLabel, successMessage, pri
   const id = useId()
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
   const [error, setError] = useState('')
+  // If sending fails, their answers go into the WhatsApp message so nothing is lost.
+  const [rescue, setRescue] = useState('')
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const values = Object.fromEntries(new FormData(event.currentTarget))
     setState('sending')
+    setRescue(
+      [`Hello Healths.ng, I tried to use the form on your website (${title}).`]
+        .concat(fields.flatMap(({ name, label }) => (values[name] ? [`${label}: ${values[name]}`] : [])))
+        .join('\n')
+        .slice(0, 1500)
+    )
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ kind, values }),
+        body: JSON.stringify({ kind, values: { ...values, source: visitorSource() } }),
       })
-      if (res.ok) return setState('done')
+      if (res.ok) {
+        track('generate_lead', { form: kind })
+        return setState('done')
+      }
       const body = await res.json().catch(() => null)
       setError(body?.error ?? 'We could not send your request.')
       setState('error')
@@ -61,6 +73,9 @@ export function LeadForm({ kind, title, fields, submitLabel, successMessage, pri
       <div role="status" className={card}>
         <p className="font-display text-2xl font-extrabold">Thank you.</p>
         <p className="leading-relaxed text-brand-slate">{successMessage}</p>
+        <a href={whatsappLink(`Hello Healths.ng, I have just sent a request on your website (${title}).`)} target="_blank" rel="noopener noreferrer" className={BUTTON.primary}>
+          Want it faster? Say hello on WhatsApp
+        </a>
       </div>
     )
   }
@@ -101,8 +116,8 @@ export function LeadForm({ kind, title, fields, submitLabel, successMessage, pri
       {state === 'error' && (
         <p role="alert" className="text-sm leading-relaxed text-red-700">
           {error}{' '}
-          <a href={whatsappLink('Hello Healths.ng, I tried to use the form on your website.')} target="_blank" rel="noopener noreferrer" className="font-bold underline">
-            Message us on WhatsApp instead.
+          <a href={whatsappLink(rescue)} target="_blank" rel="noopener noreferrer" className="font-bold underline">
+            Send these details on WhatsApp instead.
           </a>
         </p>
       )}

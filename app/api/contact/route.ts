@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { createServiceClient } from '@/lib/supabase/server'
 import { resend, buildContactNotificationEmail, buildContactAutoReply } from '@/lib/resend/client'
+import { guard } from '@/lib/guard'
 
 const KINDS = {
   review: { subject: 'Free Digital Presence Review', sourcePage: '/free-review' },
@@ -27,6 +28,7 @@ const schema = z.object({
     city: value,
     message: value,
     company_fax: value, // honeypot
+    source: value, // where the visitor came from
   }),
 })
 
@@ -42,6 +44,9 @@ const isEmail = (s: string) => z.email().safeParse(s).success
 const isPhone = (s: string) => /^\+?[\d\s()-]{7,20}$/.test(s)
 
 export async function POST(request: NextRequest) {
+  const refused = await guard(request, 'contact')
+  if (refused) return refused
+
   let body: unknown
   try {
     body = await request.json()
@@ -74,7 +79,8 @@ export async function POST(request: NextRequest) {
   const details = (Object.keys(LABELS) as (keyof typeof LABELS)[])
     .filter((key) => v[key])
     .map((key) => `${LABELS[key]}: ${v[key]}`)
-  const message = [...details, v.message].filter(Boolean).join('\n') || subject
+  if (v.source) details.push(`Came from: ${v.source}`)
+  const message = [v.message, ...details].filter(Boolean).join('\n') || subject
 
   const lead = {
     fullName: v.fullName,
@@ -121,7 +127,7 @@ export async function POST(request: NextRequest) {
 
   if (email) {
     try {
-      await resend.emails.send(buildContactAutoReply(email, lead.fullName))
+      await resend.emails.send(buildContactAutoReply(email, lead.fullName, kind))
     } catch (error) {
       console.error('Resend auto-reply error:', error)
     }

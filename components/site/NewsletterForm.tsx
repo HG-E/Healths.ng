@@ -4,6 +4,7 @@ import { useId, useState } from 'react'
 import { cn } from '@/lib/utils'
 import { BUTTON } from '@/components/site/ui'
 import { FIELD } from '@/components/site/fields'
+import { track } from '@/lib/track'
 
 export function NewsletterForm({ stacked = false, source = 'website' }: { stacked?: boolean; source?: string }) {
   const id = useId()
@@ -11,14 +12,15 @@ export function NewsletterForm({ stacked = false, source = 'website' }: { stacke
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const email = new FormData(event.currentTarget).get('email')
+    const form = new FormData(event.currentTarget)
     setState('sending')
     try {
       const res = await fetch('/api/newsletter', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, source }),
+        body: JSON.stringify({ email: form.get('email'), company_fax: form.get('company_fax'), source }),
       })
+      if (res.ok) track('newsletter_signup', { placement: source })
       setState(res.ok ? 'done' : 'error')
     } catch {
       setState('error')
@@ -45,6 +47,7 @@ export function NewsletterForm({ stacked = false, source = 'website' }: { stacke
         placeholder="you@example.com"
         className={cn(FIELD, !stacked && 'min-w-0 flex-[1_1_240px]')}
       />
+      <input type="text" name="company_fax" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       <button type="submit" disabled={state === 'sending'} className={cn(BUTTON.primary, 'disabled:opacity-60')}>
         {state === 'sending' ? 'Subscribing...' : 'Subscribe free'}
       </button>
