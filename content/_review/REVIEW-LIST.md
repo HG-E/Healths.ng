@@ -547,3 +547,16 @@ Claims to check:
 - It is essential for nurses to recognize the signs of compassion fatigue in themselves so that they can take steps to prevent it from developing into a chronic condition.
 - There are several effective strategies for managing compassion fatigue, including:
 - It allows nurses to rest and recharge, which can help prevent burnout.
+
+---
+
+## Rewritten on 2026-12-02 (AI-assisted, still needs clinician sign-off)
+
+These four were rewritten line by line against CDC, AAP and WHO guidance and remain published. A clinician should still confirm them.
+
+- `baby-mosquito-repellents-in-nigeria`: removed "Safe & Proven", "pediatric-approved", unverified brands and age claims; now follows CDC/AAP age guidance (no repellent under 2 months, no OLE/PMD under 3 years).
+- `natural-mosquito-repellents-in-nigeria`: removed DIY essential-oil recipes and "safe for babies/pregnancy" claims; now explains limits and who should avoid them.
+- `signs-of-malaria-in-nigeria`: replaced "assume it's malaria" with test-before-treat; 24-hour severe-illness window per WHO; paracetamol/aspirin guidance corrected.
+- `the-most-common-nigeria-disease-and-their-medications-you-need-to-know-in-2023`: removed chloroquine/primaquine as routine malaria treatment; fixed first-line hypertension classes (WHO 2021); removed unsourced statistics; added "never self-medicate".
+
+Still open for clinician review: the other P0/P1 articles, plus the sentences listed above for each.

@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
 import { MDXRemote } from 'next-mdx-remote/rsc'
+import remarkGfm from 'remark-gfm'
 import { Clock, Calendar, ArrowLeft, Share2 } from 'lucide-react'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
@@ -176,7 +177,11 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           <div className="container mx-auto px-4 lg:px-8 max-w-4xl">
             <div className="grid grid-cols-1 lg:grid-cols-[1fr_220px] gap-12">
               <div className="prose prose-lg prose-headings:font-display prose-headings:text-brand-charcoal prose-a:text-brand-teal max-w-none">
-                <MDXRemote source={article.content} components={mdxComponents} />
+                <MDXRemote
+                  source={article.content}
+                  components={mdxComponents}
+                  options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
+                />
               </div>
 
               {/* Sidebar */}
