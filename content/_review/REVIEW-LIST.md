@@ -560,3 +560,12 @@ These four were rewritten line by line against CDC, AAP and WHO guidance and rem
 - `the-most-common-nigeria-disease-and-their-medications-you-need-to-know-in-2023`: removed chloroquine/primaquine as routine malaria treatment; fixed first-line hypertension classes (WHO 2021); removed unsourced statistics; added "never self-medicate".
 
 Still open for clinician review: the other P0/P1 articles, plus the sentences listed above for each.
+
+### Second batch rewritten on 2026-12-02 (AI-assisted, still needs clinician sign-off)
+
+- `depression-in-nigeria-household`: removed unverified "7 million Nigerians" figure and invented "real-life stories"; added duration criteria, suicide warning signs, "ask directly", emergency number and Nigerian help options.
+- `mosquito-repellents-for-families-in-nigeria`: removed brand lists, "free samples" and the non-existent "Healths.ng Shop"; corrected "repellents are first line"; now follows CDC ingredient and age guidance.
+- `mosquito-nets-for-baby-cribs-in-nigeria`: removed unsourced brands, prices and "over 60%" statistic; added how to get free nets via clinics and safe-use guidance.
+- `the-impact-of-counterfeit-drugs-in-nigeria-healthcare-system-2023`: removed the unreliable "70% counterfeit" and "billions of Naira" claims; WHO's 1-in-10 estimate used; added practical protection steps.
+
+Reviewer to confirm: emergency number (112), NAFDAC verification wording, free-net distribution channels, and the Nigerian organisations named.
