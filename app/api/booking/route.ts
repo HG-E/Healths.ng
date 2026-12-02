@@ -5,6 +5,7 @@ import { resend, TEAM_EMAIL, buildBookingConfirmationEmail, escapeHtml } from '@
 import { FROM_EMAIL } from '@/lib/resend/client'
 import { guard } from '@/lib/guard'
 import { replyOnWhatsappUrl } from '@/lib/leads'
+import { PHONE, isPastDate } from '@/lib/validate'
 
 const SERVICES: Record<string, string> = {
   'healthcare-digital': 'Healthcare website / digital presence',
@@ -19,12 +20,12 @@ const SERVICES: Record<string, string> = {
 // Parts of this are emailed back to whatever address was typed in, so the
 // service, date and time are limited to known shapes.
 const schema = z.object({
-  fullName: z.string().trim().min(2).max(200),
-  email: z.email().max(300),
-  phone: z.string().trim().regex(/^\+?[\d\s()-]{7,20}$/),
+  fullName: z.string().trim().min(2, 'Please enter your name.').max(200),
+  email: z.email('Please check your email address.').max(300),
+  phone: z.string().trim().regex(PHONE, 'Please check your phone number.'),
   organization: z.string().max(200).optional(),
   serviceType: z.string().refine((s) => s in SERVICES),
-  preferredDate: z.union([z.literal(''), z.iso.date()]).optional(),
+  preferredDate: z.union([z.literal(''), z.iso.date().refine((d) => !isPastDate(d), 'Please choose a date from today onwards.')]).optional(),
   preferredTime: z.enum(['', '9am-11am', '11am-1pm', '2pm-4pm', '4pm-6pm']).optional(),
   message: z.string().max(4000).optional(),
   source: z.string().max(300).optional(),
@@ -120,7 +121,9 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ success: true }, { status: 200 })
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return NextResponse.json({ error: 'Invalid booking data', details: error.issues }, { status: 400 })
+      // Send one readable sentence, not the validator's internals.
+      const message = error.issues[0]?.message ?? ''
+      return NextResponse.json({ error: message.startsWith('Please') ? message : 'Please check the form and try again.' }, { status: 400 })
     }
     console.error('Booking API error:', error)
     return NextResponse.json({ error: 'Failed to submit booking. Please try again.' }, { status: 500 })

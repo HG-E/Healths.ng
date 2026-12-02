@@ -1,6 +1,6 @@
 import { format, parseISO } from 'date-fns'
 
-export function formatDate(dateString: string, pattern = 'MMMM d, yyyy'): string {
+export function formatDate(dateString: string, pattern = 'd MMMM yyyy'): string {
   try {
     return format(parseISO(dateString), pattern)
   } catch {
@@ -9,5 +9,5 @@ export function formatDate(dateString: string, pattern = 'MMMM d, yyyy'): string
 }
 
 export function formatShortDate(dateString: string): string {
-  return formatDate(dateString, 'MMM d, yyyy')
+  return formatDate(dateString, 'd MMM yyyy')
 }

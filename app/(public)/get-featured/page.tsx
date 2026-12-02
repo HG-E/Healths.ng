@@ -26,7 +26,8 @@ interface PageProps {
 
 export default async function GetFeaturedPage({ searchParams }: PageProps) {
   const { interest } = await searchParams
-  const selected = interests[interest as keyof typeof interests] ?? interests.spotlight
+  // hasOwn: a crafted ?interest=constructor must not reach built-in object properties.
+  const selected = interest && Object.hasOwn(interests, interest) ? interests[interest as keyof typeof interests] : interests.spotlight
 
   return (
     <section className="bg-brand-off-white">

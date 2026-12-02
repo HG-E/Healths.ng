@@ -21,6 +21,7 @@ export function Conversion() {
   const pathname = usePathname()
 
   useEffect(() => {
+    if (process.env.NODE_ENV === 'production') navigator.serviceWorker?.register('/sw.js').catch(() => {})
     rememberSource()
     function onClick(event: MouseEvent) {
       const link = (event.target as HTMLElement).closest?.('a')

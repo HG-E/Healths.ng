@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { createServiceClient, databaseConfigured } from '@/lib/supabase/server'
 import { resend, buildContactNotificationEmail, buildContactAutoReply } from '@/lib/resend/client'
 import { guard } from '@/lib/guard'
+import { PHONE } from '@/lib/validate'
 
 const KINDS = {
   review: { subject: 'Free Digital Presence Review', sourcePage: '/free-review' },
@@ -41,7 +42,7 @@ const LABELS = {
 } as const
 
 const isEmail = (s: string) => z.email().safeParse(s).success
-const isPhone = (s: string) => /^\+?[\d\s()-]{7,20}$/.test(s)
+const isPhone = (s: string) => PHONE.test(s)
 
 export async function POST(request: NextRequest) {
   const refused = await guard(request, 'contact')

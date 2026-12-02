@@ -47,7 +47,6 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_NG',
-    url: 'https://healths.ng',
     siteName: 'Healths.ng Media Limited',
     title: 'Healths.ng Media Limited',
     description:
@@ -80,9 +79,6 @@ export const metadata: Metadata = {
       'max-image-preview': 'large',
       'max-snippet': -1,
     },
-  },
-  alternates: {
-    canonical: 'https://healths.ng',
   },
   manifest: '/site.webmanifest',
   appleWebApp: { capable: true, title: 'Healths.ng', statusBarStyle: 'default' },

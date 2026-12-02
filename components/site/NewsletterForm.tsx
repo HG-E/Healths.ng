@@ -9,6 +9,7 @@ import { track } from '@/lib/track'
 export function NewsletterForm({ stacked = false, source = 'website' }: { stacked?: boolean; source?: string }) {
   const id = useId()
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
+  const [error, setError] = useState('')
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -21,8 +22,12 @@ export function NewsletterForm({ stacked = false, source = 'website' }: { stacke
         body: JSON.stringify({ email: form.get('email'), company_fax: form.get('company_fax'), source }),
       })
       if (res.ok) track('newsletter_signup', { placement: source })
-      setState(res.ok ? 'done' : 'error')
+      if (res.ok) return setState('done')
+      const body = await res.json().catch(() => null)
+      setError(res.status === 429 ? body?.error : 'We could not subscribe you. Please check the address and try again.')
+      setState('error')
     } catch {
+      setError('We could not subscribe you. Please check your connection.')
       setState('error')
     }
   }
@@ -53,7 +58,7 @@ export function NewsletterForm({ stacked = false, source = 'website' }: { stacke
       </button>
       {state === 'error' && (
         <p role="alert" className="w-full text-sm text-red-700">
-          We could not subscribe you. Please check the address and try again.
+          {error}
         </p>
       )}
     </form>

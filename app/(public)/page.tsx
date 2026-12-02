@@ -1,27 +1,27 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
-import { BadgeCheck, BookOpen, Building2, GraduationCap, Landmark, Monitor, Newspaper, ShieldCheck, Star, Stethoscope, User } from 'lucide-react'
+import { BadgeCheck, BookOpen, Building2, ChevronDown, FlaskConical, GraduationCap, HeartPulse, Landmark, Laptop, Mail, Megaphone, Monitor, Newspaper, PenLine, ShieldCheck, Star, Stethoscope, TrendingUp, User, Users } from 'lucide-react'
 import { Scene } from '@/components/art/Scene'
 import { Steps } from '@/components/art/Steps'
 import { reviewSteps } from '@/components/art/steps-data'
 import { ArticleCard } from '@/components/articles/ArticleCard'
 import { HeroSection } from '@/components/sections/HeroSection'
+import { InstallApp } from '@/components/site/InstallApp'
+import { buildMetadata } from '@/lib/utils/seo'
 import { NewsletterSection } from '@/components/sections/NewsletterSection'
 import { ButtonLink, Eyebrow, H2, TEXT_LINK, Wrap } from '@/components/site/ui'
 import { getActiveCategories, getAllArticles } from '@/lib/content/articles'
 import { getReviewers, getSiteSettings, getSpotlights } from '@/lib/content/site'
-import { ASM } from '@/lib/site'
+import { ASM, SITE } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 const description =
   'Plain-language health articles for Nigerians, visibility for health professionals, and digital services for healthcare organisations.'
 
-export const metadata: Metadata = {
-  title: { absolute: 'Healths.ng | Health advice you can trust, from people you can see' },
-  description,
-  openGraph: { title: 'Healths.ng', description },
-}
+const home = buildMetadata({ title: 'Healths.ng | Health advice you can trust, from people you can see', description })
+
+export const metadata: Metadata = { ...home, title: { absolute: 'Healths.ng | Health advice you can trust, from people you can see' } }
 
 export const revalidate = 60
 
@@ -39,16 +39,61 @@ const services = [
   { icon: GraduationCap, href: '/services/training-capacity-building', title: 'Train your team', body: 'Digital skills cohorts and in-house sessions' },
 ]
 
-const SECTION = 'py-14 md:py-24'
+const topicIcons: Record<string, typeof HeartPulse> = {
+  'health-tips': HeartPulse,
+  'professional-growth': TrendingUp,
+  'digital-skills': Laptop,
+  research: FlaskConical,
+  'community-health': Users,
+}
+
+const standards = [
+  { icon: PenLine, title: 'Named authors', body: 'Every article says who wrote it. Named review is shown with a badge.' },
+  { icon: BadgeCheck, title: 'Licences checked', body: 'We check a professional’s licence before publishing their Spotlight.' },
+  { icon: Megaphone, title: 'Paid features labelled', body: 'Any paid feature is marked Sponsored.' },
+  { icon: ShieldCheck, title: 'No advertising cookies', body: 'We do not use advertising or retargeting cookies.' },
+  { icon: Building2, title: 'Registered in Nigeria', body: `${SITE.name}, CAC RC ${SITE.cac}.` },
+  { icon: Mail, title: 'Corrections welcome', body: `Spotted an error? Write to ${SITE.email}.` },
+]
+
+const faqs = [
+  { q: 'Who writes the articles?', a: 'Every article names its author. When a named professional has also reviewed it, their name and the review date appear on the article. An article without that badge has not been through named review.' },
+  { q: 'Can an article replace seeing a health professional?', a: 'No. Our content is for information. For diagnosis or treatment, see a licensed professional. In an emergency, go to the nearest health facility.' },
+  { q: 'Is the Digital Presence Review really free?', a: 'Yes, with no obligation. We send a one-page action plan in 2 business days, and it is yours to keep.' },
+  { q: 'How do I get featured?', a: 'Apply with your registration details. We check your licence with your professional body, interview you, and you approve the draft before it is published.' },
+  { q: 'What do services cost?', a: 'Ask us for pricing on WhatsApp or book a free discovery call. Monthly plans run month-to-month after a 3-month minimum.' },
+  { q: 'How fast do you reply?', a: 'Within 24 business hours.' },
+]
+
+const SECTION = 'py-12 md:py-24'
 
 export default async function HomePage() {
-  const [articles, categories] = await Promise.all([getAllArticles(3), getActiveCategories()])
+  const [all, categories] = await Promise.all([getAllArticles(), getActiveCategories()])
+  const articles = all.slice(0, 3)
   const reviewers = getReviewers()
   const spotlight = getSpotlights()[0]
   const settings = getSiteSettings()
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@graph': [
+              {
+                '@type': 'WebSite',
+                name: 'Healths.ng',
+                url: SITE.url,
+                inLanguage: 'en-NG',
+                potentialAction: { '@type': 'SearchAction', target: `${SITE.url}/articles?q={search_term_string}`, 'query-input': 'required name=search_term_string' },
+              },
+              { '@type': 'FAQPage', mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+            ],
+          }),
+        }}
+      />
       <HeroSection reviewer={reviewers[0]} />
 
       <section aria-labelledby="paths-heading">
@@ -106,12 +151,27 @@ export default async function HomePage() {
             <div className="swipe reveal gap-4 md:grid md:grid-cols-3 md:gap-6">
               {articles.map((a, i) => <ArticleCard key={a.slug} article={a} index={i} />)}
             </div>
-            <div className="no-scrollbar -mx-5 flex gap-2.5 overflow-x-auto whitespace-nowrap px-5 py-1 md:mx-0 md:flex-wrap md:px-0">
-              {categories.map(({ value, label }) => (
-                <Link key={value} href={`/articles?category=${value}`} className="rounded-full bg-brand-warm-gray px-4 py-2.5 text-sm font-bold hover:bg-brand-teal-50">
-                  {label}
-                </Link>
-              ))}
+            <div className="flex flex-col gap-4">
+              <h3 className="text-lg font-extrabold">Browse by topic</h3>
+              <ul className="reveal-group grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
+                {categories.map(({ value, label }) => {
+                  const Icon = topicIcons[value] ?? BookOpen
+                  const count = all.filter((a) => a.category === value).length
+                  return (
+                    <li key={value} className="last:odd:col-span-2 md:last:odd:col-span-1">
+                      <Link href={`/articles?category=${value}`} className="flex h-full items-center gap-3 rounded-2xl bg-brand-teal-50 p-3.5 transition-[translate] duration-200 active:bg-[#d4ecec] motion-safe:hover:-translate-y-1">
+                        <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white text-brand-teal">
+                          <Icon size={22} aria-hidden="true" />
+                        </span>
+                        <span className="min-w-0 leading-tight">
+                          <b className="block text-sm">{label}</b>
+                          <span className="text-xs text-brand-slate">{count} {count === 1 ? 'article' : 'articles'}</span>
+                        </span>
+                      </Link>
+                    </li>
+                  )
+                })}
+              </ul>
             </div>
           </Wrap>
         </section>
@@ -222,6 +282,51 @@ export default async function HomePage() {
           </div>
         </section>
       )}
+
+      <section className="bg-brand-off-white" aria-labelledby="standards-heading">
+        <Wrap className={cn(SECTION, 'flex flex-col gap-8')}>
+          <div className="flex max-w-[720px] flex-col gap-2.5">
+            <Eyebrow>Our standards</Eyebrow>
+            <h2 id="standards-heading" className={H2}>What you can hold us to.</h2>
+          </div>
+          <ul className="reveal-group grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
+            {standards.map(({ icon: Icon, title, body }) => (
+              <li key={title} className="flex gap-4 rounded-2xl border bg-white p-5">
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-teal-50 text-brand-teal">
+                  <Icon size={22} aria-hidden="true" />
+                </span>
+                <span className="flex min-w-0 flex-col gap-1">
+                  <b className="leading-snug">{title}</b>
+                  <span className="break-words text-sm leading-normal text-brand-slate">{body}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <Link href="/about#editorial-policy" className={cn(TEXT_LINK, 'self-start py-2')}>Read our editorial policy</Link>
+        </Wrap>
+      </section>
+
+      <section aria-labelledby="faq-heading">
+        <div className={cn('mx-auto flex max-w-[880px] flex-col gap-6 px-5 md:px-8', SECTION)}>
+          <h2 id="faq-heading" className={H2}>Questions people ask</h2>
+          <div className="flex flex-col gap-3">
+            {faqs.map(({ q, a }) => (
+              <details key={q} name="faq" className="group rounded-2xl border bg-white open:border-brand-teal">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-3 font-bold [&::-webkit-details-marker]:hidden">
+                  {q}
+                  <ChevronDown size={20} className="shrink-0 text-brand-teal transition-transform group-open:rotate-180" aria-hidden="true" />
+                </summary>
+                <p className="px-5 pb-5 leading-relaxed text-brand-slate">{a}</p>
+              </details>
+            ))}
+          </div>
+          <p className="text-brand-slate">
+            Still unsure? <Link href="/contact" className={TEXT_LINK}>Talk to a real person</Link>.
+          </p>
+        </div>
+      </section>
+
+      <InstallApp />
 
       <NewsletterSection />
     </>

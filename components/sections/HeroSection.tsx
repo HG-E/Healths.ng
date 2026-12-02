@@ -1,8 +1,10 @@
 import type { CSSProperties } from 'react'
 import Link from 'next/link'
-import { Check, Pause, Play } from 'lucide-react'
+import { SITE } from '@/lib/site'
+import { BadgeCheck, Check, Pause, PenLine, Play } from 'lucide-react'
 import type { Reviewer } from '@/lib/content/site'
 import { ButtonLink, Wrap, initials } from '@/components/site/ui'
+import { SearchForm } from '@/components/site/SearchForm'
 import { Greeting, Portrait } from '@/components/sections/HeroIllustration'
 import { cn } from '@/lib/utils'
 import styles from './HeroSection.module.css'
@@ -42,6 +44,9 @@ export function HeroSection({ reviewer }: { reviewer?: Reviewer }) {
           <p className={cn('max-w-[520px] text-[17px] leading-relaxed text-brand-slate md:text-xl', styles.slide)} style={delay('0.08s')}>
             Plain-language health reading for Nigerians, with a named author on every article.
           </p>
+          <div className={styles.fade} style={delay('0.14s')}>
+            <SearchForm />
+          </div>
           <div className={cn('flex flex-col', styles.fade)} style={delay('0.2s')}>
             <ButtonLink href="/articles" variant="gold" className="group min-h-14 gap-2 px-7 text-[17px] shadow-[0_6px_16px_rgba(232,160,32,0.35)] sm:self-start">
               Read trusted articles
@@ -60,14 +65,16 @@ export function HeroSection({ reviewer }: { reviewer?: Reviewer }) {
               ))}
             </ul>
           </div>
-          <div className={cn('flex flex-wrap gap-x-6 gap-y-1 font-bold', styles.fade)} style={delay('0.44s')}>
-            <Link href="/for-professionals" className="py-2.5 text-brand-teal-dark underline underline-offset-2">
-              I&apos;m a health professional →
-            </Link>
-            <Link href="/services" className="py-2.5 text-brand-teal-dark underline underline-offset-2">
-              I run an organisation →
-            </Link>
-          </div>
+          <ul className={cn('flex flex-wrap gap-x-5 gap-y-2 text-[13px] font-bold text-brand-teal-dark', styles.fade)} style={delay('0.44s')}>
+            <li className="flex items-center gap-1.5">
+              <PenLine size={16} className="text-brand-green" aria-hidden="true" />
+              Named author on every article
+            </li>
+            <li className="flex items-center gap-1.5">
+              <BadgeCheck size={16} className="text-brand-green" aria-hidden="true" />
+              Registered company, CAC RC {SITE.cac}
+            </li>
+          </ul>
         </div>
 
         <div className={cn('relative mx-auto w-full max-w-[290px] sm:max-w-[480px] lg:order-none lg:max-w-[520px]', !reviewer && '-mb-6 sm:-mb-12 lg:mb-0')}>

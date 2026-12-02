@@ -19,6 +19,7 @@ import {
 import { getReviewer } from '@/lib/content/site'
 import { formatDate } from '@/lib/utils/formatDate'
 import { cn } from '@/lib/utils'
+import { buildMetadata } from '@/lib/utils/seo'
 
 interface ArticlePageProps {
   params: Promise<{ slug: string }>
@@ -33,25 +34,13 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
   const { slug } = await params
   const article = await getArticleBySlug(slug)
   if (!article) return {}
-  const image = article.coverImage ?? '/og/default-og.jpg'
-  return {
+  return buildMetadata({
     title: article.seoTitle ?? article.title,
-    description: article.seoDescription ?? article.excerpt,
-    openGraph: {
-      title: article.seoTitle ?? article.title,
-      description: article.seoDescription ?? article.excerpt,
-      type: 'article',
-      publishedTime: article.publishedAt,
-      authors: article.author ? [article.author] : [],
-      images: [{ url: image, width: 1200, height: 630 }],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: article.seoTitle ?? article.title,
-      description: article.seoDescription ?? article.excerpt,
-      images: [image],
-    },
-  }
+    description: article.seoDescription ?? article.excerpt ?? article.title,
+    path: `/articles/${slug}`,
+    ogImage: article.coverImage,
+    article: { publishedTime: article.publishedAt, authors: article.author ? [article.author] : undefined },
+  })
 }
 
 export const revalidate = 60

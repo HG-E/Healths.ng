@@ -193,10 +193,10 @@ export default function PrivacyPolicyPage() {
         </div>
 
         <div className="mt-12 pt-8 border-t border-gray-100 flex flex-col sm:flex-row gap-4">
-          <Link href="/terms" className="text-brand-teal font-semibold text-sm hover:underline">
+          <Link href="/terms" className="text-brand-teal font-semibold text-sm hover:underline py-2">
             Read our Terms of Service →
           </Link>
-          <Link href="/contact" className="text-brand-teal font-semibold text-sm hover:underline">
+          <Link href="/contact" className="text-brand-teal font-semibold text-sm hover:underline py-2">
             Contact us with questions →
           </Link>
         </div>
