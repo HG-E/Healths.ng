@@ -42,3 +42,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Large legacy media recovered from the old WordPress backup (kept locally only)
+content/_held-for-review/legacy-covers/
