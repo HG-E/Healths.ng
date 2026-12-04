@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { cn } from '@/lib/utils'
 import { whatsappLink } from '@/lib/site'
 import { track, visitorSource } from '@/lib/track'
+import { useElapsed } from '@/lib/useElapsed'
 import { BUTTON, ACTION, TEXT_LINK } from '@/components/site/ui'
 import { FIELD } from '@/components/site/fields'
 
@@ -49,6 +50,7 @@ const NEVER_SAVED = ['company_fax', 'consent', 'allowed', 'updates', 'contactMe'
 
 export function SourceForm({ kind, title, fields, submitLabel, successTitle, successMessage, privacyNote, hidden }: Props) {
   const id = useId()
+  const elapsed = useElapsed()
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
   const [error, setError] = useState('')
   const [reference, setReference] = useState('')
@@ -111,7 +113,7 @@ export function SourceForm({ kind, title, fields, submitLabel, successTitle, suc
       const res = await fetch('/api/source', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ kind, values: { ...values, ...hidden, source: visitorSource() } }),
+        body: JSON.stringify({ kind, values: { ...values, ...hidden, source: visitorSource(), elapsed: elapsed() } }),
         signal: AbortSignal.timeout(30_000),
       })
       const body = await res.json().catch(() => null)

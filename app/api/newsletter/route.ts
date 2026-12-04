@@ -4,12 +4,14 @@ import { createServiceClient, databaseConfigured } from '@/lib/supabase/server'
 import { resend, buildNewsletterWelcomeEmail, notifyTeam } from '@/lib/resend/client'
 import { addToBrevo } from '@/lib/brevo'
 import { guard } from '@/lib/guard'
+import { TOO_FAST, tooFast } from '@/lib/spam'
 
 const schema = z.object({
   email: z.email().max(300),
   fullName: z.string().max(200).optional(),
   source: z.string().max(100).optional(),
   company_fax: z.string().max(300).optional(),
+  elapsed: z.number().optional(),
 })
 
 export async function POST(request: NextRequest) {
@@ -22,6 +24,7 @@ export async function POST(request: NextRequest) {
   }
   const data = parsed.data
   if (data.company_fax) return NextResponse.json({ success: true })
+  if (tooFast(data.elapsed)) return NextResponse.json({ error: TOO_FAST }, { status: 400 })
 
   const brevo = await addToBrevo(data.email, data.fullName)
 

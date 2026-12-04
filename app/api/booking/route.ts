@@ -6,6 +6,7 @@ import { FROM_EMAIL } from '@/lib/resend/client'
 import { guard } from '@/lib/guard'
 import { replyOnWhatsappUrl } from '@/lib/leads'
 import { PHONE, isPastDate } from '@/lib/validate'
+import { TOO_FAST, looksRandom, tooFast } from '@/lib/spam'
 
 const SERVICES: Record<string, string> = {
   'healthcare-digital': 'Healthcare website / digital presence',
@@ -40,6 +41,8 @@ export async function POST(request: NextRequest) {
     const body = await request.json().catch(() => null)
     const data = schema.parse(body)
     if (data.company_fax) return NextResponse.json({ success: true })
+    if (tooFast(body.elapsed)) return NextResponse.json({ error: TOO_FAST }, { status: 400 })
+    const suspect = looksRandom(data.fullName, data.message)
     const service = SERVICES[data.serviceType]
     const reply = replyOnWhatsappUrl(data.phone, data.fullName, service)
     const notes = [data.message, data.source && `Came from: ${data.source}`].filter(Boolean).join('\n')
@@ -71,7 +74,7 @@ export async function POST(request: NextRequest) {
       const { error } = await resend.emails.send({
         from: FROM_EMAIL,
         to: TEAM_EMAIL,
-        subject: `New Booking Request: ${data.fullName}: ${service}`,
+        subject: `${suspect ? '[Likely spam] ' : ''}New Booking Request: ${data.fullName}: ${service}`,
         html: `
           <div style="font-family: Arial, sans-serif; max-width: 600px;">
             <div style="background: #E8A020; padding: 20px; border-radius: 8px 8px 0 0;">
@@ -104,8 +107,8 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Failed to submit booking. Please try again.' }, { status: 502 })
     }
 
-    // 3. Confirmation to booker
-    try {
+    // 3. Confirmation to booker. Filler text gets none: the address is probably someone else's.
+    if (!suspect) try {
       await resend.emails.send(
         buildBookingConfirmationEmail(data.email, {
           fullName: data.fullName,

@@ -8,6 +8,7 @@ import { needsCloseCheck } from '@/lib/source/safety'
 import { csvLine, sendConfirmation, sendToTeam, type Row } from '@/lib/source/email'
 import { newReference, readInvite } from '@/lib/source/token'
 import { getSupplier } from '@/lib/source/data'
+import { TOO_FAST, looksRandom, tooFast } from '@/lib/spam'
 
 const short = z.string().trim().max(200, 'One of your answers is too long.')
 const long = z.string().trim().max(2000, 'One of your answers is too long.')
@@ -92,6 +93,7 @@ export async function POST(request: NextRequest) {
   const { kind, values } = outer.data
   // Honeypot: people never see this field.
   if (values.company_fax) return NextResponse.json({ success: true })
+  if (tooFast(values.elapsed)) return fail(TOO_FAST)
   const from = typeof values.source === 'string' ? values.source.slice(0, 250) : undefined
 
   if (kind === 'request') {
@@ -101,20 +103,22 @@ export async function POST(request: NextRequest) {
     if (!v.email && !v.phone) return fail('Please give us an email address or WhatsApp number.')
     const reference = newReference()
     const flagged = needsCloseCheck(v.item, v.details)
+    const suspect = looksRandom(v.fullName, v.item, v.details)
     const rows: Row[] = [
       ['Reference', reference], ['Need', v.item], ['Category', categoryLabel(v.category)], ['Details', v.details],
       ['Quantity', v.quantity], ['State', v.place], ['Needed', v.urgency], ['Budget', v.budget],
       ['Preferred supplier', v.supplier], ['Name', v.fullName], ['Organisation', v.organisation],
       ['Email', v.email], ['WhatsApp', v.phone], ['Wants updates', v.updates === 'yes' ? 'Yes' : 'No'], ['Came from', from],
     ]
-    const sent = await sendToTeam(`${flagged ? '[CHECK FIRST] ' : ''}Source request ${reference}: ${v.item}`, rows, {
+    const sent = await sendToTeam(`${suspect ? '[Likely spam] ' : ''}${flagged ? '[CHECK FIRST] ' : ''}Source request ${reference}: ${v.item}`, rows, {
       phone: v.phone,
       name: v.fullName,
       warning: flagged ? 'Possible restricted item. Read carefully and do not pass to any supplier until a person has cleared it.' : undefined,
       block: csvLine([today(), reference, v.item, categoryLabel(v.category), v.place, v.urgency, v.fullName, v.organisation, v.email, v.phone]),
     })
     if (!sent) return unsent()
-    if (v.email) {
+    // Filler text gets no confirmation: the address is probably someone else's.
+    if (v.email && !suspect) {
       await sendConfirmation(v.email, v.fullName, `We have your request. Your reference is ${reference}.`, [
         'A person reads your request and may ask a question.',
         'We look for suppliers and tell you what we have and have not checked about them.',
@@ -129,13 +133,14 @@ export async function POST(request: NextRequest) {
     if (!parsed.success) return fail(parsed.error.issues[0].message)
     const v = parsed.data
     if (!v.email && !v.phone) return fail('Please give us an email address or WhatsApp number.')
-    const sent = await sendToTeam(`Source supplier application: ${v.business}`, [
+    const suspect = looksRandom(v.fullName, v.offer)
+    const sent = await sendToTeam(`${suspect ? '[Likely spam] ' : ''}Source supplier application: ${v.business}`, [
       ['Business', v.business], ['Registration', v.registration], ['Address', v.address], ['State', v.place],
       ['Categories', v.categories.map(categoryLabel).join(', ')], ['Offer', v.offer], ['Website', v.website],
       ['Authorisations', v.authorisations], ['Contact', v.fullName], ['Email', v.email], ['WhatsApp', v.phone], ['Came from', from],
     ], { phone: v.phone, name: v.fullName, warning: 'Nothing here is verified yet. Check it before publishing.' })
     if (!sent) return unsent()
-    if (v.email) {
+    if (v.email && !suspect) {
       await sendConfirmation(v.email, v.fullName, 'We have your application to be listed on Healths.ng Source.', [
         'We check your details and may ask for documents.',
         'You see your listing before it is published.',

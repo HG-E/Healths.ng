@@ -4,6 +4,7 @@ import { createServiceClient, databaseConfigured } from '@/lib/supabase/server'
 import { resend, buildContactNotificationEmail, buildContactAutoReply } from '@/lib/resend/client'
 import { guard } from '@/lib/guard'
 import { PHONE } from '@/lib/validate'
+import { TOO_FAST, looksRandom, tooFast } from '@/lib/spam'
 
 const KINDS = {
   review: { subject: 'Free Digital Presence Review', sourcePage: '/free-review' },
@@ -30,6 +31,7 @@ const schema = z.object({
     message: value,
     company_fax: value, // honeypot
     source: value, // where the visitor came from
+    elapsed: z.number().optional(),
   }),
 })
 
@@ -62,6 +64,8 @@ export async function POST(request: NextRequest) {
 
   const { kind, values: v } = parsed.data
   if (v.company_fax) return NextResponse.json({ success: true })
+  if (tooFast(v.elapsed)) return NextResponse.json({ error: TOO_FAST }, { status: 400 })
+  const suspect = looksRandom(v.fullName, v.message)
 
   const reach = v.reach ?? ''
   const email = v.email || (isEmail(reach) ? reach : '')
@@ -112,9 +116,10 @@ export async function POST(request: NextRequest) {
     console.error('Supabase unavailable:', error)
   }
 
+  const notice = buildContactNotificationEmail(lead)
   let notified = false
   try {
-    const { error } = await resend.emails.send(buildContactNotificationEmail(lead))
+    const { error } = await resend.emails.send({ ...notice, subject: `${suspect ? '[Likely spam] ' : ''}${notice.subject}` })
     if (error) console.error('Resend notification error:', error)
     notified = !error
   } catch (error) {
@@ -126,7 +131,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'We could not receive your request just now.' }, { status: 502 })
   }
 
-  if (email) {
+  // Filler text gets no auto-reply: the address is probably someone else's.
+  if (email && !suspect) {
     try {
       await resend.emails.send(buildContactAutoReply(email, lead.fullName, kind))
     } catch (error) {

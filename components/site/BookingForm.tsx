@@ -7,6 +7,7 @@ import { z } from 'zod'
 import { CheckCircle2 } from 'lucide-react'
 import { whatsappLink } from '@/lib/site'
 import { track, visitorSource } from '@/lib/track'
+import { useElapsed } from '@/lib/useElapsed'
 import { BUTTON, TEXT_LINK } from '@/components/site/ui'
 import { FIELD } from '@/components/site/fields'
 import { PHONE, isPastDate } from '@/lib/validate'
@@ -57,6 +58,7 @@ function Field({ id, label, optional, error, children }: { id: string; label: st
 }
 
 export function BookingForm() {
+  const elapsed = useElapsed()
   const [success, setSuccess] = useState(false)
   const [failed, setFailed] = useState<{ reason: string; message: string }>()
   const { register, handleSubmit, formState: { errors, isSubmitting }, reset } = useForm<BookingData>({ resolver: zodResolver(bookingSchema) })
@@ -65,7 +67,7 @@ export function BookingForm() {
     const message = `Hello Healths.ng, I tried to book a call on your website.\nName: ${data.fullName}\nPhone: ${data.phone}\nEmail: ${data.email}`
     setFailed(undefined)
     try {
-      const res = await fetch('/api/booking', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, source: visitorSource() }) })
+      const res = await fetch('/api/booking', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, source: visitorSource(), elapsed: elapsed() }) })
       if (res.ok) {
         track('generate_lead', { form: 'booking' })
         setSuccess(true)

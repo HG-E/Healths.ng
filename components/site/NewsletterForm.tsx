@@ -5,9 +5,12 @@ import { cn } from '@/lib/utils'
 import { BUTTON } from '@/components/site/ui'
 import { FIELD } from '@/components/site/fields'
 import { track } from '@/lib/track'
+import { useElapsed } from '@/lib/useElapsed'
+import { TOO_FAST } from '@/lib/spam'
 
 export function NewsletterForm({ stacked = false, source = 'website' }: { stacked?: boolean; source?: string }) {
   const id = useId()
+  const elapsed = useElapsed()
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
   const [error, setError] = useState('')
 
@@ -19,12 +22,12 @@ export function NewsletterForm({ stacked = false, source = 'website' }: { stacke
       const res = await fetch('/api/newsletter', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: form.get('email'), company_fax: form.get('company_fax'), source }),
+        body: JSON.stringify({ email: form.get('email'), company_fax: form.get('company_fax'), source, elapsed: elapsed() }),
       })
       if (res.ok) track('newsletter_signup', { placement: source })
       if (res.ok) return setState('done')
       const body = await res.json().catch(() => null)
-      setError(res.status === 429 ? body?.error : 'We could not subscribe you. Please check the address and try again.')
+      setError(res.status === 429 || body?.error === TOO_FAST ? body.error : 'We could not subscribe you. Please check the address and try again.')
       setState('error')
     } catch {
       setError('We could not subscribe you. Please check your connection.')

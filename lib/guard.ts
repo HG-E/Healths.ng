@@ -35,15 +35,13 @@ const refuse = (error: string, status: number) => NextResponse.json({ error }, {
 
 /** Returns a response to send back when the request must be refused. */
 export async function guard(request: Request, name: string, limit = 5): Promise<NextResponse | null> {
-  const origin = request.headers.get('origin')
-  if (origin) {
-    const host = request.headers.get('x-forwarded-host') ?? request.headers.get('host')
-    let originHost = ''
-    try {
-      originHost = new URL(origin).host
-    } catch {}
-    if (originHost !== host) return refuse('This request is not allowed.', 403)
-  }
+  // Browsers always send Origin with a POST, so a request without one is a script.
+  const host = request.headers.get('x-forwarded-host') ?? request.headers.get('host')
+  let originHost = ''
+  try {
+    originHost = new URL(request.headers.get('origin') ?? '').host
+  } catch {}
+  if (!originHost || originHost !== host) return refuse('This request is not allowed.', 403)
 
   const body = await request.clone().arrayBuffer()
   if (body.byteLength > MAX_BODY_BYTES) return refuse('That message is too long.', 413)
