@@ -10,6 +10,7 @@ Everything needed to run the first campaign from the ASM Nigeria Conference netw
 | `outreach-messages.md` | Personal messages by segment, follow-ups, objection replies |
 | `lead-tracker.csv` | Import into Google Sheets: your prospect pipeline |
 | `sales-playbook.md` | Discovery questions, offer ladder, proposal outline, project workflow |
+| `revenue-sprint.md` | 10-day founder sales plan with scripts (7 to 18 December 2026) |
 
 ## Ground rules (these protect your credibility)
 

@@ -50,6 +50,11 @@ function toList(value: unknown): string[] {
   return Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string' && !!v.trim()) : []
 }
 
+// Used when an article has no author photo of its own.
+const AUTHOR_PHOTOS: Record<string, string> = {
+  'Ekene Hillary': '/images/people/ekene-hillary-avatar.jpg',
+}
+
 function getSlugDirs(): string[] {
   if (!fs.existsSync(ARTICLES_DIR)) return []
   return fs.readdirSync(ARTICLES_DIR).filter((name) => {
@@ -73,7 +78,7 @@ function parseArticle(slug: string): Article | null {
     author: data.author,
     authorRole: data.authorRole,
     authorBio: data.authorBio,
-    authorAvatar: data.authorAvatar,
+    authorAvatar: data.authorAvatar || AUTHOR_PHOTOS[data.author],
     category: data.category,
     featured: data.featured ?? false,
     seoTitle: data.seoTitle,

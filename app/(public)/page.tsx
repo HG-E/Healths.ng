@@ -281,15 +281,17 @@ export default async function HomePage() {
         </Wrap>
       </section>
 
-      {settings.founderNote && (
-        <section aria-label="A note from the founder">
+      {(settings.founderNote || settings.founderPhoto) && (
+        <section aria-label="The founder">
           <div className="mx-auto grid max-w-[1000px] items-center gap-8 px-5 py-14 md:grid-cols-[200px_1fr] md:gap-10 md:px-8 md:py-24">
             <div className="relative h-60 w-[200px] overflow-hidden rounded-2xl bg-gradient-to-br from-brand-teal to-brand-green">
               {settings.founderPhoto && <Image src={settings.founderPhoto} alt="Ekene Hillary" fill className="object-cover" sizes="200px" />}
             </div>
             <div className="flex flex-col gap-3.5">
-              <Eyebrow>A note from the founder</Eyebrow>
-              <p className="font-display text-[22px] font-bold leading-snug md:text-[26px]">{settings.founderNote}</p>
+              <Eyebrow>{settings.founderNote ? 'A note from the founder' : 'Meet the founder'}</Eyebrow>
+              <p className="font-display text-[22px] font-bold leading-snug md:text-[26px]">
+                {settings.founderNote ?? 'Over ten years in digital health. Built Uloogwu Health, which helped patients and health professionals connect faster during COVID-19.'}
+              </p>
               <p className="text-[15px] text-brand-slate">
                 <b className="text-brand-charcoal">Ekene Hillary</b> · Founder, Healths.ng Media Limited
               </p>

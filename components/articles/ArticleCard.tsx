@@ -44,8 +44,8 @@ export function ArticleCard({ article, index = 0 }: { article: ArticleMeta; inde
             {article.title}
           </h3>
           <div className="mt-auto flex items-center gap-2 pt-1 text-sm text-brand-slate">
-            <span aria-hidden="true" className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-teal-50 text-[10px] font-bold text-brand-teal-dark">
-              {initials(author)}
+            <span aria-hidden="true" className="relative flex size-7 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-teal-50 text-[10px] font-bold text-brand-teal-dark">
+              {article.authorAvatar ? <Image src={article.authorAvatar} alt="" fill className="object-cover" sizes="28px" /> : initials(author)}
             </span>
             <span>
               {author}
