@@ -9,7 +9,7 @@ export const metadata: Metadata = buildMetadata({
   path: '/terms',
 })
 
-const lastUpdated = '2 December 2026'
+const lastUpdated = '4 December 2026'
 
 export default function TermsPage() {
   return (
@@ -177,7 +177,7 @@ export default function TermsPage() {
           <ul>
             <li>Email: <a href="mailto:hello@healths.ng">hello@healths.ng</a></li>
             <li>Phone: +234 703 051 5183</li>
-            <li>Address: Healths.ng Media Limited, Lagos, Nigeria</li>
+            <li>Address: Healths.ng Media Limited, Owerri, Imo State, Nigeria (also Ojo, Lagos)</li>
           </ul>
         </div>
 

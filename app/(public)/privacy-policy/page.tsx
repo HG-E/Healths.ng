@@ -11,7 +11,7 @@ export const metadata: Metadata = buildMetadata({
   path: '/privacy-policy',
 })
 
-const lastUpdated = '2 December 2026'
+const lastUpdated = '4 December 2026'
 
 export default function PrivacyPolicyPage() {
   return (
@@ -47,13 +47,13 @@ export default function PrivacyPolicyPage() {
           <p>
             Healths.ng Media Limited is a Nigerian health media and digital empowerment company
             registered under the laws of the Federal Republic of Nigeria. Our principal office is
-            in Lagos, Nigeria.
+            in Owerri, Imo State, and we also have an office in Ojo, Lagos.
           </p>
           <ul>
             <li><strong>Company name:</strong> Healths.ng Media Limited</li>
             <li><strong>Email:</strong> hello@healths.ng</li>
             <li><strong>Phone:</strong> +234 703 051 5183</li>
-            <li><strong>Location:</strong> Lagos, Nigeria</li>
+            <li><strong>Offices:</strong> Owerri, Imo State (principal) and Ojo, Lagos, Nigeria</li>
           </ul>
 
           <h2>2. What Personal Data We Collect</h2>
@@ -193,7 +193,7 @@ export default function PrivacyPolicyPage() {
           <ul>
             <li>Email: <a href="mailto:privacy@healths.ng">privacy@healths.ng</a></li>
             <li>General: <a href="mailto:hello@healths.ng">hello@healths.ng</a></li>
-            <li>Address: Healths.ng Media Limited, Lagos, Nigeria</li>
+            <li>Address: Healths.ng Media Limited, Owerri, Imo State, Nigeria (also Ojo, Lagos)</li>
           </ul>
         </div>
 
