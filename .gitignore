@@ -45,3 +45,6 @@ next-env.d.ts
 
 # Large legacy media recovered from the old WordPress backup (kept locally only)
 content/_held-for-review/legacy-covers/
+
+# AI-assisted review reports: working notes for the clinician, not published
+content/_review/ai/
