@@ -7,11 +7,11 @@ import { brevoConfigured } from '@/lib/brevo'
 
 export const metadata: Metadata = buildMetadata({
   title: 'Privacy Policy',
-  description: 'How Healths.ng Media Limited collects, uses, and protects your personal data, in compliance with the Nigeria Data Protection Regulation (NDPR).',
+  description: 'How Healths.ng Media Limited collects, uses, and protects your personal data, and your rights under the Nigeria Data Protection Act 2023.',
   path: '/privacy-policy',
 })
 
-const lastUpdated = '4 December 2026'
+const lastUpdated = '5 December 2026'
 
 export default function PrivacyPolicyPage() {
   return (
@@ -33,7 +33,7 @@ export default function PrivacyPolicyPage() {
             Healths.ng Media Limited (&ldquo;Healths.ng&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) is committed to
             protecting your personal data. This Privacy Policy explains what information we collect,
             how we use it, who we share it with, and your rights under the{' '}
-            <strong>Nigeria Data Protection Regulation (NDPR) 2019</strong> and its 2023 amendments.
+            <strong>Nigeria Data Protection Act 2023</strong>.
           </p>
 
           <p className="text-gray-600 text-sm">
@@ -74,6 +74,7 @@ export default function PrivacyPolicyPage() {
           <ul>
             <li><strong>Where you came from:</strong> the referring website or campaign tag and the first page you opened, attached to a form only when you send it</li>
             <li><strong>Usage data:</strong> pages visited, time on site, referral source, browser type, and device information (via Vercel Analytics)</li>
+            <li><strong>Network address:</strong> your IP address, used for a short time to limit repeated or automated form submissions</li>
             <li><strong>Cookies:</strong> session identifiers and preference cookies. See Section 7 for details.</li>
           </ul>
 
@@ -99,7 +100,7 @@ export default function PrivacyPolicyPage() {
           </p>
 
           <h2>4. Legal Basis for Processing</h2>
-          <p>Under the NDPR, we process your data on the following lawful bases:</p>
+          <p>Under the Nigeria Data Protection Act 2023, we process your data on the following lawful bases:</p>
           <ul>
             <li><strong>Consent:</strong> newsletter subscriptions, marketing communications</li>
             <li><strong>Contract performance:</strong> service delivery to clients who have engaged us</li>
@@ -118,6 +119,7 @@ export default function PrivacyPolicyPage() {
             <li><strong>GitHub</strong>: content storage for our editorial system (article content only; no personal data stored)</li>
             <li><strong>Our mailbox provider</strong>: where the requests you send us arrive and are kept</li>
             {databaseConfigured() && <li><strong>Supabase</strong>: database that stores form submissions, bookings and newsletter subscriptions</li>}
+            {process.env.UPSTASH_REDIS_REST_URL && <li><strong>Upstash</strong>: short-lived counters that protect our forms against abuse</li>}
             {brevoConfigured() && <li><strong>Brevo</strong>: newsletter mailing list</li>}
             {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && <li><strong>Google Analytics</strong>: website usage measurement</li>}
           </ul>
@@ -125,6 +127,8 @@ export default function PrivacyPolicyPage() {
             All processors are bound by data processing agreements and are only permitted to use your
             data to perform services on our behalf.
           </p>
+
+          <p>Some of these providers store or process data outside Nigeria.</p>
 
           <h2>6. Data Retention</h2>
           <ul>
@@ -145,7 +149,7 @@ export default function PrivacyPolicyPage() {
             We do not use advertising or retargeting cookies.
           </p>
 
-          <h2>8. Your Rights Under the NDPR</h2>
+          <h2>8. Your Rights Under the Nigeria Data Protection Act</h2>
           <p>You have the right to:</p>
           <ul>
             <li><strong>Access</strong> the personal data we hold about you</li>

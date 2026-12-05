@@ -55,6 +55,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const author = article.author ?? 'Healths.ng'
   const categoryLabel = article.category ? CATEGORY_LABELS[article.category] : undefined
   const url = `https://healths.ng/articles/${slug}`
+  const aboutHealth = article.category === 'health-tips' || article.category === 'community-health'
 
   const articleJsonLd = {
     '@context': 'https://schema.org',
@@ -138,6 +139,12 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               <MDXRemote source={article.content} components={mdxComponents} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
             </div>
 
+            {aboutHealth && (
+              <p className="rounded-xl border border-red-300 bg-red-50 p-5 leading-normal">
+                <b>In an emergency,</b> do not wait or rely on an article. Call <a href="tel:112" className="font-bold underline">112</a> or go to the nearest hospital.
+              </p>
+            )}
+
             {article.warningSigns && (
               <p className="rounded-xl border border-brand-gold bg-[#fff7e6] p-5 leading-normal">
                 <b>When to see a professional.</b> {article.warningSigns}
@@ -153,7 +160,10 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   </ol>
                 </>
               )}
-              <p className="text-sm">This article is for information and does not replace advice from a licensed professional.</p>
+              <p className="text-sm">
+                This article is for information and does not replace advice from a licensed professional.
+                {aboutHealth && !reviewer && ' It has not yet been through named professional review.'}
+              </p>
             </div>
 
             <ArticleCta category={article.category} />
