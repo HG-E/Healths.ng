@@ -100,7 +100,7 @@ export default async function ArticlesPage({ searchParams }: ArticlesPageProps) 
             <Link href={`/articles/${featured.slug}`} className="group grid items-center gap-8 md:grid-cols-2">
               <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-gradient-to-br from-brand-teal-dark via-brand-teal to-brand-green">
                 {featured.coverImage && (
-                  <Image src={featured.coverImage} alt="" fill priority className="object-cover" sizes="(max-width: 768px) 100vw, 580px" />
+                  <Image src={featured.coverImage} alt="" fill loading="eager" fetchPriority="high" className="object-cover" sizes="(max-width: 768px) 100vw, 580px" />
                 )}
               </div>
               <div className="flex flex-col gap-3.5">

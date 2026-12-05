@@ -17,7 +17,7 @@ function Callout({
   const labels = { info: 'Note', warning: 'Important', tip: 'Tip' }
   return (
     <div className={`my-6 border-l-4 px-5 py-4 rounded-r-xl text-sm leading-relaxed ${styles[type]}`}>
-      <p className="font-semibold text-xs uppercase tracking-wide mb-1 opacity-60">{labels[type]}</p>
+      <p className="font-semibold text-xs uppercase tracking-wide mb-1 text-brand-teal-dark">{labels[type]}</p>
       {children}
     </div>
   )

@@ -126,7 +126,7 @@ export default async function HomePage() {
         <Wrap className="pb-6 md:pb-10">
           <div className="reveal flex flex-col items-start justify-between gap-5 rounded-2xl bg-brand-teal-dark p-6 text-white md:flex-row md:items-center md:p-8">
             <div className="flex max-w-[680px] flex-col gap-2">
-              <Eyebrow className="text-brand-gold">New: Healths.ng Source</Eyebrow>
+              <Eyebrow className="text-brand-gold-light">New: Healths.ng Source</Eyebrow>
               <h2 id="source-heading" className="font-display text-[22px] font-extrabold leading-tight md:text-[28px]">Stuck on lab equipment, repairs or supplies?</h2>
               <p className="leading-relaxed text-white/90">Tell us what you need. Asking for help is free, and we show plainly what we have checked.</p>
             </div>

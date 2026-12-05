@@ -120,7 +120,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
         {article.coverImage && (
           <div className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-brand-teal-50 md:aspect-[16/7]">
-            <Image src={article.coverImage} alt={article.title} fill priority className="object-cover" sizes="(max-width: 1200px) 100vw, 1136px" />
+            <Image src={article.coverImage} alt={article.title} fill loading="eager" fetchPriority="high" className="object-cover" sizes="(max-width: 1200px) 100vw, 1136px" />
           </div>
         )}
 

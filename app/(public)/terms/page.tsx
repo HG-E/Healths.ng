@@ -19,7 +19,7 @@ export default function TermsPage() {
         <div className="container mx-auto px-4 lg:px-8 max-w-3xl">
           <Breadcrumbs className="-ml-1 mb-4" items={[{ label: 'Terms of Service' }]} />
           <h1 className="font-display font-bold text-3xl text-brand-charcoal">Terms of Service</h1>
-          <p className="mt-2 text-gray-500 text-sm">Last updated: {lastUpdated}</p>
+          <p className="mt-2 text-brand-slate text-sm">Last updated: {lastUpdated}</p>
         </div>
       </div>
 

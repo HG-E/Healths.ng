@@ -44,17 +44,19 @@ export function Conversion() {
   const message = TOPICS.find(([prefix]) => pathname.startsWith(prefix))?.[1] ?? 'Hello Healths.ng, I have a question.'
 
   return (
-    <a
-      href={whatsappLink(message)}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Chat with us on WhatsApp"
-      className={cn(
-        'fixed bottom-4 right-4 z-30 hidden h-14 lg:flex items-center gap-2 rounded-full bg-brand-teal px-4 font-bold text-white shadow-lg hover:bg-brand-teal-dark'
-      )}
-    >
-      <MessageCircle size={24} aria-hidden="true" />
-      <span className="hidden sm:inline">WhatsApp us</span>
-    </a>
+    <aside aria-label="Contact">
+      <a
+        href={whatsappLink(message)}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="WhatsApp us"
+        className={cn(
+          'fixed bottom-4 right-4 z-30 hidden h-14 lg:flex items-center gap-2 rounded-full bg-brand-teal px-4 font-bold text-white shadow-lg hover:bg-brand-teal-dark'
+        )}
+      >
+        <MessageCircle size={24} aria-hidden="true" />
+        <span className="hidden sm:inline">WhatsApp us</span>
+      </a>
+    </aside>
   )
 }
