@@ -1,8 +1,43 @@
 import { config, collection, singleton, fields } from '@keystatic/core'
+import { block, wrapper } from '@keystatic/core/content-components'
 import { CATEGORIES, CHECKS, PLACES } from './lib/source/options'
 
 const image = (label: string) =>
   fields.image({ label, directory: 'public/images/people', publicPath: '/images/people/' })
+
+// The custom blocks articles can use (see components/mdx). The editor cannot
+// open an article that contains a block it has not been told about.
+const components = {
+  Callout: wrapper({
+    label: 'Callout box',
+    schema: {
+      type: fields.select({
+        label: 'Type',
+        options: [
+          { label: 'Note', value: 'info' },
+          { label: 'Important', value: 'warning' },
+          { label: 'Tip', value: 'tip' },
+        ],
+        defaultValue: 'info',
+      }),
+    },
+  }),
+  ArticleImage: block({
+    label: 'Image with caption',
+    schema: {
+      src: fields.text({ label: 'Image path (e.g. /images/articles/photo.jpg)' }),
+      alt: fields.text({ label: 'Description for screen readers' }),
+      caption: fields.text({ label: 'Caption (optional)' }),
+    },
+  }),
+  YouTube: block({
+    label: 'YouTube video',
+    schema: {
+      id: fields.text({ label: 'Video ID' }),
+      title: fields.text({ label: 'Title' }),
+    },
+  }),
+}
 
 export default config({
   storage: (process.env.NODE_ENV === 'production' && process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG)
@@ -26,10 +61,11 @@ export default config({
       schema: {
         title: fields.slug({ name: { label: 'Title' } }),
         excerpt: fields.text({ label: 'Excerpt', multiline: true }),
-        coverImage: fields.image({
-          label: 'Cover Image',
-          directory: 'public/images/articles',
-          publicPath: '/images/articles/',
+        // A plain path, not an upload field: the editor's upload field expects one
+        // folder per article and deletes any other path when the article is saved.
+        coverImage: fields.text({
+          label: 'Cover image path',
+          description: 'Put the file in public/images/articles, then enter /images/articles/file-name.webp',
         }),
         publishedAt: fields.date({
           label: 'Published Date',
@@ -77,7 +113,7 @@ export default config({
           label: 'Sources',
           itemLabel: (props) => props.value || 'Source',
         }),
-        content: fields.mdx({ label: 'Content' }),
+        content: fields.mdx({ label: 'Content', components }),
       },
     }),
     reviewers: collection({
@@ -111,7 +147,7 @@ export default config({
         registration: fields.text({ label: 'Registration body and number checked' }),
         sponsored: fields.checkbox({ label: 'Paid feature (labelled Sponsored)' }),
         publishedAt: fields.date({ label: 'Published date', defaultValue: { kind: 'today' } }),
-        content: fields.mdx({ label: 'Full story' }),
+        content: fields.mdx({ label: 'Full story', components }),
       },
     }),
     suppliers: collection({
