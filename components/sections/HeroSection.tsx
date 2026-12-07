@@ -33,17 +33,17 @@ export function HeroSection({ reviewer }: { reviewer?: Reviewer }) {
       <Wrap className="grid grid-cols-[minmax(0,1fr)] items-center gap-3 pb-7 pt-3 md:gap-8 md:pb-16 md:pt-14 lg:grid-cols-2 lg:gap-16">
         <div className="flex min-w-0 flex-col gap-3.5 md:gap-[22px]">
           <h1 id="hero-heading" className={cn('text-balance font-display text-[34px] font-extrabold leading-[1.1] md:text-[56px] xl:text-[60px]', styles.slide)}>
-            Health advice you can trust.{' '}
+            Understand your health.{' '}
             <span className={cn('bg-gradient-to-r from-brand-gold/55 to-brand-gold/55 bg-[length:100%_0.22em] bg-[position:0_92%] bg-no-repeat text-brand-teal', styles.marker)}>
-              From people you can see.
+              Know your next step.
             </span>
           </h1>
           <p className={cn('max-w-[520px] text-[17px] leading-relaxed text-brand-slate md:text-xl', styles.slide)} style={delay('0.08s')}>
-            Plain-language health reading for Nigerians, with a named author on every article.
+            Clear health answers made for life in Nigeria, from malaria to mental health. No jargon, and a named author on every article.
           </p>
           <div className={cn('flex flex-col', styles.fade)} style={delay('0.14s')}>
             <ButtonLink href="/articles" variant="gold" className="min-h-[52px] self-start text-base md:text-[17px]">
-              Read trusted articles
+              Find health answers
             </ButtonLink>
           </div>
           <div className={styles.fade} style={delay('0.2s')}>

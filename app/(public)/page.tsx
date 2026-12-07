@@ -19,9 +19,9 @@ import { cn } from '@/lib/utils'
 const description =
   'Plain-language health articles for Nigerians, visibility for health professionals, and digital services for healthcare organisations.'
 
-const home = buildMetadata({ title: 'Healths.ng | Health advice you can trust, from people you can see', description })
+const home = buildMetadata({ title: 'Healths.ng | Understand your health. Know your next step.', description })
 
-export const metadata: Metadata = { ...home, title: { absolute: 'Healths.ng | Health advice you can trust, from people you can see' } }
+export const metadata: Metadata = { ...home, title: { absolute: 'Healths.ng | Understand your health. Know your next step.' } }
 
 export const revalidate = 60
 
