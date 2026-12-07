@@ -52,6 +52,7 @@ export function Footer() {
         <div className="grid gap-7 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,2fr)] lg:gap-10">
           <div className="flex flex-col gap-4 leading-relaxed">
             <span className="font-display text-2xl font-extrabold text-white">Healths.ng</span>
+            <p className="max-w-sm font-display text-lg font-bold text-white">{SITE.tagline}</p>
             <p className="max-w-sm">Health information and visible health professionals, from Nigeria.</p>
             <ul className="grid max-w-sm grid-cols-[1.25fr_1fr_1fr] gap-2">
               {contacts.map(({ label, href, icon: Icon }) => (

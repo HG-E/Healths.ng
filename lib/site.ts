@@ -1,7 +1,7 @@
 // Single source of truth for company contact details and shared links.
 export const SITE = {
   name: 'Healths.ng Media Limited',
-  tagline: 'Health Media · Digital Visibility · Healthcare Transformation',
+  tagline: 'Good health work, made easy to find.',
   url: 'https://healths.ng',
   cac: '8736166',
   email: 'hello@healths.ng',

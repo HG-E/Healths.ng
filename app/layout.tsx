@@ -1,3 +1,4 @@
+import { SITE } from '@/lib/site'
 import type { Metadata, Viewport } from 'next'
 import { Plus_Jakarta_Sans, DM_Sans, Source_Serif_4 } from 'next/font/google'
 import Script from 'next/script'
@@ -51,7 +52,7 @@ export const metadata: Metadata = {
     siteName: 'Healths.ng Media Limited',
     title: 'Healths.ng Media Limited',
     description:
-      'Health media, digital visibility and healthcare transformation in Nigeria.',
+      `${SITE.tagline} Health media and digital visibility from Nigeria.`,
     images: [
       {
         url: '/og/default-og.jpg',
@@ -67,7 +68,7 @@ export const metadata: Metadata = {
     creator: '@healthsng',
     title: 'Healths.ng Media Limited',
     description:
-      'Health media, digital visibility and healthcare transformation in Nigeria.',
+      `${SITE.tagline} Health media and digital visibility from Nigeria.`,
     images: ['/og/default-og.jpg'],
   },
   robots: {
