@@ -17,7 +17,7 @@ const bullets = 'flex list-disc flex-col gap-1.5 pl-5'
 export default function TrustPage() {
   return (
     <>
-      <SourceHeader title="Trust, rules and money" lead="Plain answers about what you can rely on and what you cannot." crumbs={[{ label: 'Source', href: '/source' }, { label: 'Trust' }]} />
+      <SourceHeader title="Trust, rules and money" lead="What you can and cannot rely on." crumbs={[{ label: 'Source', href: '/source' }, { label: 'Trust' }]} />
       <div className="mx-auto flex max-w-[760px] flex-col gap-10 px-4 py-10 md:py-14">
         <section className={section}>
           <h2 className={H2}>What we may check</h2>

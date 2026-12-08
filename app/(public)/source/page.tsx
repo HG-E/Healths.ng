@@ -9,7 +9,7 @@ import { buildMetadata } from '@/lib/utils/seo'
 
 export const metadata: Metadata = buildMetadata({
   title: 'Source: help for laboratories',
-  description: 'Stuck on laboratory equipment, repairs, supplies or services in Nigeria? Tell us what you need. Asking for help is free.',
+  description: 'Looking for laboratory equipment, a repair, supplies or a service in Nigeria? Tell us what you need. Asking for help is free.',
   path: '/source',
 })
 
@@ -20,7 +20,7 @@ const icons = { repair: Wrench, equipment: FlaskConical, consumables: Package, r
 const steps = [
   { icon: ClipboardList, title: 'Tell us what you need', body: 'The item or service, your state and how soon. It takes a few minutes.' },
   { icon: Search, title: 'We look', body: 'A person reads your request and looks for suppliers who can help.' },
-  { icon: ShieldCheck, title: 'You see what was checked', body: 'And what was not. You decide whether to go ahead, then tell us how it went.' },
+  { icon: ShieldCheck, title: 'You see what we checked', body: 'We also say what we haven’t. You decide whether to go ahead, then tell us how it went.' },
 ]
 
 export default function SourcePage() {
@@ -28,8 +28,8 @@ export default function SourcePage() {
   return (
     <>
       <SourceHeader
-        title="Stuck on lab equipment, repairs, supplies or services?"
-        lead="Tell us what you need. We help you look for suppliers and show you plainly what we have checked. Asking for help is free."
+        title="Looking for lab equipment, a repair, supplies or a service?"
+        lead="Tell us what you need. We help you look for a supplier and tell you what we have checked about them. Asking for help is free."
         crumbs={[{ label: 'Source' }]}
       >
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
@@ -105,7 +105,7 @@ export default function SourcePage() {
         </Wrap>
       </section>
 
-      <CtaBand title="Tell us what is holding up your lab.">
+      <CtaBand title="Is your lab waiting for something? Tell us.">
         <ButtonLink href="/source/request" variant="gold">Request help</ButtonLink>
       </CtaBand>
     </>

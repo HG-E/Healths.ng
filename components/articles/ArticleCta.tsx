@@ -15,8 +15,8 @@ const BY_CATEGORY: Record<string, { title: string; body: string; href: string; a
     action: 'See researcher visibility',
   },
   'professional-growth': {
-    title: 'Get recognised for your work',
-    body: 'Apply for a Spotlight, write for us, or join a visibility cohort.',
+    title: 'Let people know about your work',
+    body: 'Apply for a Spotlight, write for us, or join one of our courses.',
     href: '/for-professionals',
     action: 'For health professionals',
   },

@@ -4,7 +4,7 @@ import { ServicePage } from '@/components/sections/ServicePage'
 import { buildMetadata } from '@/lib/utils/seo'
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Conference & Institutional Digital Platforms',
+  title: 'Conference and institution websites',
   description:
     'Conference websites, association and institutional websites, event information platforms and technical support for scientific and professional organisations in Nigeria.',
   path: '/services/conference-institutional-platforms',
@@ -13,23 +13,23 @@ export const metadata: Metadata = buildMetadata({
 export default function ConferencePlatformsPage() {
   return (
     <ServicePage
-      title="Conference & Institutional Digital Platforms"
+      title="Conference and institution websites"
       heroIcon={Landmark}
-      intro="A reliable digital home for your conference, association or institution: programme, speakers, registration, announcements and updates in one accessible place."
+      intro="One website for your conference, association or institution, with the programme, speakers, registration and updates."
       primaryCta={{
-        label: 'Plan Your Conference Website',
+        label: 'Plan your conference website',
         whatsappMessage: 'Hello Healths.ng, I would like to discuss a conference or institutional website.',
       }}
-      featuresTitle="Digital Infrastructure for Events and Organisations"
+      featuresTitle="What we build and look after"
       features={[
-        { icon: CalendarDays, title: 'Conference Websites', description: 'Event details, programme, speakers, abstracts, registration information and announcements, clearly organised.' },
-        { icon: Users, title: 'Association & Society Websites', description: 'Organisation websites with membership information, events, resources and news for professional bodies and scientific societies.' },
-        { icon: FileText, title: 'Event Information Platforms', description: 'Clear pages for venues, accommodation, FAQs and contacts so participants can find answers without chasing your team.' },
+        { icon: CalendarDays, title: 'Conference websites', description: 'Event details, programme, speakers, abstracts, registration information and announcements, clearly organised.' },
+        { icon: Users, title: 'Association and society websites', description: 'Organisation websites with membership information, events, resources and news for professional bodies and scientific societies.' },
+        { icon: FileText, title: 'Information for participants', description: 'Clear pages for venues, accommodation, FAQs and contacts so participants can find answers without chasing your team.' },
         { icon: Server, title: 'Hosting & Deployment', description: 'We set up reliable hosting and take the site live, so your organising team can focus on the event.' },
-        { icon: LifeBuoy, title: 'Technical Support', description: 'Ongoing technical support and updates before, during and after your event.' },
-        { icon: Megaphone, title: 'Digital Communication', description: 'Announcements, graphics and online communication that keep your community informed and engaged.' },
+        { icon: LifeBuoy, title: 'Technical support', description: 'Ongoing technical support and updates before, during and after your event.' },
+        { icon: Megaphone, title: 'Announcements and graphics', description: 'Announcements, graphics and online messages that keep your members up to date.' },
       ]}
-      audienceTitle="For Conferences, Associations and Institutions"
+      audienceTitle="Who this is for"
       audience={[
         'Scientific and medical conferences and symposia',
         'Professional associations and scientific societies',
@@ -43,8 +43,8 @@ export default function ConferencePlatformsPage() {
         href: '/success-stories',
         linkLabel: 'Read the case study',
       }}
-      closingTitle="Planning a Conference or Institutional Platform?"
-      closingSubtitle="Tell us about your event or organisation and we will recommend the right digital platform."
+      closingTitle="Planning a conference or a new website?"
+      closingSubtitle="Tell us about your event or organisation and we will suggest what you need."
     />
   )
 }

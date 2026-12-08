@@ -4,18 +4,18 @@ import { ServicePage } from '@/components/sections/ServicePage'
 import { buildMetadata } from '@/lib/utils/seo'
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Training & Capacity Building',
+  title: 'Training for health professionals',
   description: 'Digital literacy, LinkedIn branding, research visibility, and healthcare marketing training for health professionals in Nigeria.',
   path: '/services/training-capacity-building',
 })
 
 const features = [
-  { icon: Laptop, title: 'Digital Literacy for Healthcare Workers', description: 'Practical workshops on using digital tools effectively, from telemedicine to social media to productivity apps. Online and in-person options available.' },
-  { icon: TrendingUp, title: 'Research Visibility & Publication', description: 'Learn how to amplify your research, build a scholarly profile, use ResearchGate and Google Scholar effectively, and write for health media.' },
-  { icon: Network, title: 'LinkedIn & Personal Branding', description: 'Build a powerful LinkedIn profile, create thought leadership content, and grow your professional network as a health professional.' },
-  { icon: Video, title: 'Healthcare Marketing Training', description: 'Learn how to market your health practice and build a recognisable healthcare brand.' },
-  { icon: Users, title: 'Organizational Capacity Building', description: 'Tailored workshops for health organizations on digital transformation, staff training, and implementing digital tools across departments.' },
-  { icon: GraduationCap, title: 'Custom Training Programs', description: 'We design bespoke training programs for universities, hospitals, and health organizations based on their specific learning objectives.' },
+  { icon: Laptop, title: 'Digital skills for healthcare workers', description: 'Practical workshops on telemedicine, social media and everyday work apps. Online and in-person options available.' },
+  { icon: TrendingUp, title: 'Getting your research seen', description: 'Learn to set up your research profiles on ResearchGate and Google Scholar, and to write for health media.' },
+  { icon: Network, title: 'LinkedIn for health professionals', description: 'Improve your profile, learn what to post and meet more people in your field.' },
+  { icon: Video, title: 'Marketing your practice', description: 'Learn how to tell people about your practice so that they remember it.' },
+  { icon: Users, title: 'Training for organisations', description: 'Workshops that help your departments start using digital tools.' },
+  { icon: GraduationCap, title: 'A course built for you', description: 'We plan a course around what your university, hospital or organisation needs to learn.' },
 ]
 
 const audience = ['Medical doctors, nurses, and pharmacists', 'Early and mid-career health professionals', 'Healthcare students and interns', 'Health department staff', 'Hospital and clinic administrators', 'Health researchers and academics']
@@ -23,16 +23,16 @@ const audience = ['Medical doctors, nurses, and pharmacists', 'Early and mid-car
 export default function TrainingServicePage() {
   return (
     <ServicePage
-      title={"Training & Capacity Building"}
+      title={"Training for health professionals"}
       heroIcon={GraduationCap}
-      intro={"Practical training that gives healthcare professionals and teams the digital, visibility and communication skills they use at work."}
-      primaryCta={{ label: "Ask About Training", whatsappMessage: "Hello Healths.ng, I would like pricing for training for my team or institution." }}
-      secondaryCta={{ label: "See the cohorts", href: "/training" }}
-      featuresTitle={"What We Teach"}
+      intro={"Practical training in digital and communication skills that healthcare staff can use at work."}
+      primaryCta={{ label: "Ask about training", whatsappMessage: "Hello Healths.ng, I would like pricing for training for my team or institution." }}
+      secondaryCta={{ label: "See the courses", href: "/training" }}
+      featuresTitle={"What we teach"}
       features={features}
-      audienceTitle={"For Healthcare Professionals at Every Stage"}
+      audienceTitle={"Who this is for"}
       audience={audience}
-      closingTitle={"Train Yourself or Your Team"}
+      closingTitle={"Training for you or your team"}
       closingSubtitle={"Tell us your role, team size and goals."}
     />
   )

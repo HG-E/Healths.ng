@@ -13,7 +13,7 @@ import { cn } from '@/lib/utils'
 
 export const metadata: Metadata = buildMetadata({
   title: 'Spotlights',
-  description: 'The Nigerian health professionals worth knowing: real stories, in their own words.',
+  description: 'Profiles of Nigerian health professionals, told in their own words.',
   path: '/spotlights',
 })
 
@@ -28,8 +28,8 @@ export default function SpotlightsPage() {
         <Wrap className="grid items-center gap-8 py-8 md:py-[72px] lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
           <div className="flex flex-col items-start gap-5">
           <Eyebrow className="text-brand-gold">Spotlights</Eyebrow>
-          <h1 className={cn(H1, 'max-w-[820px]')}>The Nigerian health professionals worth knowing.</h1>
-          <p className={cn(LEAD, 'max-w-[720px] text-white/90')}>Real stories, in their own words, from licensed professionals across the country.</p>
+          <h1 className={cn(H1, 'max-w-[820px]')}>Meet Nigerian health professionals</h1>
+          <p className={cn(LEAD, 'max-w-[720px] text-white/90')}>Licensed professionals tell their stories in their own words.</p>
           <ButtonLink href="/get-featured?interest=spotlight" variant="gold">Apply to be featured</ButtonLink>
           </div>
           <Scene person="scientist" icons={[Mic, Star]} says="Here is my story." />
@@ -91,7 +91,7 @@ export default function SpotlightsPage() {
         </Wrap>
       </section>
 
-      <CtaBand title="Your work deserves to be seen. Tell us your story.">
+      <CtaBand title="Would you like to be featured? Tell us about your work.">
         <ButtonLink href="/get-featured?interest=spotlight" variant="gold">Apply to be featured</ButtonLink>
       </CtaBand>
 

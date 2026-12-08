@@ -198,7 +198,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               </div>
             )}
             <div className="flex flex-col gap-2.5 rounded-xl border p-5">
-              <b>Get one useful read a week</b>
+              <b>Get a health article by email each week</b>
               <NewsletterForm stacked source="article" />
             </div>
             <div className="flex flex-col items-start gap-1 rounded-xl border p-5 text-[15px]">

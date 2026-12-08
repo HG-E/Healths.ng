@@ -21,7 +21,7 @@ export default function OurWorkPage() {
   const { asmScreenshot, asmResult, asmQuote, asmQuoteBy } = getSiteSettings()
 
   const parts = [
-    { title: 'The need', body: 'A first national scientific conference needed one reliable digital home for the programme, speakers, deadlines, registration and venue information, for people attending in Abuja or online.' },
+    { title: 'The need', body: 'This was a first national scientific conference. People attending in Abuja or online needed one website for the programme, speakers, deadlines, registration and venue.' },
     { title: 'What we did', body: 'Website design, development, hosting, deployment and technical support: themes, programme and speaker pages, abstract submission and registration information, venue, accommodation and FAQ pages.' },
     { title: 'The result', body: asmResult },
   ].filter((p) => p.body)
@@ -32,8 +32,8 @@ export default function OurWorkPage() {
         <Wrap className="grid items-center gap-8 py-8 md:py-[72px] lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
           <div className="flex flex-col items-start gap-5">
           <Eyebrow>Our work</Eyebrow>
-          <h1 className={cn(H1, 'max-w-[820px]')}>Work we are proud of, and the people it served.</h1>
-          <p className={cn(LEAD, 'max-w-[720px] text-brand-slate')}>Real projects, described plainly. We only publish results we can show.</p>
+          <h1 className={cn(H1, 'max-w-[820px]')}>Projects we have done</h1>
+          <p className={cn(LEAD, 'max-w-[720px] text-brand-slate')}>We describe what we did, and we only publish results we can show.</p>
           </div>
           <Scene person="doctor" icons={[Monitor, Landmark]} says="The programme is online!" />
         </Wrap>
@@ -77,8 +77,8 @@ export default function OurWorkPage() {
 
       <section className="bg-brand-off-white" aria-labelledby="more-heading">
         <Wrap className="flex flex-col items-start gap-6 py-9 md:py-[72px]">
-          <h2 id="more-heading" className={H2}>More case studies are on the way</h2>
-          <p className="max-w-[720px] text-[17px] leading-relaxed text-brand-slate">We add each project once the client agrees and we have something real to show. Want yours to be next?</p>
+          <h2 id="more-heading" className={H2}>More projects will be added</h2>
+          <p className="max-w-[720px] text-[17px] leading-relaxed text-brand-slate">We add each project once the client agrees and we have something real to show. Do you have a project in mind?</p>
           <ButtonLink href="/free-review">Get my free review</ButtonLink>
         </Wrap>
       </section>

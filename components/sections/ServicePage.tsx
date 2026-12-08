@@ -49,8 +49,8 @@ export function ServicePage({
   return (
     <>
       <section className="bg-gradient-to-br from-brand-teal-dark to-brand-charcoal text-white">
-        <Wrap className="grid items-center gap-8 py-8 md:py-20 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
-          <div className="flex flex-col items-start gap-5">
+        <Wrap className="grid grid-cols-[minmax(0,1fr)] items-center gap-8 py-8 md:py-20 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
+          <div className="flex min-w-0 flex-col items-start gap-5">
           <Breadcrumbs tone="dark" className="-ml-1" items={[{ label: 'Services', href: '/services' }, { label: title }]} />
           <HeroIcon size={32} className="text-brand-gold" aria-hidden="true" />
           <h1 className={cn(H1, 'max-w-[820px]')}>{title}</h1>
@@ -103,7 +103,7 @@ export function ServicePage({
           </div>
           <div className="flex flex-col items-start gap-4 rounded-2xl border bg-white p-8">
             <Eyebrow>{proof ? 'Our work' : 'Pricing'}</Eyebrow>
-            <h3 className="text-2xl font-bold">{proof?.title ?? 'Scoped to your project'}</h3>
+            <h3 className="text-2xl font-bold">{proof?.title ?? 'Priced for your project'}</h3>
             <p className="leading-relaxed text-brand-slate">
               {proof?.body ?? 'Every project is different. Tell us what you need and we will send a clear proposal.'}
             </p>

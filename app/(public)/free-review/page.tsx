@@ -10,7 +10,7 @@ import { buildMetadata } from '@/lib/utils/seo'
 
 export const metadata: Metadata = buildMetadata({
   title: 'Free Digital Presence Review',
-  description: 'See how patients and partners find your healthcare organisation online, and what to fix first. A free one-page action plan, no obligation.',
+  description: 'See how patients and partners find your healthcare organisation online, and what to fix first. The one-page action plan is free, and you don’t have to hire us.',
   path: '/free-review',
 })
 
@@ -20,8 +20,8 @@ const checks = [
   { title: 'Google search and Maps.', body: 'Do you appear when people look for your service in your city?' },
   { title: 'Your website on a phone.', body: 'Speed, clarity, and whether a visitor can book or call.' },
   { title: 'Social pages.', body: 'Are they active, consistent and professional?' },
-  { title: 'Trust signals.', body: 'Credentials, reviews, named people and clear contact details.' },
-  { title: 'Your first three fixes.', body: 'Ranked by effort and likely effect, in plain language.' },
+  { title: 'Reasons to trust you.', body: 'Credentials, reviews, named people and clear contact details.' },
+  { title: 'Your first three fixes.', body: 'In simple English, ordered by how much work they take and how much they should help.' },
 ]
 
 export default function FreeReviewPage() {
@@ -37,7 +37,7 @@ export default function FreeReviewPage() {
               See how patients and partners find you online, and what to fix first.
             </h1>
             <p className="text-[17px] leading-relaxed text-brand-slate md:text-[19px]">
-              We review your online presence and send a one-page action plan in 2 business days. It is yours to keep, whether or not you work with us.
+              We review your online presence and send a one-page action plan in 2 business days. You keep it even if you don’t hire us.
             </p>
           </div>
 

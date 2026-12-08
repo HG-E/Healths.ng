@@ -17,7 +17,7 @@ const interests = {
   spotlight: 'A Spotlight profile',
   contributor: 'Writing for Healths.ng',
   reviewer: 'Joining the reviewer panel',
-  training: 'Training and cohorts',
+  training: 'Training courses',
 }
 
 interface PageProps {

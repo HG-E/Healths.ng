@@ -10,7 +10,7 @@ import { buildMetadata } from '@/lib/utils/seo'
 
 export const metadata: Metadata = buildMetadata({
   title: 'Contact',
-  description: 'Talk to a real person at Healths.ng about an article, a Spotlight, training or a project. We reply within 24 business hours.',
+  description: 'Contact Healths.ng about an article, a Spotlight, training or a project. We reply within 24 business hours.',
   path: '/contact',
 })
 
@@ -29,7 +29,7 @@ export default function ContactPage() {
         <Wrap className="grid items-start gap-10 py-10 md:py-[72px] lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)] lg:gap-16">
           <div className="flex flex-col gap-6">
             <Eyebrow>Contact</Eyebrow>
-            <h1 className="font-display text-[32px] font-extrabold leading-[1.12] md:text-[46px]">Talk to a real person.</h1>
+            <h1 className="font-display text-[32px] font-extrabold leading-[1.12] md:text-[46px]">Contact us</h1>
             <p className="text-[17px] leading-relaxed text-brand-slate md:text-[19px]">
               Questions about an article, a Spotlight, training or a project? Write to us. We reply within 24 business hours.
             </p>
@@ -48,7 +48,7 @@ export default function ContactPage() {
               </div>
             ))}
             <p className="rounded-xl bg-brand-teal-50 p-5 text-[15px] leading-relaxed text-brand-slate">
-              <b className="text-brand-teal-dark">Running a healthcare organisation?</b> The fastest start is our{' '}
+              <b className="text-brand-teal-dark">Running a healthcare organisation?</b> The quickest way to start is our{' '}
               <Link href="/free-review" className={TEXT_LINK}>free Digital Presence Review</Link>.
             </p>
             <Scene person="nurse" icons={[MessageCircle, Mail]} says="Hello! How can we help?" className="hidden lg:block" />
@@ -74,7 +74,7 @@ export default function ContactPage() {
       <section id="booking" className="scroll-mt-6" aria-labelledby="booking-heading">
         <div className="mx-auto flex max-w-[760px] flex-col gap-4 px-5 py-9 md:py-20">
           <h2 id="booking-heading" className={H2}>Book a free discovery call</h2>
-          <p className="text-brand-slate">30 minutes. No commitment. A conversation about your goals.</p>
+          <p className="text-brand-slate">A 30-minute conversation about what you want to do. You don’t have to hire us.</p>
           <div className="rounded-2xl border p-6 md:p-8">
             <BookingForm />
           </div>

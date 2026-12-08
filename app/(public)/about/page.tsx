@@ -13,7 +13,7 @@ import { cn } from '@/lib/utils'
 
 export const metadata: Metadata = buildMetadata({
   title: 'About, Reviewers and Editorial Policy',
-  description: 'Healths.ng Media Limited publishes health information for Nigerians and gives the professionals behind it the visibility they have earned.',
+  description: 'Healths.ng Media Limited publishes health information for Nigerians and helps health professionals become easier to find.',
   path: '/about',
 })
 
@@ -62,9 +62,9 @@ export default async function AboutPage() {
         <Wrap className="grid items-center gap-8 py-8 md:py-20 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
           <div className="flex flex-col items-start gap-5">
           <Eyebrow className="text-brand-teal-dark">About Healths.ng</Eyebrow>
-          <h1 className={cn(H1, 'max-w-[860px]')}>Reliable health knowledge, and the professionals behind it.</h1>
+          <h1 className={cn(H1, 'max-w-[860px]')}>Who we are and how we work</h1>
           <p className={cn(LEAD, 'max-w-[760px] text-brand-slate')}>
-            Many Nigerians get health information from forwarded messages, and many qualified professionals are invisible online. Healths.ng exists to fix both: publish information people can trust, and give the professionals who write and review it the visibility they have earned.
+            Many Nigerians get health information from forwarded messages, and many qualified professionals are hard to find online. We started Healths.ng to publish clear health information, and to help the people who write and review it get known.
           </p>
           </div>
           <Scene person="nurse" icons={[BookOpen, ShieldCheck]} says="Who wrote this?" />
@@ -74,7 +74,7 @@ export default async function AboutPage() {
       <section>
         <Wrap className="reveal-group grid gap-6 py-14 md:grid-flow-col md:auto-cols-fr md:py-20">
           {[
-            { title: 'Mission', body: 'Make health knowledge accessible and actionable for Nigerians, and equip professionals with the digital tools to be found.' },
+            { title: 'Mission', body: 'To help Nigerians understand and use health information, and to give professionals the digital tools to be found.' },
             { title: 'Our story', body: settings.ourStory },
             { title: 'Registered in Nigeria', body: `${SITE.name} · CAC RC ${SITE.cac}.` },
           ]
@@ -160,7 +160,7 @@ export default async function AboutPage() {
             className="py-2"
             steps={[
               { icon: PenLine, title: 'A named author', body: 'Every article says who wrote it.' },
-              { icon: UserRound, title: 'Named review', body: 'When a named professional has also reviewed it, their name appears.' },
+              { icon: UserRound, title: 'Named review', body: 'If a professional has also reviewed it, we show their name.' },
               { icon: CalendarCheck, title: 'Look for the badge', body: 'It carries the review date. No badge means no named review.' },
             ]}
           />

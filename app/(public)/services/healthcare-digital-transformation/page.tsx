@@ -4,42 +4,42 @@ import { ServicePage } from '@/components/sections/ServicePage'
 import { buildMetadata } from '@/lib/utils/seo'
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Healthcare Digital Presence',
-  description: 'Professional websites, Google Business optimization, social media management, and digital marketing for clinics, hospitals, and health professionals in Nigeria.',
+  title: 'Healthcare websites',
+  description: 'Websites, Google listings, social media and online adverts for clinics, hospitals and health professionals in Nigeria.',
   path: '/services/healthcare-digital-transformation',
 })
 
 const features = [
-  { icon: Globe, title: 'Website Design & Development', description: 'Professional, mobile-first websites built for clinics, hospitals, and health practices. SEO-optimized and patient-friendly.' },
-  { icon: MapPin, title: 'Google My Business Optimization', description: 'Get found by patients searching for healthcare services near them. We set up and optimize your Google Business profile.' },
-  { icon: Share2, title: 'Healthcare Social Media Management', description: 'Consistent, professional social media content that builds trust and grows your patient community on Facebook, Instagram, and LinkedIn.' },
-  { icon: BarChart2, title: 'Digital Marketing Campaigns', description: 'Targeted Google and Facebook ads that help patients find your practice.' },
-  { icon: Calendar, title: 'Online Appointment Booking', description: 'Add online booking to your website so patients can request appointments.' },
-  { icon: Monitor, title: 'Healthcare SEO', description: 'Work on your pages and listings so people searching in your area can find you.' },
+  { icon: Globe, title: 'Website design', description: 'Websites for clinics, hospitals and practices that work well on phones, are easy for patients to use and can be found on Google.' },
+  { icon: MapPin, title: 'Google Business Profile', description: 'We set up and improve your profile, so patients searching nearby can find you.' },
+  { icon: Share2, title: 'Social media', description: 'Regular posts on Facebook, Instagram and LinkedIn that keep patients informed.' },
+  { icon: BarChart2, title: 'Online adverts', description: 'Google and Facebook adverts shown to people who may need your services.' },
+  { icon: Calendar, title: 'Online appointment booking', description: 'Add online booking to your website so patients can request appointments.' },
+  { icon: Monitor, title: 'Search results', description: 'Work on your pages and listings so people searching in your area can find you.' },
 ]
 
 const audience = [
   'Private clinics and specialist practices',
-  'Hospitals and health centers',
+  'Hospitals and health centres',
   'Pharmacies and pharmaceutical companies',
   'Dental, eye care, and specialist clinics',
   'Individual doctors, nurses, and health professionals',
-  'Health NGOs and public health organizations',
+  'Health NGOs and public health organisations',
 ]
 
 export default function HealthcareDigitalPage() {
   return (
     <ServicePage
-      title={"Healthcare Digital Presence"}
+      title={"Healthcare websites"}
       heroIcon={Monitor}
-      intro={"Websites and online visibility for hospitals, clinics, laboratories and healthcare businesses, built by people who understand healthcare."}
-      primaryCta={{ label: "Discuss Your Digital Presence", whatsappMessage: "Hello Healths.ng, I would like pricing for a healthcare website and digital presence project." }}
+      intro={"We build websites for hospitals, clinics, laboratories and healthcare businesses, and help people find them online."}
+      primaryCta={{ label: "Talk to us about your website", whatsappMessage: "Hello Healths.ng, I would like pricing for a healthcare website and digital presence project." }}
       secondaryCta={{ label: "Get a free review", href: "/free-review" }}
-      featuresTitle={"A Complete Digital Presence for Your Healthcare Practice"}
+      featuresTitle={"What we can set up for you"}
       features={features}
-      audienceTitle={"Built for Healthcare Organisations"}
+      audienceTitle={"Who this is for"}
       audience={audience}
-      closingTitle={"Ready to Be Found Online?"}
+      closingTitle={"Do you want people to find you online?"}
       closingSubtitle={"Start with a free review of how you look online, or book a short call."}
     />
   )

@@ -4,35 +4,35 @@ import { ServicePage } from '@/components/sections/ServicePage'
 import { buildMetadata } from '@/lib/utils/seo'
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Health Media & Content Creation',
-  description: 'Professional health articles, awareness campaigns, infographics, and email newsletters for healthcare organizations in Nigeria.',
+  title: 'Health content writing',
+  description: 'Health articles, awareness campaigns, infographics and email newsletters for healthcare organisations in Nigeria.',
   path: '/services/health-media-content',
 })
 
 const features = [
-  { icon: PenLine, title: 'Health Blog Articles & Copywriting', description: 'Search-friendly articles in plain language, with sources, that help your audience understand.' },
-  { icon: Megaphone, title: 'Awareness Campaign Content', description: 'Campaigns around health days, seasonal health issues and public health priorities, designed to prompt action.' },
-  { icon: ImageIcon, title: 'Infographics & Educational Materials', description: 'Clear infographics that simplify health information for patients, students and the public.' },
-  { icon: Share, title: 'Social Media Health Content', description: 'Consistent content calendars with health posts, tips and stories.' },
-  { icon: Mail, title: 'Email Newsletters', description: 'Regular newsletters that keep patients, subscribers and partners informed.' },
-  { icon: Newspaper, title: 'Press Releases & Media Outreach', description: 'Prepare and pitch your health news, research and announcements to media outlets.' },
+  { icon: PenLine, title: 'Articles and copywriting', description: 'Articles in simple English, with sources, written so people can find them on Google.' },
+  { icon: Megaphone, title: 'Awareness campaigns', description: 'Campaigns around health days, seasonal health issues and public health priorities, written to get people to act.' },
+  { icon: ImageIcon, title: 'Infographics and teaching materials', description: 'Pictures and charts that explain health information to patients, students and the public.' },
+  { icon: Share, title: 'Social media posts', description: 'A posting schedule with health tips and stories.' },
+  { icon: Mail, title: 'Email newsletters', description: 'Regular newsletters that keep patients, subscribers and partners informed.' },
+  { icon: Newspaper, title: 'Press releases', description: 'Prepare and pitch your health news, research and announcements to media outlets.' },
 ]
 
-const audience = ['Health NGOs and public health organizations', 'Hospitals and clinics with online presence', 'Health startups and digital health companies', 'Research institutions and universities', 'Pharmaceutical and medical device companies', 'Individual health professionals and bloggers']
+const audience = ['Health NGOs and public health organisations', 'Hospitals and clinics with online presence', 'Health startups and digital health companies', 'Research institutions and universities', 'Pharmaceutical and medical device companies', 'Individual health professionals and bloggers']
 
 export default function HealthMediaPage() {
   return (
     <ServicePage
-      title={"Health Media & Content"}
+      title={"Health content"}
       heroIcon={Newspaper}
-      intro={"Health articles, awareness campaigns, infographics and newsletters, written in plain language."}
-      primaryCta={{ label: "Discuss Your Content", whatsappMessage: "Hello Healths.ng, I would like pricing for health media and content services." }}
+      intro={"Health articles, campaigns, infographics and newsletters in simple English."}
+      primaryCta={{ label: "Talk to us about your content", whatsappMessage: "Hello Healths.ng, I would like pricing for health media and content services." }}
       secondaryCta={{ label: "Read our articles", href: "/articles" }}
-      featuresTitle={"What We Create"}
+      featuresTitle={"What we write and design"}
       features={features}
-      audienceTitle={"For Organisations With Something to Explain"}
+      audienceTitle={"Who this is for"}
       audience={audience}
-      closingTitle={"Tell Your Health Story"}
+      closingTitle={"What do you need written?"}
       closingSubtitle={"Tell us who you need to reach and what they should understand."}
     />
   )

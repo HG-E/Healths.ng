@@ -8,7 +8,7 @@ export const metadata: Metadata = buildMetadata({ title: 'Review a supplier', de
 export default function ReviewPage() {
   return (
     <>
-      <SourceHeader title="Review your supplier" lead="Your honest answer helps the next lab." crumbs={[{ label: 'Source', href: '/source' }, { label: 'Review' }]} />
+      <SourceHeader title="Review your supplier" lead="Your answer will help other laboratories choose." crumbs={[{ label: 'Source', href: '/source' }, { label: 'Review' }]} />
       <div className="mx-auto max-w-[680px] px-4 py-8 md:py-12">
         <ReviewPanel />
       </div>

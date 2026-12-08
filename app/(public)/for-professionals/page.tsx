@@ -12,16 +12,16 @@ import { cn } from '@/lib/utils'
 
 export const metadata: Metadata = buildMetadata({
   title: 'For Health Professionals',
-  description: 'Doctors, nurses, pharmacists, lab scientists and researchers: get featured, build a credible online presence, and be found.',
+  description: 'Doctors, nurses, pharmacists, lab scientists and researchers: apply to be featured, or learn how to present your work online.',
   path: '/for-professionals',
 })
 
 export const revalidate = 3600
 
 const ways = [
-  { icon: Star, title: 'Get a Spotlight', body: 'A published profile on Healths.ng with your story, specialty and checked registration, shared to our readers and newsletter.', href: '/get-featured?interest=spotlight', action: 'Apply for a Spotlight' },
-  { icon: GraduationCap, title: 'Learn visibility', body: 'Cohorts on LinkedIn branding, research visibility and healthcare marketing, taught by practitioners.', href: '/training', action: 'See the cohorts' },
-  { icon: PenLine, title: 'Write for us', body: 'Contribute a bylined article or serve as a reviewer. Your credentials appear on every piece you touch.', href: '/get-featured?interest=contributor', action: 'Become a contributor' },
+  { icon: Star, title: 'Get a Spotlight', body: 'A profile on Healths.ng about you and your specialty, with your registration checked. We share it with our readers and in our newsletter.', href: '/get-featured?interest=spotlight', action: 'Apply for a Spotlight' },
+  { icon: GraduationCap, title: 'Take a course', body: 'Courses on LinkedIn, research profiles and healthcare marketing, taught by people who do this work.', href: '/training', action: 'See the courses' },
+  { icon: PenLine, title: 'Write for us', body: 'Write an article or review one. Your name and credentials appear on it.', href: '/get-featured?interest=contributor', action: 'Become a contributor' },
 ]
 
 const SECTION = 'flex flex-col gap-8 py-9 md:py-[88px]'
@@ -36,9 +36,9 @@ export default function ForProfessionalsPage() {
         <Wrap className={'grid items-center gap-4 lg:gap-10 py-8 md:py-[88px] lg:grid-cols-2 lg:gap-14'}>
           <div className="flex max-w-[760px] flex-col gap-5">
             <Eyebrow className="text-brand-gold">For licensed health professionals</Eyebrow>
-            <h1 className={H1}>Your expertise deserves to be found.</h1>
+            <h1 className={H1}>Make your work easier to find</h1>
             <p className={cn(LEAD, 'text-white/90')}>
-              Doctors, nurses, pharmacists, lab scientists and researchers: get featured, build a credible online presence, and be found by the patients and partners looking for you.
+              Doctors, nurses, pharmacists, lab scientists and researchers: apply to be featured, or learn how to present your work online.
             </p>
             <div className="cta-row">
               <ButtonLink href="/get-featured" variant="gold">Apply to be featured</ButtonLink>
@@ -61,14 +61,14 @@ export default function ForProfessionalsPage() {
               )}
             </Link>
           ) : (
-            <Scene person="doctor" icons={[Star, BadgeCheck]} says="Let them find you." className="order-first max-w-[220px] sm:max-w-[320px] lg:order-none" />
+            <Scene person="doctor" icons={[Star, BadgeCheck]} says="I want people to find my work." className="order-first max-w-[220px] sm:max-w-[320px] lg:order-none" />
           )}
         </Wrap>
       </section>
 
       <section aria-labelledby="ways-heading">
         <Wrap className={SECTION}>
-          <h2 id="ways-heading" className={H2}>Three ways in</h2>
+          <h2 id="ways-heading" className={H2}>Three ways to take part</h2>
           <div className="reveal-group grid gap-6 md:grid-cols-3">
             {ways.map(({ icon: Icon, title, body, href, action }) => (
               <div key={title} className="flex flex-col gap-3 rounded-2xl border p-7">
@@ -92,7 +92,7 @@ export default function ForProfessionalsPage() {
         </Wrap>
       </section>
 
-      <CtaBand title="Ready to be seen for the work you do?">
+      <CtaBand title="Would you like us to feature your work?">
         <ButtonLink href="/get-featured" variant="gold">Apply to be featured</ButtonLink>
       </CtaBand>
     </>

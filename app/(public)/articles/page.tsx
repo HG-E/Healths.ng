@@ -69,7 +69,7 @@ export default async function ArticlesPage({ searchParams }: ArticlesPageProps) 
         <Wrap className="grid grid-cols-[minmax(0,1fr)] items-center gap-8 py-8 md:py-[72px] lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
           <div className="flex min-w-0 flex-col items-start gap-5">
           <Eyebrow>Health articles</Eyebrow>
-          <h1 className={cn(H1, 'max-w-[820px]')}>Health answers you can trust, in plain language.</h1>
+          <h1 className={cn(H1, 'max-w-[820px]')}>Find answers about your health</h1>
           <p className={cn(LEAD, 'max-w-[720px] text-brand-slate')}>
             Each article names its author. Where a professional has reviewed it, their name appears too.
           </p>
@@ -90,7 +90,7 @@ export default async function ArticlesPage({ searchParams }: ArticlesPageProps) 
             })}
           </nav>
           </div>
-          <Scene person="nurse" icons={[BookOpen, Search]} says="What is on your mind?" className="hidden lg:block" />
+          <Scene person="nurse" icons={[BookOpen, Search]} says="What would you like to know?" className="hidden lg:block" />
         </Wrap>
       </section>
 
@@ -150,7 +150,7 @@ export default async function ArticlesPage({ searchParams }: ArticlesPageProps) 
         </Wrap>
       </section>
 
-      <CtaBand title="Have something to teach? Write or review for Healths.ng.">
+      <CtaBand title="Are you a health professional? Write or review articles for us.">
         <ButtonLink href="/get-featured?interest=contributor" variant="gold">Become a contributor</ButtonLink>
       </CtaBand>
 

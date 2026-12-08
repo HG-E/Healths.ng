@@ -24,19 +24,19 @@ const lines = [
   { href: '/services/professional-researcher-visibility', title: 'Professional and researcher visibility', body: 'LinkedIn, ORCID, research profiles' },
   { href: '/services/conference-institutional-platforms', title: 'Conference and institutional platforms', body: 'Event and association websites' },
   { href: '/services/health-media-content', title: 'Health media and content', body: 'Articles, campaigns and newsletters' },
-  { href: '/services/training-capacity-building', title: 'Training and capacity building', body: 'Cohorts and in-house sessions' },
+  { href: '/services/training-capacity-building', title: 'Training and capacity building', body: 'Courses, public or for your staff' },
   { href: '/services/brand-media-consulting', title: 'Brand and media consulting', body: 'Positioning, campaigns and media relations' },
 ]
 
 const plans = [
   {
     name: 'Starter',
-    tagline: 'For a clinic or practice getting properly online.',
+    tagline: 'For a clinic or practice that needs the basics online.',
     features: ['Five-page website, built in month one', 'Google Business Profile management', 'Three social posts a week', 'Monthly analytics report', 'Email and WhatsApp support'],
   },
   {
     name: 'Growth',
-    tagline: 'For organisations that want steady patient and partner enquiries.',
+    tagline: 'For organisations that want more enquiries from patients and partners.',
     features: ['Everything in Starter', 'Two SEO articles a month', 'Bi-monthly patient newsletter', 'Facebook and Google Ads management (ad budget billed separately)', 'Bi-weekly strategy calls', 'Quarterly competitor report'],
     highlight: true,
   },
@@ -48,8 +48,8 @@ const plans = [
 ]
 
 const training = [
-  { name: 'Individual enrolment', body: 'Scheduled cohorts: LinkedIn branding, digital literacy, research visibility' },
-  { name: 'Group cohort', body: 'Teams of 5 to 15, with a resource pack' },
+  { name: 'Individual enrolment', body: 'Courses on set dates: LinkedIn, digital skills, research profiles' },
+  { name: 'Group course', body: 'Teams of 5 to 15, with a resource pack' },
   { name: 'In-house training', body: 'Full day at your facility, customised' },
 ]
 
@@ -84,7 +84,7 @@ export default function ServicesPage() {
         <Wrap className="grid items-center gap-8 py-8 md:py-20 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
           <div className="flex flex-col items-start gap-5">
           <Eyebrow className="text-brand-gold">Healths.ng Services</Eyebrow>
-          <h1 className={cn(H1, 'max-w-[820px]')}>Be easy to find. Be easy to trust.</h1>
+          <h1 className={cn(H1, 'max-w-[820px]')}>Help for health organisations that want to be found online</h1>
           <p className={cn(LEAD, 'max-w-[680px] text-white/90')}>
             Digital presence, content and training for hospitals, laboratories, researchers, associations and health-tech founders, from the team behind Healths.ng.
           </p>
@@ -146,7 +146,7 @@ export default function ServicesPage() {
         <Wrap className={SECTION}>
           <div className="flex flex-col gap-2">
             <h2 id="process-heading" className={H2}>What working with us looks like</h2>
-            <p className="max-w-[720px] text-[17px] leading-relaxed text-brand-slate">You always know what is happening, what it costs, and what changed because of it.</p>
+            <p className="max-w-[720px] text-[17px] leading-relaxed text-brand-slate">We tell you what we are doing, what it costs and what has changed.</p>
           </div>
           <Steps steps={workingSteps} />
         </Wrap>
@@ -157,7 +157,7 @@ export default function ServicesPage() {
           <div className="flex flex-col gap-4">
             <h2 className={H2}>Training</h2>
             {training.map((t) => <QuoteRow key={t.name} {...t} />)}
-            <Link href="/training" className={ACTION}>See the cohorts →</Link>
+            <Link href="/training" className={ACTION}>See the courses →</Link>
           </div>
           <div className="flex flex-col gap-4">
             <h2 className={H2}>One-time services</h2>
@@ -168,7 +168,7 @@ export default function ServicesPage() {
 
       <section aria-labelledby="faq-heading">
         <div className="mx-auto flex max-w-[880px] flex-col gap-5 px-5 py-14 md:px-8 md:py-20">
-          <h2 id="faq-heading" className={H2}>Plain answers</h2>
+          <h2 id="faq-heading" className={H2}>Common questions</h2>
           {faqs.map(({ q, a }) => (
             <div key={q} className="border-t pt-4">
               <h3 className="font-body font-bold">{q}</h3>

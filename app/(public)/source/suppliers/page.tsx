@@ -7,7 +7,7 @@ import { buildMetadata } from '@/lib/utils/seo'
 
 export const metadata: Metadata = buildMetadata({
   title: 'Laboratory suppliers and service providers',
-  description: 'Search laboratory suppliers, repair engineers and service providers, and see exactly what Healths.ng has checked.',
+  description: 'Search laboratory suppliers, repair engineers and service providers, and see what Healths.ng has checked.',
   path: '/source/suppliers',
 })
 
@@ -24,7 +24,7 @@ export default function SuppliersPage() {
         ) : (
           <div className="mx-auto flex max-w-[640px] flex-col items-center gap-4 py-10 text-center">
             <h2 className={H2}>We are checking our first suppliers.</h2>
-            <p className="leading-relaxed text-brand-slate">We would rather show an empty list than an unchecked one. You can still ask us for help today.</p>
+            <p className="leading-relaxed text-brand-slate">Their profiles will appear here when they are ready. You can still ask us for help today.</p>
             <div className="cta-row justify-center">
               <ButtonLink href="/source/request">Request help</ButtonLink>
               <ButtonLink href="/source/list-your-business" variant="outline">List your business</ButtonLink>
