@@ -10,9 +10,9 @@ export function NewsletterSection() {
           <span className="flex size-14 -rotate-6 items-center justify-center rounded-2xl bg-brand-gold text-brand-charcoal shadow-[0_8px_22px_rgba(26,26,46,0.14)]">
             <Mail size={26} aria-hidden="true" />
           </span>
-          <h2 id="newsletter-heading" className={H2}>One useful health read, every week.</h2>
+          <h2 id="newsletter-heading" className={H2}>Get a health article by email each week</h2>
           <p className="text-[17px] leading-relaxed text-brand-slate">
-            Plain-language health reading in your inbox. No spam. Unsubscribe any time.
+            Written in simple English. We won&apos;t spam you, and you can unsubscribe at any time.
           </p>
         </div>
         <NewsletterForm />

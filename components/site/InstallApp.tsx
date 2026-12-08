@@ -60,8 +60,8 @@ export function InstallApp() {
           <span className="flex size-12 items-center justify-center rounded-2xl bg-brand-gold text-brand-charcoal">
             <Smartphone size={24} aria-hidden="true" />
           </span>
-          <h2 id="install-heading" className="text-[22px] font-extrabold leading-tight">Keep Healths.ng on your home screen</h2>
-          <p className="text-[15px] leading-relaxed text-white/90">Open it like an app, with one tap. No app store needed.</p>
+          <h2 id="install-heading" className="text-[22px] font-extrabold leading-tight">Add Healths.ng to your phone</h2>
+          <p className="text-[15px] leading-relaxed text-white/90">It opens with one tap, like an app, and you don&apos;t need an app store.</p>
           {prompt ? (
             <button type="button" onClick={install} className={cn(BUTTON.gold, 'cursor-pointer gap-2')}>
               <Download size={20} aria-hidden="true" />

@@ -26,17 +26,17 @@ export const metadata: Metadata = { ...home, title: { absolute: 'Healths.ng | Un
 export const revalidate = 60
 
 const paths = [
-  { icon: BookOpen, href: '/articles', label: 'I WANT HEALTH ANSWERS', title: 'Read advice you can trust', body: 'Plain-language articles, each with a named author.', action: 'Browse articles' },
-  { icon: Stethoscope, href: '/for-professionals', label: "I'M A HEALTH PROFESSIONAL", title: 'Get recognised for your work', body: 'Be featured, review articles, or learn to build your name online.', action: 'Apply to be featured' },
-  { icon: Building2, href: '/free-review', label: 'I RUN A HEALTHCARE ORGANISATION', title: 'Get found by more patients and partners', body: 'Start with a free review of how you look online. No cost, no obligation.', action: 'Get my free review', highlight: true },
+  { icon: BookOpen, href: '/articles', label: 'I WANT HEALTH ANSWERS', title: 'Read about your health', body: 'Simple articles, with the author’s name on each one.', action: 'Browse articles' },
+  { icon: Stethoscope, href: '/for-professionals', label: "I'M A HEALTH PROFESSIONAL", title: 'Let more people know your work', body: 'Apply to be featured, review our articles, or learn to build your name online.', action: 'Apply to be featured' },
+  { icon: Building2, href: '/free-review', label: 'I RUN A HEALTHCARE ORGANISATION', title: 'Help patients and partners find you', body: 'We start with a free look at how you appear online. You don’t have to hire us.', action: 'Get my free review', highlight: true },
 ]
 
 const services = [
-  { icon: Monitor, href: '/services/healthcare-digital-transformation', title: 'Be found by patients', body: 'Website, Google listing and social pages that bring enquiries' },
-  { icon: User, href: '/services/professional-researcher-visibility', title: 'Be known as the expert', body: 'LinkedIn, ORCID and research profiles for professionals' },
-  { icon: Landmark, href: '/services/conference-institutional-platforms', title: 'Run your event online', body: 'Conference and institution websites, built, hosted, launched' },
-  { icon: Newspaper, href: '/services/health-media-content', title: 'Publish content people trust', body: 'Articles and newsletters in your voice' },
-  { icon: GraduationCap, href: '/services/training-capacity-building', title: 'Train your team', body: 'Digital skills cohorts and in-house sessions' },
+  { icon: Monitor, href: '/services/healthcare-digital-transformation', title: 'Website and Google listing', body: 'Plus social pages, so patients can find and contact you' },
+  { icon: User, href: '/services/professional-researcher-visibility', title: 'Professional profiles', body: 'LinkedIn, ORCID and other research profiles' },
+  { icon: Landmark, href: '/services/conference-institutional-platforms', title: 'Conference websites', body: 'For events and institutions. We build, host and launch them' },
+  { icon: Newspaper, href: '/services/health-media-content', title: 'Health content', body: 'Articles and newsletters written in your voice' },
+  { icon: GraduationCap, href: '/services/training-capacity-building', title: 'Train your team', body: 'Digital skills courses, open or just for your staff' },
 ]
 
 const topicIcons: Record<string, typeof HeartPulse> = {
@@ -48,21 +48,21 @@ const topicIcons: Record<string, typeof HeartPulse> = {
 }
 
 const standards = [
-  { icon: PenLine, title: 'Named authors', body: 'Every article says who wrote it. Named review is shown with a badge.' },
-  { icon: BadgeCheck, title: 'Licences checked', body: 'We check a professional’s licence before publishing their Spotlight.' },
-  { icon: Megaphone, title: 'Paid features labelled', body: 'Any paid feature is marked Sponsored.' },
-  { icon: ShieldCheck, title: 'No advertising cookies', body: 'We do not use advertising or retargeting cookies.' },
+  { icon: PenLine, title: 'Named authors', body: 'Each article tells you who wrote it. If a professional has reviewed it, you’ll see a badge.' },
+  { icon: BadgeCheck, title: 'Licences checked', body: 'We check a professional’s licence before we publish their Spotlight.' },
+  { icon: Megaphone, title: 'Paid features labelled', body: 'If someone paid for a feature, we mark it Sponsored.' },
+  { icon: ShieldCheck, title: 'No advertising cookies', body: 'We don’t use advertising or retargeting cookies.' },
   { icon: Building2, title: 'Registered in Nigeria', body: `${SITE.name}, CAC RC ${SITE.cac}.` },
-  { icon: Mail, title: 'Corrections welcome', body: `Spotted an error? Write to ${SITE.email}.` },
+  { icon: Mail, title: 'Corrections welcome', body: `Found a mistake? Email ${SITE.email}.` },
 ]
 
 const faqs = [
-  { q: 'Who writes the articles?', a: 'Every article names its author. When a named professional has also reviewed it, their name and the review date appear on the article. An article without that badge has not been through named review.' },
-  { q: 'Can an article replace seeing a health professional?', a: 'No. Our content is for information. For diagnosis or treatment, see a licensed professional. In an emergency, go to the nearest health facility.' },
-  { q: 'Is the Digital Presence Review really free?', a: 'Yes, with no obligation. We send a one-page action plan in 2 business days, and it is yours to keep.' },
-  { q: 'How do I get featured?', a: 'Apply with your registration details. We check your licence with your professional body, interview you, and you approve the draft before it is published.' },
+  { q: 'Who writes the articles?', a: 'Each article shows the author’s name. If a professional has also reviewed it, you’ll see their name and the review date. No badge means it has not had that review.' },
+  { q: 'Can an article replace seeing a health professional?', a: 'No. Our articles give information only. For a diagnosis or treatment, see a licensed professional. In an emergency, go to the nearest health facility.' },
+  { q: 'Is the Digital Presence Review really free?', a: 'Yes, and you don’t have to hire us. We send a one-page action plan in 2 business days, and you keep it.' },
+  { q: 'How do I get featured?', a: 'Send us your registration details. We check your licence with your professional body and interview you. Nothing is published until you approve the draft.' },
   { q: 'What do services cost?', a: 'Ask us for pricing on WhatsApp or book a free discovery call. Monthly plans run month-to-month after a 3-month minimum.' },
-  { q: 'How fast do you reply?', a: 'Within 24 business hours.' },
+  { q: 'How fast do you reply?', a: 'We reply within 24 business hours.' },
 ]
 
 const SECTION = 'py-9 md:py-24'
@@ -98,7 +98,7 @@ export default async function HomePage() {
 
       <section aria-labelledby="paths-heading">
         <Wrap className="flex flex-col gap-3.5 pb-6 pt-6 md:gap-5 md:pb-10 md:pt-14">
-          <h2 id="paths-heading" className="font-display text-2xl font-extrabold md:text-[30px]">Start where you are</h2>
+          <h2 id="paths-heading" className="font-display text-2xl font-extrabold md:text-[30px]">What brings you here?</h2>
           <div className="reveal-group grid gap-3 md:grid-cols-3 md:gap-5">
             {paths.map(({ icon: Icon, href, label, title, body, action, highlight }) => (
               <Link
@@ -127,8 +127,8 @@ export default async function HomePage() {
           <div className="reveal flex flex-col items-start justify-between gap-5 rounded-2xl bg-brand-teal-dark p-6 text-white md:flex-row md:items-center md:p-8">
             <div className="flex max-w-[680px] flex-col gap-2">
               <Eyebrow className="text-brand-gold-light">New: Healths.ng Source</Eyebrow>
-              <h2 id="source-heading" className="font-display text-[22px] font-extrabold leading-tight md:text-[28px]">Stuck on lab equipment, repairs or supplies?</h2>
-              <p className="leading-relaxed text-white/90">Tell us what you need. Asking for help is free, and we show plainly what we have checked.</p>
+              <h2 id="source-heading" className="font-display text-[22px] font-extrabold leading-tight md:text-[28px]">Looking for lab equipment, supplies or someone to do a repair?</h2>
+              <p className="leading-relaxed text-white/90">Tell us what you need. It costs nothing to ask, and when we list a supplier you can see what we checked.</p>
             </div>
             <div className="cta-row">
               <ButtonLink href="/source/request" variant="gold">Request help</ButtonLink>
@@ -143,7 +143,7 @@ export default async function HomePage() {
           <Wrap className="flex flex-wrap items-center justify-between gap-5 py-7">
             <p className="flex items-center gap-3.5 text-[17px] font-bold text-brand-teal-dark">
               <ShieldCheck size={24} className="shrink-0" aria-hidden="true" />
-              Reviewed articles carry the reviewer&apos;s name.
+              When a professional reviews an article, we show their name.
             </p>
             <div className="flex flex-wrap items-center gap-3">
               {reviewers.map((r) => (
@@ -151,7 +151,7 @@ export default async function HomePage() {
                   {r.name}{r.credential && `, ${r.credential}`}
                 </span>
               ))}
-              <Link href="/about#reviewers" className={`${ACTION} py-2`}>Meet the reviewers and our editorial policy</Link>
+              <Link href="/about#reviewers" className={`${ACTION} py-2`}>Our reviewers and editorial policy</Link>
             </div>
           </Wrap>
         </section>
@@ -203,9 +203,9 @@ export default async function HomePage() {
           )}
           <div className="flex max-w-[720px] flex-col gap-3.5 md:gap-5">
             <Eyebrow>For health professionals</Eyebrow>
-            <h2 id="pros-heading" className={H2}>Your expertise deserves to be found.</h2>
+            <h2 id="pros-heading" className={H2}>Make your work easier to find</h2>
             <p className="text-[17px] leading-relaxed text-brand-slate md:text-lg">
-              Get a Spotlight profile, learn to build your LinkedIn and research presence, and be visible to the people looking for you.
+              Apply for a Spotlight profile, or join our training to improve your LinkedIn and research profiles.
             </p>
             {spotlight && (
               <Link href={`/spotlights/${spotlight.slug}`} className="flex flex-col gap-1.5 rounded-xl border bg-white p-5 hover:border-brand-teal">
@@ -226,9 +226,9 @@ export default async function HomePage() {
         <Wrap className={cn(SECTION, 'flex flex-col gap-5 md:gap-8')}>
           <div className="flex max-w-[720px] flex-col gap-2.5">
             <Eyebrow>Healths.ng Services</Eyebrow>
-            <h2 id="services-heading" className={H2}>Get found by the patients and partners looking for you.</h2>
+            <h2 id="services-heading" className={H2}>Websites, content and training for health organisations</h2>
             <p className="text-[17px] leading-relaxed text-brand-slate md:text-lg">
-              We run a Nigerian health publication, so we know what earns trust. We build the same for hospitals, laboratories, researchers and associations.
+              We publish health articles ourselves. We also build websites and run training for hospitals, laboratories, researchers and associations.
             </p>
           </div>
           <div className="reveal-group grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-5">
@@ -248,9 +248,9 @@ export default async function HomePage() {
           </div>
           <div className="reveal flex flex-wrap items-center justify-between gap-6 rounded-2xl bg-brand-teal p-6 text-white md:p-8">
             <div className="flex max-w-[680px] flex-col gap-2">
-              <h3 className="text-[22px] font-bold leading-tight md:text-[26px]">Not sure where to start? Get a free Digital Presence Review.</h3>
+              <h3 className="text-[22px] font-bold leading-tight md:text-[26px]">Not sure what you need? Start with a free Digital Presence Review.</h3>
               <p className="leading-relaxed text-white/90">
-                We check how you appear on Google, your website, your social pages and your trust signals, then send a one-page plan in 2 business days.
+                We look at your Google listing, website and social pages, and whether people can see a reason to trust you. You get a one-page plan in 2 business days.
               </p>
             </div>
             <div className="cta-row">
@@ -272,7 +272,7 @@ export default async function HomePage() {
             <span className="text-xs font-bold tracking-[0.08em] text-brand-gold">CONFERENCE PLATFORM</span>
             <span className="font-display text-[22px] font-bold leading-tight md:text-[26px]">{ASM.name}</span>
             <span className="leading-relaxed text-[#d4d4e0]">
-              Website design, development, hosting and deployment for the first ASM Nigeria Conference in Abuja. Healths.ng was Digital Media Partner.
+              We designed, built, hosted and launched the website for the first ASM Nigeria Conference in Abuja, as its Digital Media Partner.
             </span>
             <span className="font-bold text-brand-gold">Read the case study</span>
           </Link>
@@ -304,7 +304,7 @@ export default async function HomePage() {
         <Wrap className={cn(SECTION, 'flex flex-col gap-5 md:gap-8')}>
           <div className="flex max-w-[720px] flex-col gap-2.5">
             <Eyebrow>Our standards</Eyebrow>
-            <h2 id="standards-heading" className={H2}>What you can hold us to.</h2>
+            <h2 id="standards-heading" className={H2}>How we work</h2>
           </div>
           <ul className="reveal-group grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
             {standards.map(({ icon: Icon, title, body }) => (
@@ -325,7 +325,7 @@ export default async function HomePage() {
 
       <section aria-labelledby="faq-heading">
         <div className={cn('mx-auto flex max-w-[880px] flex-col gap-6 px-5 md:px-8', SECTION)}>
-          <h2 id="faq-heading" className={H2}>Questions people ask</h2>
+          <h2 id="faq-heading" className={H2}>Frequently asked questions</h2>
           <div className="flex flex-col gap-3">
             {faqs.map(({ q, a }) => (
               <details key={q} name="faq" className="group rounded-2xl border bg-white open:border-brand-teal">
@@ -338,7 +338,7 @@ export default async function HomePage() {
             ))}
           </div>
           <p className="text-brand-slate">
-            Still unsure? <Link href="/contact" className={TEXT_LINK}>Talk to a real person</Link>.
+            Still have a question? <Link href="/contact" className={TEXT_LINK}>Contact us</Link>.
           </p>
         </div>
       </section>

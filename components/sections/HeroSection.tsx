@@ -39,16 +39,16 @@ export function HeroSection({ reviewer }: { reviewer?: Reviewer }) {
             </span>
           </h1>
           <p className={cn('max-w-[520px] text-[17px] leading-relaxed text-brand-slate md:text-xl', styles.slide)} style={delay('0.08s')}>
-            Clear health answers made for life in Nigeria, from malaria to mental health. Read free, act sooner, and pass it on to someone you love.
+            We explain common health problems, from malaria to depression, in everyday English and with life in Nigeria in mind. Every article is free to read.
           </p>
           <div className={cn('flex flex-col', styles.fade)} style={delay('0.14s')}>
             <ButtonLink href="/articles" variant="gold" className="min-h-[52px] self-start text-base md:text-[17px]">
               Find health answers
             </ButtonLink>
             <p className="pt-2.5 text-sm leading-snug text-brand-slate md:text-[15px]">
-              Run a clinic, lab or practice?{' '}
+              Do you run a clinic, lab or practice? Ask us for a{' '}
               <Link href="/free-review" className="inline-block py-1 font-bold text-brand-teal-dark underline underline-offset-4">
-                Be easier to find: get a free review
+                free review of how you look online
               </Link>
             </p>
           </div>
@@ -56,7 +56,7 @@ export function HeroSection({ reviewer }: { reviewer?: Reviewer }) {
             <SearchForm />
           </div>
           <div className={cn('flex flex-col gap-2.5', styles.fade)} style={delay('0.32s')}>
-            <p id="hero-questions" className="text-sm font-bold text-brand-slate">What&apos;s on your mind today?</p>
+            <p id="hero-questions" className="text-sm font-bold text-brand-slate">Start with a question:</p>
             <ul aria-labelledby="hero-questions" className="flex flex-wrap gap-2">
               {questions.map(({ label, href }) => (
                 <li key={href} className="shrink-0">
