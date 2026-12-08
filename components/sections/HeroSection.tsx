@@ -39,12 +39,18 @@ export function HeroSection({ reviewer }: { reviewer?: Reviewer }) {
             </span>
           </h1>
           <p className={cn('max-w-[520px] text-[17px] leading-relaxed text-brand-slate md:text-xl', styles.slide)} style={delay('0.08s')}>
-            Clear health answers made for life in Nigeria, from malaria to mental health. No jargon, and a named author on every article.
+            Clear health answers made for life in Nigeria, from malaria to mental health. Read free, act sooner, and pass it on to someone you love.
           </p>
           <div className={cn('flex flex-col', styles.fade)} style={delay('0.14s')}>
             <ButtonLink href="/articles" variant="gold" className="min-h-[52px] self-start text-base md:text-[17px]">
               Find health answers
             </ButtonLink>
+            <p className="pt-2.5 text-sm leading-snug text-brand-slate md:text-[15px]">
+              Run a clinic, lab or practice?{' '}
+              <Link href="/free-review" className="inline-block py-1 font-bold text-brand-teal-dark underline underline-offset-4">
+                Be easier to find: get a free review
+              </Link>
+            </p>
           </div>
           <div className={styles.fade} style={delay('0.2s')}>
             <SearchForm />
