@@ -1,0 +1,85 @@
+// Checks the built site: run `npm run build` first.
+import { test, before, after } from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import { startSite } from './server.mjs'
+
+let site
+before(async () => (site = await startSite('start', 3917)))
+after(() => site?.stop())
+
+const get = (path) => fetch(site.url + path, { redirect: 'manual' })
+
+test('main pages load', async () => {
+  const pages = ['/', '/articles', '/about', '/services', '/source', '/source/request', '/spotlights', '/contact', '/free-review', '/get-featured', '/privacy-policy', '/terms']
+  for (const path of pages) {
+    const res = await get(path)
+    assert.equal(res.status, 200, path)
+    assert.match(await res.text(), /<h1[\s>]/, `${path} has no main heading`)
+  }
+})
+
+test('every article loads', async () => {
+  const slugs = fs.readdirSync('content/articles')
+  assert.ok(slugs.length > 0)
+  for (const slug of slugs) assert.equal((await get(`/articles/${slug}`)).status, 200, slug)
+})
+
+test('search engine and share files are served', async () => {
+  for (const path of ['/sitemap.xml', '/robots.txt', '/llms.txt', '/og/default-og.jpg', '/.well-known/security.txt']) {
+    assert.equal((await get(path)).status, 200, path)
+  }
+})
+
+test('the content editor is off on the live site', async () => {
+  for (const path of ['/keystatic', '/keystatic/collection/articles', '/api/keystatic/tree']) {
+    assert.equal((await get(path)).status, 404, path)
+  }
+})
+
+test('security headers are set', async () => {
+  const { headers } = await get('/')
+  assert.equal(headers.get('x-frame-options'), 'DENY')
+  assert.equal(headers.get('x-content-type-options'), 'nosniff')
+  assert.match(headers.get('content-security-policy') ?? '', /frame-ancestors 'none'/)
+})
+
+// One valid submission per form. None of the checks below may reach the email step.
+const person = { fullName: 'Test Person', email: 'test@example.com' }
+const forms = {
+  '/api/contact': (extra) => ({ kind: 'contact', values: { ...person, ...extra } }),
+  '/api/booking': (extra) => ({ ...person, phone: '08000000000', serviceType: 'general', ...extra }),
+  '/api/newsletter': (extra) => ({ email: person.email, ...extra }),
+  '/api/source': (extra) => ({ kind: 'request', values: { ...person, ...extra } }),
+}
+
+// Each call gets its own visitor address, so the rate limit does not interfere.
+let visitor = 0
+const post = (path, body, { origin = site.url, ip = `10.0.0.${++visitor}` } = {}) =>
+  fetch(site.url + path, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-real-ip': ip, ...(origin && { origin }) },
+    body: JSON.stringify(body),
+  })
+
+for (const [path, form] of Object.entries(forms)) {
+  test(`${path} refuses scripts and spam`, async () => {
+    assert.equal((await post(path, form(), { origin: null })).status, 403, 'no origin')
+    assert.equal((await post(path, form(), { origin: 'https://example.com' })).status, 403, 'another site')
+
+    const tooFast = await post(path, form({ elapsed: 200 }))
+    assert.equal(tooFast.status, 400)
+    assert.match((await tooFast.json()).error, /wait a few seconds/)
+
+    // The hidden field is answered with a quiet "success" and nothing is sent.
+    const trapped = await post(path, form({ company_fax: 'x', elapsed: 200 }))
+    assert.equal(trapped.status, 200)
+    assert.deepEqual(await trapped.json(), { success: true })
+  })
+
+  test(`${path} limits repeated attempts`, async () => {
+    const statuses = []
+    for (let i = 0; i < 10; i++) statuses.push((await post(path, form({ elapsed: 200 }), { ip: '10.1.1.1' })).status)
+    assert.equal(statuses.at(-1), 429, statuses.join(' '))
+  })
+}
