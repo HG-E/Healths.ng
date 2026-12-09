@@ -23,6 +23,8 @@ const sourceSerif = Source_Serif_4({
   style: ['normal', 'italic'],
   variable: '--font-source-serif',
   display: 'swap',
+  // Only article text uses it, so it should not be fetched ahead of time on every page.
+  preload: false,
 })
 
 export const metadata: Metadata = {
