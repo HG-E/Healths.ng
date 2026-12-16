@@ -33,6 +33,11 @@ export const CHECKS = [
 
 export const checkLabel = (value: string) => CHECKS.find((c) => c.value === value)?.label ?? value
 
+// Hiring requests (a test page that is not linked from the site yet).
+export const WORKERS = ['Laboratory scientist', 'Laboratory technician', 'Nurse', 'Pharmacist', 'Doctor', 'Something else'] as const
+
+export const WORK_TYPES = ['Permanent', 'Contract', 'A few shifts'] as const
+
 export const URGENCY = ['Within a week', 'Within a month', 'Within 3 months', 'No fixed date'] as const
 
 export const DURATIONS = ['Under a week', '1 to 4 weeks', '1 to 3 months', 'Over 3 months', 'Never got it'] as const

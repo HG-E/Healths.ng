@@ -31,12 +31,12 @@ export async function sendToTeam(subject: string, rows: Row[], extra: { phone?: 
 }
 
 /** Confirmation to the sender. It repeats nothing they typed except a safe first name. */
-export async function sendConfirmation(to: string, name: string, intro: string, steps: string[]) {
+export async function sendConfirmation(to: string, name: string, intro: string, steps: string[], subject = 'We received your request | Healths.ng Source') {
   try {
     const { error } = await resend.emails.send({
       from: FROM_EMAIL,
       to,
-      subject: 'We received your request | Healths.ng Source',
+      subject,
       html: `<div style="font-family:Arial,sans-serif;max-width:600px;line-height:1.6">
         <p>Hello ${escapeHtml(safeFirstName(name))},</p><p>${escapeHtml(intro)}</p>
         <ol>${steps.map((s) => `<li>${escapeHtml(s)}</li>`).join('')}</ol>

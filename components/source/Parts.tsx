@@ -6,12 +6,12 @@ import { categoryLabel, checkLabel, MIN_REVIEWS_FOR_AVERAGE } from '@/lib/source
 import type { Review, Supplier } from '@/lib/source/data'
 import { cn } from '@/lib/utils'
 
-export function SourceHeader({ title, lead, crumbs, children }: { title: string; lead: string; crumbs: Crumb[]; children?: React.ReactNode }) {
+export function SourceHeader({ title, lead, crumbs, eyebrow = 'Healths.ng Source', children }: { title: string; lead: string; crumbs: Crumb[]; eyebrow?: string; children?: React.ReactNode }) {
   return (
     <section className="bg-brand-teal-dark text-white">
       <Wrap className="flex flex-col items-start gap-4 py-8 md:py-14">
         <Breadcrumbs tone="dark" className="-ml-1" items={crumbs} />
-        <Eyebrow className="text-brand-gold-light">Healths.ng Source</Eyebrow>
+        <Eyebrow className="text-brand-gold-light">{eyebrow}</Eyebrow>
         <h1 className={cn(H1, 'max-w-[820px] break-words')}>{title}</h1>
         <p className={cn(LEAD, 'max-w-[720px] text-white/90')}>{lead}</p>
         {children}

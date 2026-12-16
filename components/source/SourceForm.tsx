@@ -29,7 +29,7 @@ export type SourceField =
     }
 
 interface Props {
-  kind: 'request' | 'supplier' | 'survey' | 'review'
+  kind: 'request' | 'hiring' | 'supplier' | 'survey' | 'review'
   title: string
   fields: SourceField[]
   submitLabel: string
@@ -151,7 +151,7 @@ export function SourceForm({ kind, title, fields, submitLabel, successTitle, suc
             Say hello on WhatsApp
           </a>
         )}
-        <Link href="/source" className={cn(ACTION, 'self-center')}>Back to Source</Link>
+        <Link href={kind === 'hiring' ? '/' : '/source'} className={cn(ACTION, 'self-center')}>{kind === 'hiring' ? 'Back to the home page' : 'Back to Source'}</Link>
       </div>
     )
   }

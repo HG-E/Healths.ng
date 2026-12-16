@@ -3,7 +3,7 @@ import { z } from 'zod'
 import { guard } from '@/lib/guard'
 import { PHONE } from '@/lib/validate'
 import { once, release } from '@/lib/source/once'
-import { CATEGORIES, categoryLabel, DURATIONS, PLACES, URGENCY } from '@/lib/source/options'
+import { CATEGORIES, categoryLabel, DURATIONS, PLACES, URGENCY, WORKERS, WORK_TYPES } from '@/lib/source/options'
 import { needsCloseCheck } from '@/lib/source/safety'
 import { csvLine, sendConfirmation, sendToTeam, type Row } from '@/lib/source/email'
 import { newReference, readInvite } from '@/lib/source/token'
@@ -34,6 +34,20 @@ const requestSchema = z.object({
   consent: agreed('Please agree to how we use your details.'),
   allowed: agreed('Please confirm your request has no restricted items.'),
   updates: z.string().max(10).optional(),
+})
+
+const hiringSchema = z.object({
+  ...contact,
+  worker: z.enum(WORKERS, 'Please choose the kind of worker.'),
+  role: long.min(5, 'Describe the role in a few words.'),
+  quantity: short.optional(),
+  workType: z.enum(WORK_TYPES, 'Please choose the type of work.'),
+  place,
+  urgency: z.enum(URGENCY, 'Please say when they should start.'),
+  pay: short.optional(),
+  organisation: short.optional(),
+  allowed: agreed('Please confirm this is a real job and that no candidate will be asked for a fee.'),
+  consent: agreed('Please agree to how we use your details.'),
 })
 
 const supplierSchema = z.object({
@@ -76,7 +90,7 @@ const reviewSchema = z.object({
 })
 
 const body = z.object({
-  kind: z.enum(['request', 'supplier', 'survey', 'review']),
+  kind: z.enum(['request', 'hiring', 'supplier', 'survey', 'review']),
   values: z.record(z.string(), z.unknown()),
 })
 
@@ -124,6 +138,34 @@ export async function POST(request: NextRequest) {
         'We look for suppliers and tell you what we have and have not checked about them.',
         'You decide whether to go ahead. Asking for help is free.',
       ])
+    }
+    return NextResponse.json({ success: true, reference })
+  }
+
+  if (kind === 'hiring') {
+    const parsed = hiringSchema.safeParse(values)
+    if (!parsed.success) return fail(parsed.error.issues[0].message)
+    const v = parsed.data
+    if (!v.email && !v.phone) return fail('Please give us an email address or WhatsApp number.')
+    const reference = newReference()
+    const suspect = looksRandom(v.fullName, v.role)
+    const sent = await sendToTeam(`${suspect ? '[Likely spam] ' : ''}Hiring request ${reference}: ${v.worker} (${v.place})`, [
+      ['Reference', reference], ['Worker', v.worker], ['Role', v.role], ['How many', v.quantity], ['Type of work', v.workType],
+      ['State', v.place], ['Start', v.urgency], ['Pay offered', v.pay], ['Name', v.fullName], ['Organisation', v.organisation],
+      ['Email', v.email], ['WhatsApp', v.phone], ['Came from', from],
+    ], {
+      phone: v.phone,
+      name: v.fullName,
+      warning: 'Nothing here is checked yet. Confirm the employer and the job are real before sharing any candidate.',
+      block: csvLine([today(), reference, v.worker, v.workType, v.place, v.urgency, v.fullName, v.organisation, v.email, v.phone]),
+    })
+    if (!sent) return unsent()
+    if (v.email && !suspect) {
+      await sendConfirmation(v.email, v.fullName, `We have your hiring request. Your reference is ${reference}.`, [
+        'A person reads your request and may ask a question.',
+        'We look for people who may suit the role. We ask you before sharing anyone with you, and ask them before sharing their details.',
+        'Asking is free. You pay only if we help you fill the role.',
+      ], 'We received your hiring request | Healths.ng')
     }
     return NextResponse.json({ success: true, reference })
   }

@@ -44,6 +44,19 @@ test('security headers are set', async () => {
   assert.match(headers.get('content-security-policy') ?? '', /frame-ancestors 'none'/)
 })
 
+test('the hiring test page is hidden', async () => {
+  const page = await get('/hire')
+  assert.equal(page.status, 200)
+  const html = await page.text()
+  assert.match(html, /<meta name="robots" content="noindex/)
+  assert.match(html, /Tell us who you need/)
+  assert.match(await (await get('/privacy-policy')).text(), /Hiring requests/)
+  assert.ok(!(await (await get('/sitemap.xml')).text()).includes('/hire'), 'listed in the sitemap')
+  for (const path of ['/', '/about', '/services', '/source', '/articles']) {
+    assert.ok(!(await (await get(path)).text()).includes('href="/hire"'), `linked from ${path}`)
+  }
+})
+
 // One valid submission per form. None of the checks below may reach the email step.
 const person = { fullName: 'Test Person', email: 'test@example.com' }
 const forms = {
@@ -83,3 +96,21 @@ for (const [path, form] of Object.entries(forms)) {
     assert.equal(statuses.at(-1), 429, statuses.join(' '))
   })
 }
+
+test('/api/source hiring requests refuse spam and bad answers', async () => {
+  const hiring = (extra) => ({ kind: 'hiring', values: { fullName: 'Test Person', email: 'test@example.com', ...extra } })
+  const tooFast = await post('/api/source', hiring({ elapsed: 200 }))
+  assert.equal(tooFast.status, 400)
+  assert.match((await tooFast.json()).error, /wait a few seconds/)
+
+  const trapped = await post('/api/source', hiring({ company_fax: 'x', elapsed: 200 }))
+  assert.deepEqual(await trapped.json(), { success: true })
+
+  // Past the timing check, an incomplete request is turned away before anything is sent.
+  const incomplete = await post('/api/source', hiring({ elapsed: 60_000, worker: 'Nurse', role: '' }))
+  assert.equal(incomplete.status, 400)
+  assert.match((await incomplete.json()).error, /Describe the role/)
+  const noPromise = await post('/api/source', hiring({ elapsed: 60_000, worker: 'Nurse', role: 'Night shift nurse', workType: 'Contract', place: 'Lagos', urgency: 'Within a week', consent: 'yes' }))
+  assert.equal(noPromise.status, 400)
+  assert.match((await noPromise.json()).error, /no candidate will be asked for a fee/)
+})
