@@ -11,7 +11,7 @@ export const metadata: Metadata = buildMetadata({
   path: '/privacy-policy',
 })
 
-const lastUpdated = '16 December 2026'
+const lastUpdated = '17 December 2026'
 
 export default function PrivacyPolicyPage() {
   return (
@@ -63,13 +63,14 @@ export default function PrivacyPolicyPage() {
           <ul>
             <li><strong>Contact, free review and application forms:</strong> full name, email address, phone or WhatsApp number, organisation, city, profession, registration details, website links and your message, as each form asks</li>
             <li><strong>Healths.ng Source:</strong> your request (item, state, timing, budget and organisation), supplier applications (business details and a contact person), survey answers and buyer reviews. Survey contact details are kept only if you ask us to contact you or send updates.</li>
+            <li><strong>Job posts:</strong> the job details, the employer, the way to apply, and your name and contact details. Only the job details and the way to apply are shown publicly, and only after a person has approved the listing. Your own name and contact details are not shown.</li>
             <li><strong>Hiring requests:</strong> the role you are hiring for, state, timing, pay offered, organisation and your contact details. We ask you before sharing your contact details with a candidate.</li>
             <li><strong>Booking forms:</strong> name, email, phone, preferred date and time for discovery calls</li>
             <li><strong>Newsletter sign-up:</strong> email address and, optionally, your name</li>
             <li><strong>Training registration:</strong> name, email, profession, and payment information (processed by our payment partner)</li>
           </ul>
 
-          <p>While you fill in a Source or hiring form, your answers are held in your browser tab so they survive a reload. They are cleared when you send the form or close the tab.</p>
+          <p>While you fill in a Source, hiring or job form, your answers are held in your browser tab so they survive a reload. They are cleared when you send the form or close the tab.</p>
 
           <h3>b. Information collected automatically</h3>
           <ul>
@@ -88,7 +89,7 @@ export default function PrivacyPolicyPage() {
           <p>We use your personal data only for the following purposes:</p>
           <ul>
             <li>To respond to your enquiries and contact form submissions</li>
-            <li>To handle hiring requests and look for people who may suit the role</li>
+            <li>To handle hiring requests and look for people who may suit the role, and to check job posts and show approved listings</li>
             <li>To handle Source requests, check supplier applications, publish reviews you agreed to, and report survey findings in summary without names. We ask before sharing a buyer&apos;s contact details with a supplier</li>
             <li>To confirm and manage your discovery call or training booking</li>
             <li>To send you our newsletter (only if you subscribed, you can unsubscribe at any time)</li>
@@ -135,7 +136,7 @@ export default function PrivacyPolicyPage() {
           <h2>6. Data Retention</h2>
           <ul>
             <li><strong>Contact/enquiry data:</strong> retained for 24 months from the date of last contact</li>
-            <li><strong>Source and hiring requests, applications and survey answers:</strong> retained for 24 months from the last contact. Published listings and reviews stay until removed</li>
+            <li><strong>Source and hiring requests, job posts, applications and survey answers:</strong> retained for 24 months from the last contact. An approved job listing stops showing on the site after its closing date, and may remain in our public code archive. Published listings and reviews stay until removed</li>
             <li><strong>Newsletter subscribers:</strong> retained until you unsubscribe</li>
             <li><strong>Client service records:</strong> retained for 7 years (as required by Nigerian tax law)</li>
             <li><strong>Analytics data:</strong> anonymised; no personal retention period applies</li>

@@ -29,13 +29,15 @@ export type SourceField =
     }
 
 interface Props {
-  kind: 'request' | 'hiring' | 'supplier' | 'survey' | 'review'
+  kind: 'request' | 'hiring' | 'job' | 'supplier' | 'survey' | 'review'
   title: string
   fields: SourceField[]
   submitLabel: string
   successTitle: string
   successMessage: string
   privacyNote: string
+  /** Where the answers are sent. */
+  endpoint?: string
   /** Extra values sent with the answers, such as a review token. */
   hidden?: Record<string, string>
 }
@@ -48,7 +50,7 @@ const box = 'size-5 shrink-0 accent-brand-teal'
 // Consent is always given afresh, so these are never saved or restored.
 const NEVER_SAVED = ['company_fax', 'consent', 'allowed', 'updates', 'contactMe']
 
-export function SourceForm({ kind, title, fields, submitLabel, successTitle, successMessage, privacyNote, hidden }: Props) {
+export function SourceForm({ kind, title, fields, submitLabel, successTitle, successMessage, privacyNote, hidden, endpoint = '/api/source' }: Props) {
   const id = useId()
   const elapsed = useElapsed()
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
@@ -110,7 +112,7 @@ export function SourceForm({ kind, title, fields, submitLabel, successTitle, suc
       .join('\n')
       .slice(0, 1500)
     try {
-      const res = await fetch('/api/source', {
+      const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ kind, values: { ...values, ...hidden, source: visitorSource(), elapsed: elapsed() } }),
@@ -137,6 +139,7 @@ export function SourceForm({ kind, title, fields, submitLabel, successTitle, suc
   }
 
   if (state === 'done') {
+    const back = kind === 'hiring' ? ['/', 'Back to the home page'] : kind === 'job' ? ['/jobs', 'Back to jobs'] : ['/source', 'Back to Source']
     return (
       <div ref={done} role="status" tabIndex={-1} className={card}>
         <p className="font-display text-2xl font-extrabold">{successTitle}</p>
@@ -151,7 +154,7 @@ export function SourceForm({ kind, title, fields, submitLabel, successTitle, suc
             Say hello on WhatsApp
           </a>
         )}
-        <Link href={kind === 'hiring' ? '/' : '/source'} className={cn(ACTION, 'self-center')}>{kind === 'hiring' ? 'Back to the home page' : 'Back to Source'}</Link>
+        <Link href={back[0]} className={cn(ACTION, 'self-center')}>{back[1]}</Link>
       </div>
     )
   }

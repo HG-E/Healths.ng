@@ -180,7 +180,7 @@ export async function POST(request: NextRequest) {
       ['Business', v.business], ['Registration', v.registration], ['Address', v.address], ['State', v.place],
       ['Categories', v.categories.map(categoryLabel).join(', ')], ['Offer', v.offer], ['Website', v.website],
       ['Authorisations', v.authorisations], ['Contact', v.fullName], ['Email', v.email], ['WhatsApp', v.phone], ['Came from', from],
-    ], { phone: v.phone, name: v.fullName, warning: 'Nothing here is verified yet. Check it before publishing.' })
+    ], { phone: v.phone, name: v.fullName, warning: 'Nothing here is verified yet. Check it before publishing. Do not save any of it into the website files until you approve it: the code repository is public.' })
     if (!sent) return unsent()
     if (v.email && !suspect) {
       await sendConfirmation(v.email, v.fullName, 'We have your application to be listed on Healths.ng Source.', [
@@ -224,7 +224,7 @@ export async function POST(request: NextRequest) {
   const sent = await sendToTeam(`Source review to check: ${supplier.name} (${invite.reference})`, [
     ['Supplier', supplier.name], ['Reference', invite.reference], ['Rating', `${v.rating} of 5`], ['On time', v.onTime], ['As described', v.asDescribed], ['Comment', v.comment], ['Shown as', v.reviewer],
   ], {
-    warning: 'Check this against the request before publishing. Publish honest low ratings too.',
+    warning: 'Check this against the request before publishing. Publish honest low ratings too. Do not save the block below into the website files until you approve it: the code repository is public, so anything saved there can be read by anyone.',
     block: [`title: ${quote(invite.reference)}`, `supplier: ${quote(invite.supplier)}`, `rating: '${v.rating}'`, `onTime: ${v.onTime === 'yes'}`, `asDescribed: ${v.asDescribed === 'yes'}`, `comment: ${quote(v.comment)}`, `reviewer: ${quote(v.reviewer)}`, `date: '${today()}'`, `published: false`].join('\n'),
   })
   if (!sent) {

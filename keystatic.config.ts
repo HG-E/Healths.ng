@@ -1,6 +1,6 @@
 import { config, collection, singleton, fields } from '@keystatic/core'
 import { block, wrapper } from '@keystatic/core/content-components'
-import { CATEGORIES, CHECKS, PLACES } from './lib/source/options'
+import { CATEGORIES, CHECKS, PLACES, WORKERS, WORK_TYPES } from './lib/source/options'
 
 const image = (label: string) =>
   fields.image({ label, directory: 'public/images/people', publicPath: '/images/people/' })
@@ -172,6 +172,27 @@ export default config({
         ),
         founding: fields.checkbox({ label: 'Founding supplier' }),
         sponsored: fields.checkbox({ label: 'Paying for promotion (labelled Sponsored)' }),
+      },
+    }),
+    // Approved job listings only. Never save the sender's own contact details here:
+    // this repository is public. A listing shows only while "Show" is ticked and
+    // its closing date has not passed.
+    jobs: collection({
+      label: 'Jobs (approved listings)',
+      slugField: 'title',
+      path: 'content/jobs/*',
+      format: { data: 'yaml' },
+      schema: {
+        title: fields.slug({ name: { label: 'Job title' } }),
+        published: fields.checkbox({ label: 'Show on the website (employer and job checked and approved)' }),
+        employer: fields.text({ label: 'Employer' }),
+        worker: fields.select({ label: 'Kind of worker', options: WORKERS.map((w) => ({ label: w, value: w })), defaultValue: 'Something else' }),
+        workType: fields.select({ label: 'Type of work', options: WORK_TYPES.map((w) => ({ label: w, value: w })), defaultValue: 'Permanent' }),
+        place: fields.select({ label: 'State', options: PLACES.map((p) => ({ label: p, value: p })), defaultValue: 'Lagos' }),
+        details: fields.text({ label: 'About the job', multiline: true }),
+        howToApply: fields.text({ label: 'How to apply (email, phone or https:// address; shown publicly)' }),
+        postedAt: fields.date({ label: 'Date listed', defaultValue: { kind: 'today' } }),
+        closes: fields.date({ label: 'Applications close (it disappears after this day)' }),
       },
     }),
     sourceReviews: collection({

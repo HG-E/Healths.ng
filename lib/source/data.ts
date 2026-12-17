@@ -14,7 +14,7 @@ const text = (v: unknown): string | undefined => {
 }
 const list = (v: unknown): string[] => (Array.isArray(v) ? v.map(text).filter((x): x is string => !!x) : [])
 
-function readAll(dir: string): { slug: string; data: Data }[] {
+export function readAll(dir: string): { slug: string; data: Data }[] {
   const full = path.join(CONTENT, dir)
   if (!fs.existsSync(full)) return []
   return fs.readdirSync(full).flatMap((entry) => {

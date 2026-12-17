@@ -57,6 +57,19 @@ test('the hiring test page is hidden', async () => {
   }
 })
 
+test('the job pages are hidden until opened', async () => {
+  for (const path of ['/jobs', '/jobs/post']) {
+    const page = await get(path)
+    assert.equal(page.status, 200, path)
+    assert.match(await page.text(), /<meta name="robots" content="noindex/, path)
+  }
+  assert.equal((await get('/jobs/not-a-real-listing')).status, 404)
+  assert.ok(!(await (await get('/sitemap.xml')).text()).includes('/jobs'), 'listed in the sitemap')
+  for (const path of ['/', '/about', '/services', '/source', '/articles']) {
+    assert.ok(!(await (await get(path)).text()).includes('href="/jobs'), `linked from ${path}`)
+  }
+})
+
 // One valid submission per form. None of the checks below may reach the email step.
 const person = { fullName: 'Test Person', email: 'test@example.com' }
 const forms = {
@@ -113,4 +126,31 @@ test('/api/source hiring requests refuse spam and bad answers', async () => {
   const noPromise = await post('/api/source', hiring({ elapsed: 60_000, worker: 'Nurse', role: 'Night shift nurse', workType: 'Contract', place: 'Lagos', urgency: 'Within a week', consent: 'yes' }))
   assert.equal(noPromise.status, 400)
   assert.match((await noPromise.json()).error, /no candidate will be asked for a fee/)
+})
+
+test('/api/jobs refuses scripts, spam and unsafe links', async () => {
+  const job = (extra) => ({ values: { title: 'Night shift nurse', employer: 'Test Clinic', worker: 'Nurse', workType: 'Contract', place: 'Lagos', details: 'A night shift nurse for a small clinic, three nights a week.', apply: 'hr@example.com', closesIn: '1 month', fullName: 'Test Person', email: 'test@example.com', allowed: 'yes', consent: 'yes', ...extra } })
+  assert.equal((await post('/api/jobs', job({ elapsed: 60_000 }), { origin: null })).status, 403, 'no origin')
+  assert.equal((await post('/api/jobs', job({ elapsed: 60_000 }), { origin: 'https://example.com' })).status, 403, 'another site')
+
+  const tooFast = await post('/api/jobs', job({ elapsed: 200 }))
+  assert.equal(tooFast.status, 400)
+  assert.match((await tooFast.json()).error, /wait a few seconds/)
+  assert.deepEqual(await (await post('/api/jobs', job({ company_fax: 'x', elapsed: 200 }))).json(), { success: true })
+
+  // Each of these is turned away before anything is sent.
+  for (const [extra, message] of [
+    [{ apply: 'javascript:alert(1)' }, /How to apply/],
+    [{ apply: 'http://example.com' }, /How to apply/],
+    [{ apply: 'https://user:pass@example.com' }, /How to apply/],
+    [{ allowed: '' }, /real job/],
+    [{ consent: '' }, /show the job/],
+    [{ details: 'Too short' }, /at least 30/],
+    [{ closesIn: 'forever' }, /when applications close/],
+    [{ email: '', phone: '' }, /email address or WhatsApp/],
+  ]) {
+    const res = await post('/api/jobs', job({ elapsed: 60_000, ...extra }))
+    assert.equal(res.status, 400, JSON.stringify(extra))
+    assert.match((await res.json()).error, message)
+  }
 })
