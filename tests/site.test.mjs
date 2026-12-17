@@ -154,3 +154,48 @@ test('/api/jobs refuses scripts, spam and unsafe links', async () => {
     assert.match((await res.json()).error, message)
   }
 })
+
+test('the event pages are hidden until opened', async () => {
+  for (const path of ['/events', '/events/post']) {
+    const page = await get(path)
+    assert.equal(page.status, 200, path)
+    assert.match(await page.text(), /<meta name="robots" content="noindex/, path)
+  }
+  assert.equal((await get('/events/not-a-real-event')).status, 404)
+  assert.ok(!(await (await get('/sitemap.xml')).text()).includes('/events'), 'listed in the sitemap')
+  for (const path of ['/', '/about', '/services', '/source', '/articles']) {
+    assert.ok(!(await (await get(path)).text()).includes('href="/events'), `linked from ${path}`)
+  }
+})
+
+test('/api/events refuses scripts, spam, bad dates and unsafe links', async () => {
+  const day = (n) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10)
+  const event = (extra) => ({ values: { title: 'Free blood pressure checks', organiser: 'Test Clinic', type: 'Meetup', format: 'In person', place: 'Lagos', venue: '1 Test Road, Ikeja', date: day(30), time: '10 am', details: 'Free blood pressure checks for anyone, run by nurses at our clinic.', cost: 'Free', link: 'hello@example.com', fullName: 'Test Person', email: 'test@example.com', allowed: 'yes', consent: 'yes', ...extra } })
+  assert.equal((await post('/api/events', event({ elapsed: 60_000 }), { origin: null })).status, 403, 'no origin')
+  assert.equal((await post('/api/events', event({ elapsed: 60_000 }), { origin: 'https://example.com' })).status, 403, 'another site')
+
+  const tooFast = await post('/api/events', event({ elapsed: 200 }))
+  assert.equal(tooFast.status, 400)
+  assert.match((await tooFast.json()).error, /wait a few seconds/)
+  assert.deepEqual(await (await post('/api/events', event({ company_fax: 'x', elapsed: 200 }))).json(), { success: true })
+
+  for (const [extra, message] of [
+    [{ link: 'javascript:alert(1)' }, /How to join/],
+    [{ link: 'http://example.com' }, /How to join/],
+    [{ link: 'https://user:pass@example.com' }, /How to join/],
+    [{ date: day(-2) }, /date from today/],
+    [{ date: day(400) }, /date from today/],
+    [{ date: '2026-02-31' }, /date from today/],
+    [{ date: '' }, /date from today/],
+    [{ venue: '' }, /needs a state and a place/],
+    [{ allowed: '' }, /real event/],
+    [{ consent: '' }, /show the event/],
+    [{ details: 'Too short' }, /at least 30/],
+    [{ cost: 'Maybe' }, /free or paid/],
+    [{ email: '', phone: '' }, /email address or WhatsApp/],
+  ]) {
+    const res = await post('/api/events', event({ elapsed: 60_000, ...extra }))
+    assert.equal(res.status, 400, JSON.stringify(extra))
+    assert.match((await res.json()).error, message)
+  }
+})

@@ -17,7 +17,7 @@ type Option = string | { value: string; label: string }
 export type SourceField =
   | { type: 'heading'; label: string }
   | {
-      type?: 'text' | 'email' | 'tel' | 'textarea' | 'select' | 'radio' | 'checks' | 'check'
+      type?: 'text' | 'email' | 'tel' | 'date' | 'textarea' | 'select' | 'radio' | 'checks' | 'check'
       name: string
       label: string
       options?: readonly Option[]
@@ -29,7 +29,7 @@ export type SourceField =
     }
 
 interface Props {
-  kind: 'request' | 'hiring' | 'job' | 'supplier' | 'survey' | 'review'
+  kind: 'request' | 'hiring' | 'job' | 'event' | 'supplier' | 'survey' | 'review'
   title: string
   fields: SourceField[]
   submitLabel: string
@@ -139,7 +139,7 @@ export function SourceForm({ kind, title, fields, submitLabel, successTitle, suc
   }
 
   if (state === 'done') {
-    const back = kind === 'hiring' ? ['/', 'Back to the home page'] : kind === 'job' ? ['/jobs', 'Back to jobs'] : ['/source', 'Back to Source']
+    const back = kind === 'hiring' ? ['/', 'Back to the home page'] : kind === 'job' ? ['/jobs', 'Back to jobs'] : kind === 'event' ? ['/events', 'Back to events'] : ['/source', 'Back to Source']
     return (
       <div ref={done} role="status" tabIndex={-1} className={card}>
         <p className="font-display text-2xl font-extrabold">{successTitle}</p>

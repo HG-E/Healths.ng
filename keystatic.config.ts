@@ -1,6 +1,7 @@
 import { config, collection, singleton, fields } from '@keystatic/core'
 import { block, wrapper } from '@keystatic/core/content-components'
 import { CATEGORIES, CHECKS, PLACES, WORKERS, WORK_TYPES } from './lib/source/options'
+import { EVENT_COSTS, EVENT_FORMATS, EVENT_TYPES } from './lib/events/rules'
 
 const image = (label: string) =>
   fields.image({ label, directory: 'public/images/people', publicPath: '/images/people/' })
@@ -193,6 +194,30 @@ export default config({
         howToApply: fields.text({ label: 'How to apply (email, phone or https:// address; shown publicly)' }),
         postedAt: fields.date({ label: 'Date listed', defaultValue: { kind: 'today' } }),
         closes: fields.date({ label: 'Applications close (it disappears after this day)' }),
+      },
+    }),
+    // Approved events. Anything waiting for approval is NOT kept here, because
+    // this repository is public. An event shows only while "Show" is ticked and
+    // its date has not passed.
+    events: collection({
+      label: 'Events (approved listings)',
+      slugField: 'title',
+      path: 'content/events/*',
+      format: { data: 'yaml' },
+      schema: {
+        title: fields.slug({ name: { label: 'Event name' } }),
+        published: fields.checkbox({ label: 'Show on the website (organiser and event checked and approved)' }),
+        organiser: fields.text({ label: 'Organiser' }),
+        type: fields.select({ label: 'Kind of event', options: EVENT_TYPES.map((t) => ({ label: t, value: t })), defaultValue: 'Something else' }),
+        format: fields.select({ label: 'Where does it happen?', options: EVENT_FORMATS.map((t) => ({ label: t, value: t })), defaultValue: 'In person' }),
+        place: fields.text({ label: 'State (exactly as in the form; leave empty if online)' }),
+        venue: fields.text({ label: 'Venue (leave empty if online)' }),
+        date: fields.date({ label: 'Date (it disappears after this day)' }),
+        time: fields.text({ label: 'Time' }),
+        details: fields.text({ label: 'About the event', multiline: true }),
+        cost: fields.select({ label: 'Cost', options: EVENT_COSTS.map((t) => ({ label: t, value: t })), defaultValue: 'Free' }),
+        link: fields.text({ label: 'How to join (email, phone or https:// address; shown publicly)' }),
+        postedAt: fields.date({ label: 'Date listed', defaultValue: { kind: 'today' } }),
       },
     }),
     sourceReviews: collection({

@@ -64,6 +64,7 @@ export default function PrivacyPolicyPage() {
             <li><strong>Contact, free review and application forms:</strong> full name, email address, phone or WhatsApp number, organisation, city, profession, registration details, website links and your message, as each form asks</li>
             <li><strong>Healths.ng Source:</strong> your request (item, state, timing, budget and organisation), supplier applications (business details and a contact person), survey answers and buyer reviews. Survey contact details are kept only if you ask us to contact you or send updates.</li>
             <li><strong>Job posts:</strong> the job details, the employer, the way to apply, and your name and contact details. Only the job details and the way to apply are shown publicly, and only after a person has approved the listing. Your own name and contact details are not shown.</li>
+            <li><strong>Event posts:</strong> the event details, the organiser, the way to join, and your name and contact details. Only the event details and the way to join are shown publicly, and only after a person has approved the event. Your own name and contact details are not shown.</li>
             <li><strong>Hiring requests:</strong> the role you are hiring for, state, timing, pay offered, organisation and your contact details. We ask you before sharing your contact details with a candidate.</li>
             <li><strong>Booking forms:</strong> name, email, phone, preferred date and time for discovery calls</li>
             <li><strong>Newsletter sign-up:</strong> email address and, optionally, your name</li>
@@ -136,7 +137,7 @@ export default function PrivacyPolicyPage() {
           <h2>6. Data Retention</h2>
           <ul>
             <li><strong>Contact/enquiry data:</strong> retained for 24 months from the date of last contact</li>
-            <li><strong>Source and hiring requests, job posts, applications and survey answers:</strong> retained for 24 months from the last contact. An approved job listing stops showing on the site after its closing date, and may remain in our public code archive. Published listings and reviews stay until removed</li>
+            <li><strong>Source and hiring requests, job and event posts, applications and survey answers:</strong> retained for 24 months from the last contact. An approved job or event listing stops showing on the site after its closing date or event date, and may remain in our public code archive. Published listings and reviews stay until removed</li>
             <li><strong>Newsletter subscribers:</strong> retained until you unsubscribe</li>
             <li><strong>Client service records:</strong> retained for 7 years (as required by Nigerian tax law)</li>
             <li><strong>Analytics data:</strong> anonymised; no personal retention period applies</li>
